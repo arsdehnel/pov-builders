@@ -24,6 +24,9 @@ export async function syncViewAtpRecord(
 	const stanceMap = new Map(allStances.map(s => [s.id, s]));
 	const valueMap = new Map(allValues.map(v => [v.id, v]));
 
+	if (!view.overallStanceId) {
+		throw new Error(`Cannot sync view ${view.id} to ATP: overallStanceId is null (view not yet converged)`);
+	}
 	const overallStance = stanceMap.get(view.overallStanceId);
 	if (!overallStance?.atpUri || !overallStance?.atpCid) {
 		throw new MissingAtpRecordError('stance', view.overallStanceId);

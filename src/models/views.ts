@@ -18,9 +18,7 @@ export const views = snakeCase.table(
 			.notNull()
 			.references((): AnySQLiteColumn => topics.id, { onDelete: 'cascade' }),
 		label: text().notNull(),
-		overallStanceId: text()
-			.notNull()
-			.references((): AnySQLiteColumn => stances.id, { onDelete: 'cascade' }),
+		overallStanceId: text().references((): AnySQLiteColumn => stances.id, { onDelete: 'set null' }),
 		atpUri: text(),
 		atpCid: text(),
 		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),

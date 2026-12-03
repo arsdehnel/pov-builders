@@ -23,6 +23,7 @@ const permissions = {
 	},
 	views: {
 		read: ['BASIC', 'ADMIN'],
+		create: ['BASIC', 'ADMIN'],
 		update: ['BASIC', 'ADMIN'],
 		delete: ['BASIC', 'ADMIN'],
 	},
