@@ -60,6 +60,12 @@ const permissions = {
 		update: ['ADMIN'],
 		delete: ['ADMIN'],
 	},
+	'scenario-responses': {
+		read: ['BASIC', 'ADMIN'],
+		create: ['BASIC', 'ADMIN'],
+		update: ['BASIC', 'ADMIN'],
+		delete: ['BASIC', 'ADMIN'],
+	},
 } as const satisfies Record<string, Record<string, RoleEntry[]>>;
 
 export default permissions;
