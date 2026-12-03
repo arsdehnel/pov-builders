@@ -35,6 +35,7 @@ interface Topic {
 	id: string;
 	subdomain: string;
 	title: string;
+	description: string | null;
 }
 
 interface Stance {
@@ -51,6 +52,22 @@ interface Value {
 	slug: string;
 	label: string;
 	description: string;
+	order: number;
+}
+
+interface Scenario {
+	id: string;
+	topicId: string;
+	valueId: string | null;
+	text: string;
+	order: number;
+}
+
+interface ScenarioChoice {
+	id: string;
+	scenarioId: string;
+	stanceId: string;
+	text: string;
 	order: number;
 }
 
@@ -73,14 +90,21 @@ async function apiRequest<T>(method: string, path: string, body?: unknown): Prom
 
 	if (!res.ok) {
 		const text = await res.text();
-		// const data = (await res.json()) as ApiResponse<T>;
-		// console.log(text);
-		// console.log(JSON.parse(text));
 		throw new SyncError(res.status, `API ${method} ${path} failed (${res.status})`, JSON.parse(text));
 	}
 
 	const data = (await res.json()) as ApiResponse<T>;
 	return data.data;
+}
+
+async function readTopicIndex(topicDir: string): Promise<{ title?: string; description?: string }> {
+	const indexPath = join(topicDir, 'index.mdx');
+	try {
+		const content = await readFile(indexPath, 'utf-8');
+		return matter(content).data as { title?: string; description?: string };
+	} catch {
+		return {};
+	}
 }
 
 async function syncValues(topic: Topic, topicDir: string): Promise<void> {
@@ -187,6 +211,129 @@ async function syncStances(topic: Topic, topicDir: string): Promise<void> {
 	}
 }
 
+async function syncScenarioChoices(
+	topicId: string,
+	scenarioId: string,
+	mdxChoices: Array<{ text: string; stanceSlug: string }>,
+	stanceBySlug: Map<string, Stance>,
+	filename: string,
+): Promise<void> {
+	const existing = await apiRequest<ScenarioChoice[]>('GET', `/topics/${topicId}/scenarios/${scenarioId}/choices`);
+	const existingByStanceId = new Map(existing.map(c => [c.stanceId, c]));
+	const contentStanceIds = new Set<string>();
+
+	for (let i = 0; i < mdxChoices.length; i++) {
+		const mdxChoice = mdxChoices[i];
+		const stance = stanceBySlug.get(mdxChoice.stanceSlug);
+		if (!stance) {
+			throw new Error(`Unknown stanceSlug "${mdxChoice.stanceSlug}" in ${filename}`);
+		}
+		contentStanceIds.add(stance.id);
+
+		const payload = {
+			stanceId: stance.id,
+			text: mdxChoice.text,
+			order: i,
+		};
+
+		const current = existingByStanceId.get(stance.id);
+		if (current) {
+			await apiRequest('PUT', `/topics/${topicId}/scenarios/${scenarioId}/choices/${current.id}`, payload);
+			console.log(chalk`          ✅ Updated choice: ${mdxChoice.stanceSlug}`);
+		} else {
+			await apiRequest('POST', `/topics/${topicId}/scenarios/${scenarioId}/choices`, payload);
+			console.log(chalk`         ✅ Created choice: ${mdxChoice.stanceSlug}`);
+		}
+	}
+
+	for (const choice of existing) {
+		if (!contentStanceIds.has(choice.stanceId)) {
+			await apiRequest('DELETE', `/topics/${topicId}/scenarios/${scenarioId}/choices/${choice.id}`);
+			console.log(chalk`          ✅ Deleted choice: ${choice.id}`);
+		}
+	}
+}
+
+async function syncScenarios(topic: Topic, topicDir: string): Promise<void> {
+	console.log(chalk`\n  👉 Starting scenarios sync from {yellow ${topicDir}}`);
+	const scenariosDir = join(topicDir, 'scenarios');
+	let filenames: string[];
+	try {
+		filenames = (await readdir(scenariosDir)).filter(f => f.endsWith('.mdx')).sort();
+	} catch {
+		filenames = [];
+	}
+
+	if (filenames.length === 0) {
+		console.log(chalk`      ℹ️  No scenario files found`);
+		return;
+	}
+
+	const [existingScenarios, values, stances] = await Promise.all([
+		apiRequest<Scenario[]>('GET', `/topics/${topic.id}/scenarios`),
+		apiRequest<Value[]>('GET', `/topics/${topic.id}/values`),
+		apiRequest<Stance[]>('GET', `/topics/${topic.id}/stances`),
+	]);
+
+	const valueBySlug = new Map(values.map(v => [v.slug, v]));
+	const stanceBySlug = new Map(stances.map(s => [s.slug, s]));
+
+	// Key: `${valueId ?? 'null'}:${order}` — stable natural key for a scenario
+	const existingByKey = new Map(existingScenarios.map(s => [`${s.valueId ?? 'null'}:${s.order}`, s]));
+	const contentKeys = new Set<string>();
+
+	for (const filename of filenames) {
+		console.log(chalk`\n    👉 Processing scenario {yellow ${filename}}`);
+		const content = await readFile(join(scenariosDir, filename), 'utf-8');
+		const fm = matter(content).data as {
+			valueSlug?: string;
+			order: number;
+			text: string;
+			choices: Array<{ text: string; stanceSlug: string }>;
+		};
+
+		let valueId: string | null = null;
+		if (fm.valueSlug) {
+			const value = valueBySlug.get(fm.valueSlug);
+			if (!value) {
+				throw new Error(`Unknown valueSlug "${fm.valueSlug}" in ${filename}`);
+			}
+			valueId = value.id;
+		}
+
+		const key = `${valueId ?? 'null'}:${fm.order}`;
+		contentKeys.add(key);
+
+		const payload = {
+			text: fm.text.trim(),
+			order: fm.order,
+			valueId,
+		};
+
+		let scenario: Scenario;
+		const current = existingByKey.get(key);
+		if (current) {
+			scenario = await apiRequest<Scenario>('PUT', `/topics/${topic.id}/scenarios/${current.id}`, payload);
+			console.log(chalk`      ✅ Updated scenario: ${filename}`);
+		} else {
+			scenario = await apiRequest<Scenario>('POST', `/topics/${topic.id}/scenarios`, payload);
+			console.log(chalk`     ✅ Created scenario: ${filename}`);
+		}
+
+		if (fm.choices?.length) {
+			await syncScenarioChoices(topic.id, scenario.id, fm.choices, stanceBySlug, filename);
+		}
+	}
+
+	for (const scenario of existingScenarios) {
+		const key = `${scenario.valueId ?? 'null'}:${scenario.order}`;
+		if (!contentKeys.has(key)) {
+			await apiRequest('DELETE', `/topics/${topic.id}/scenarios/${scenario.id}`);
+			console.log(chalk`      ✅ Deleted scenario: ${scenario.id}`);
+		}
+	}
+}
+
 async function main(): Promise<void> {
 	console.log(chalk`\n📖 Readings local topics from {yellow ${CONTENT_DIR}}`);
 	const entries = await readdir(CONTENT_DIR, { withFileTypes: true });
@@ -199,25 +346,32 @@ async function main(): Promise<void> {
 	for (const subdomain of topicDirs) {
 		console.log(chalk`\n👉 Starting topic {yellow ${subdomain}}`);
 
+		const { title: indexTitle, description: indexDescription } = await readTopicIndex(join(CONTENT_DIR, subdomain));
+		const title = indexTitle ?? toTitleCase(subdomain);
+		const description = indexDescription ?? null;
+
 		let topic = topicsBySubdomain.get(subdomain);
 		if (!topic) {
 			topic = await apiRequest<Topic>('POST', '/topics', {
 				subdomain,
-				title: toTitleCase(subdomain),
+				title,
+				description,
 			});
 			topicsBySubdomain.set(subdomain, topic);
 			console.log(chalk`  ✅ Created topic (${topic.id})`);
 		} else {
 			// resaving so we re-sync the ATP
 			topic = await apiRequest<Topic>('PUT', `/topics/${topic.id}`, {
-				...topic,
 				subdomain,
+				title,
+				description,
 			});
 			console.log(chalk`  ✅ Found topic (${topic.id})`);
 		}
 
 		await syncValues(topic, join(CONTENT_DIR, subdomain));
 		await syncStances(topic, join(CONTENT_DIR, subdomain));
+		await syncScenarios(topic, join(CONTENT_DIR, subdomain));
 	}
 
 	for (const [subdomain, topic] of topicsBySubdomain) {

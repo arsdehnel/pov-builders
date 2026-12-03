@@ -1,9 +1,7 @@
 import { z } from 'zod';
-import { scenarioTypes } from '@/data/scenario-types';
 import { requiredString } from './utils';
 
 const sharedFields = {
-	type: z.enum(scenarioTypes),
 	text: requiredString('Text'),
 	order: z.number().int().min(0),
 	valueId: z.string().uuid().nullable().optional(),

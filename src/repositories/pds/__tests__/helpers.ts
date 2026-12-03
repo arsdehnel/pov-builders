@@ -15,6 +15,7 @@ export function makeTopicRow(overrides?: Partial<TopicDBRead>): TopicDBRead {
 		id: TEST_TOPIC_ID,
 		subdomain: 'test-topic',
 		title: 'Test Topic',
+		description: null,
 		atpUri: null,
 		atpCid: null,
 		createdAt: '2024-01-01T00:00:00Z',

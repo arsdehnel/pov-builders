@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { type AnySQLiteColumn, index, integer, snakeCase, text } from 'drizzle-orm/sqlite-core';
-import { scenarioTypes } from '@/data/scenario-types';
 import { topics } from './topics';
 import { users } from './users';
 import { values } from './values';
@@ -16,7 +15,6 @@ export const scenarios = snakeCase.table(
 			.notNull()
 			.references((): AnySQLiteColumn => topics.id, { onDelete: 'cascade' }),
 		valueId: text().references((): AnySQLiteColumn => values.id, { onDelete: 'cascade' }),
-		type: text({ enum: scenarioTypes }).notNull(),
 		text: text().notNull(),
 		order: integer().notNull(),
 		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),

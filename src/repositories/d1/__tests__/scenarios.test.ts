@@ -43,10 +43,10 @@ describe('getScenariosByTopicId', () => {
 		expect(await getScenariosByTopicId(TEST_TOPIC_ID, createNoopLogger())).toEqual([]);
 	});
 
-	it('returns HOT_TAKE scenarios when present', async () => {
-		const hotTake = makeScenarioRow({ type: 'HOT_TAKE', valueId: null });
-		const specialist = makeScenarioRow({ id: TEST_ID_2, type: 'SCENARIO', valueId: TEST_VALUE_ID });
-		selectFn.mockResolvedValue([hotTake, specialist]);
+	it('returns both null-value and value-scoped scenarios', async () => {
+		const hotTake = makeScenarioRow({ valueId: null });
+		const valueScoped = makeScenarioRow({ id: TEST_ID_2, valueId: TEST_VALUE_ID });
+		selectFn.mockResolvedValue([hotTake, valueScoped]);
 		const result = await getScenariosByTopicId(TEST_TOPIC_ID, createNoopLogger());
 		expect(result).toHaveLength(2);
 	});
@@ -112,7 +112,6 @@ describe('getScenarioById', () => {
 describe('createScenario', () => {
 	const data = {
 		topicId: TEST_TOPIC_ID,
-		type: 'SCENARIO' as const,
 		text: 'A test scenario',
 		order: 0,
 		valueId: TEST_VALUE_ID,
@@ -124,12 +123,10 @@ describe('createScenario', () => {
 		expect(await createScenario(data, TEST_USER_ID, createNoopLogger())).toEqual(scenario);
 	});
 
-	it('accepts a HOT_TAKE scenario with no valueId', async () => {
-		const scenario = makeScenarioRow({ type: 'HOT_TAKE', valueId: null });
+	it('accepts a scenario with no valueId (hot-take style)', async () => {
+		const scenario = makeScenarioRow({ valueId: null });
 		insertFn.mockResolvedValue([scenario]);
-		expect(await createScenario({ ...data, type: 'HOT_TAKE', valueId: null }, TEST_USER_ID, createNoopLogger())).toEqual(
-			scenario,
-		);
+		expect(await createScenario({ ...data, valueId: null }, TEST_USER_ID, createNoopLogger())).toEqual(scenario);
 	});
 
 	it('calls logger.debug and logger.info on success', async () => {
