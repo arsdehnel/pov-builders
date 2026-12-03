@@ -5,7 +5,7 @@ import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { stances } from '@/models';
 import { DatabaseOperationError } from '@/repositories/errors';
-import type { StanceDBRead, StanceFormInput } from '@/types';
+import type { StanceDBRead, StanceInsert } from '@/types';
 
 export async function getStancesByTopicId(topicId: string, logger: Logger): Promise<StanceDBRead[]> {
 	if (!validateUuid(topicId)) {
@@ -57,22 +57,23 @@ export async function getStanceById(id: string, logger: Logger): Promise<StanceD
 }
 
 export async function createStance(
-	data: StanceFormInput & { topicId: string },
+	topicId: string,
+	data: StanceInsert,
 	actingUserId: string,
 	logger: Logger,
 ): Promise<StanceDBRead> {
-	logger.debug(`Creating stance ${data.slug} for topic ${data.topicId}`);
+	logger.debug(`Creating stance ${data.slug} for topic ${topicId}`);
 	let result: StanceDBRead;
 	try {
 		const [row] = await db
 			.insert(stances)
-			.values({ ...data, createdBy: actingUserId })
+			.values({ ...data, topicId, createdBy: actingUserId })
 			.returning();
 		result = row;
 	} catch (err) {
 		if (err instanceof RepositoryError) throw err;
-		logger.error(`Error creating stance ${data.slug} for topic ${data.topicId}`, { error: err });
-		throw new DatabaseOperationError(`creating stance ${data.slug} for topic ${data.topicId}`, err);
+		logger.error(`Error creating stance ${data.slug} for topic ${topicId}`, { error: err });
+		throw new DatabaseOperationError(`creating stance ${data.slug} for topic ${topicId}`, err);
 	}
 	logger.info(`Created stance ${result.id}`);
 	return result;
@@ -80,7 +81,7 @@ export async function createStance(
 
 export async function updateStance(
 	id: string,
-	data: Partial<StanceFormInput>,
+	data: Partial<StanceInsert>,
 	actingUserId: string,
 	logger: Logger,
 ): Promise<StanceDBRead> {

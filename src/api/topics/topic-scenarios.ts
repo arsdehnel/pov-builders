@@ -39,7 +39,7 @@ export async function _postHandler({ request, ctx, params }: RequestInfo): Promi
 	try {
 		const body = await request.json();
 		const parsed = scenariosSchemas.apiInsert.parse(body);
-		const scenario = await d1.createScenario({ ...parsed, topicId }, userId, ctx.logger);
+		const scenario = await d1.createScenario(parsed, userId, ctx.logger);
 		return apiSuccessResponse(scenario, 201);
 	} catch (err) {
 		ctx.logger.error('Error creating scenario', { error: err });

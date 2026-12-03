@@ -5,7 +5,7 @@ import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { values } from '@/models';
 import { DatabaseOperationError } from '@/repositories/errors';
-import type { ValueDBRead, ValueFormInput } from '@/types';
+import type { ValueDBRead, ValueInsert } from '@/types';
 
 export async function getValuesByTopicId(topicId: string, logger: Logger): Promise<ValueDBRead[]> {
 	if (!validateUuid(topicId)) {
@@ -56,13 +56,18 @@ export async function getValueById(id: string, logger: Logger): Promise<ValueDBR
 	return matched[0];
 }
 
-export async function createValue(data: ValueFormInput, actingUserId: string, logger: Logger): Promise<ValueDBRead> {
+export async function createValue(
+	topicId: string,
+	data: ValueInsert,
+	actingUserId: string,
+	logger: Logger,
+): Promise<ValueDBRead> {
 	logger.debug(`Creating value ${data.slug}`);
 	let result: ValueDBRead;
 	try {
 		const [row] = await db
 			.insert(values)
-			.values({ ...data, createdBy: actingUserId })
+			.values({ ...data, topicId, createdBy: actingUserId })
 			.returning();
 		result = row;
 	} catch (err) {
@@ -76,7 +81,7 @@ export async function createValue(data: ValueFormInput, actingUserId: string, lo
 
 export async function updateValue(
 	id: string,
-	data: Partial<ValueFormInput>,
+	data: Partial<ValueInsert>,
 	actingUserId: string,
 	logger: Logger,
 ): Promise<ValueDBRead> {

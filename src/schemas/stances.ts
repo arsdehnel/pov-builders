@@ -20,17 +20,11 @@ const sharedFields = {
 	order: z.number().int().min(0),
 };
 
-const formSchema = z.object({
-	id: z.string().uuid().optional(), // Present for update, absent for create
-	...sharedFields,
-});
-
 const apiInsertSchema = z.object({ ...sharedFields });
 
 const apiUpdateSchema = z.object({ ...sharedFields });
 
 export const stancesSchemas = {
-	form: formSchema,
 	apiInsert: apiInsertSchema,
 	apiUpdate: apiUpdateSchema,
 };

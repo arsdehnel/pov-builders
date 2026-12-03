@@ -39,7 +39,7 @@ export async function _postHandler({ request, ctx, params }: RequestInfo): Promi
 	try {
 		const body = await request.json();
 		const parsed = valuesSchemas.apiInsert.parse(body);
-		const value = await d1.createValue({ ...parsed, topicId }, userId, ctx.logger);
+		const value = await d1.createValue(topicId, parsed, userId, ctx.logger);
 		const { uri, cid } = await pds.syncValueAtpRecord(value, ctx.logger);
 		await d1.setValueAtpRecord(value.id, uri, cid, ctx.logger);
 		return apiSuccessResponse(value, 201);

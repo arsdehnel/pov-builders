@@ -103,7 +103,6 @@ describe('getValueById', () => {
 
 describe('createValue', () => {
 	const data = {
-		topicId: TEST_TOPIC_ID,
 		slug: 'test-value',
 		label: 'Test Value',
 		description: 'A test value',
@@ -113,13 +112,13 @@ describe('createValue', () => {
 	it('returns the inserted value', async () => {
 		const value = makeValueRow();
 		insertFn.mockResolvedValue([value]);
-		expect(await createValue(data, TEST_USER_ID, createNoopLogger())).toEqual(value);
+		expect(await createValue(TEST_TOPIC_ID, data, TEST_USER_ID, createNoopLogger())).toEqual(value);
 	});
 
 	it('calls logger.debug and logger.info on success', async () => {
 		const logger = makeSpyLogger();
 		insertFn.mockResolvedValue([makeValueRow()]);
-		await createValue(data, TEST_USER_ID, logger);
+		await createValue(TEST_TOPIC_ID, data, TEST_USER_ID, logger);
 		expect(logger.debug).toHaveBeenCalled();
 		expect(logger.info).toHaveBeenCalled();
 	});
@@ -127,7 +126,7 @@ describe('createValue', () => {
 	it('throws DatabaseOperationError when the DB throws (e.g. duplicate slug)', async () => {
 		const logger = makeSpyLogger();
 		insertFn.mockRejectedValue(new Error('UNIQUE constraint failed: values.topic_id, values.slug'));
-		await expect(createValue(data, TEST_USER_ID, logger)).rejects.toBeInstanceOf(DatabaseOperationError);
+		await expect(createValue(TEST_TOPIC_ID, data, TEST_USER_ID, logger)).rejects.toBeInstanceOf(DatabaseOperationError);
 		expect(logger.error).toHaveBeenCalled();
 	});
 });

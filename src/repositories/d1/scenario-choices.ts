@@ -5,7 +5,7 @@ import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { scenarioChoices } from '@/models';
 import { DatabaseOperationError } from '@/repositories/errors';
-import type { ScenarioChoiceDBRead, ScenarioChoiceFormInput } from '@/types';
+import type { ScenarioChoiceDBRead, ScenarioChoiceInsert } from '@/types';
 
 export async function getScenarioChoicesByScenarioId(scenarioId: string, logger: Logger): Promise<ScenarioChoiceDBRead[]> {
 	if (!validateUuid(scenarioId)) {
@@ -57,7 +57,7 @@ export async function getScenarioChoiceById(id: string, logger: Logger): Promise
 }
 
 export async function createScenarioChoice(
-	data: ScenarioChoiceFormInput & { scenarioId: string },
+	data: ScenarioChoiceInsert & { scenarioId: string },
 	actingUserId: string,
 	logger: Logger,
 ): Promise<ScenarioChoiceDBRead> {
@@ -80,7 +80,7 @@ export async function createScenarioChoice(
 
 export async function updateScenarioChoice(
 	id: string,
-	data: Partial<ScenarioChoiceFormInput>,
+	data: Partial<ScenarioChoiceInsert>,
 	actingUserId: string,
 	logger: Logger,
 ): Promise<ScenarioChoiceDBRead> {

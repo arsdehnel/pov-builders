@@ -28,19 +28,19 @@ export default defineRelations(
 					deletedAt: { isNull: true },
 				},
 			}),
-			scenarios: r.many.scenarios({
-				from: r.topics.id,
-				to: r.scenarios.topicId,
-				where: {
-					deletedAt: { isNull: true },
-				},
-			}),
 		},
 		values: {
 			topic: r.one.topics({
 				from: r.values.topicId,
 				to: r.topics.id,
 				optional: false,
+			}),
+			scenarios: r.many.scenarios({
+				from: r.values.id,
+				to: r.scenarios.valueId,
+				where: {
+					deletedAt: { isNull: true },
+				},
 			}),
 		},
 		stances: {
@@ -51,15 +51,10 @@ export default defineRelations(
 			}),
 		},
 		scenarios: {
-			topic: r.one.topics({
-				from: r.scenarios.topicId,
-				to: r.topics.id,
-				optional: false,
-			}),
 			value: r.one.values({
 				from: r.scenarios.valueId,
 				to: r.values.id,
-				optional: true,
+				optional: false,
 			}),
 			scenarioChoices: r.many.scenarioChoices({
 				from: r.scenarios.id,

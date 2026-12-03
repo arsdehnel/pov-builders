@@ -5,8 +5,6 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
-  rwsdk-atp: true
-  rwsdk-atp@git+https://tangled.org/arsdehnel.com/rwsdk-atp.git#e9670044d2d708d25ff02e3b3803970f19378d1d: true
   core-js: true
   "@parcel/watcher": true
 minimumReleaseAgeExclude:

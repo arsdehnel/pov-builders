@@ -3,26 +3,27 @@ import type { Logger } from '@arsdehnel/rwsdk-atp/logger';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
-import { scenarios } from '@/models';
+import { scenarios, values } from '@/models';
 import { DatabaseOperationError } from '@/repositories/errors';
-import type { ScenarioDBRead, ScenarioFormInput } from '@/types';
+import type { ScenarioDBRead, ScenarioInsert } from '@/types';
 
 export async function getScenariosByTopicId(topicId: string, logger: Logger): Promise<ScenarioDBRead[]> {
 	if (!validateUuid(topicId)) {
 		throw new InvalidUUIDError(topicId, 'Topic');
 	}
 	logger.debug(`Fetching scenarios for topic ${topicId}`);
-	let result: ScenarioDBRead[];
+	let rows: Awaited<ReturnType<typeof db.query.values.findMany<{ with: { scenarios: true } }>>>;
 	try {
-		result = await db
-			.select()
-			.from(scenarios)
-			.where(and(eq(scenarios.topicId, topicId), isNull(scenarios.deletedAt)));
+		rows = await db.query.values.findMany({
+			where: { topicId },
+			with: { scenarios: true },
+		});
 	} catch (err) {
 		if (err instanceof RepositoryError) throw err;
 		logger.error(`Error fetching scenarios for topic ${topicId}`, { error: err });
 		throw new DatabaseOperationError(`fetching scenarios for topic ${topicId}`, err);
 	}
+	const result = rows.flatMap(row => row.scenarios);
 	logger.debug(`Fetched ${result.length} scenarios for topic ${topicId}`);
 	return result;
 }
@@ -56,12 +57,8 @@ export async function getScenarioById(id: string, logger: Logger): Promise<Scena
 	return matched[0];
 }
 
-export async function createScenario(
-	data: ScenarioFormInput & { topicId: string },
-	actingUserId: string,
-	logger: Logger,
-): Promise<ScenarioDBRead> {
-	logger.debug(`Creating scenario for topic ${data.topicId}`);
+export async function createScenario(data: ScenarioInsert, actingUserId: string, logger: Logger): Promise<ScenarioDBRead> {
+	logger.debug(`Creating scenario for value ${data.valueId}`);
 	let result: ScenarioDBRead;
 	try {
 		const [row] = await db
@@ -71,8 +68,8 @@ export async function createScenario(
 		result = row;
 	} catch (err) {
 		if (err instanceof RepositoryError) throw err;
-		logger.error(`Error creating scenario for topic ${data.topicId}`, { error: err });
-		throw new DatabaseOperationError(`creating scenario for topic ${data.topicId}`, err);
+		logger.error(`Error creating scenario for value ${data.valueId}`, { error: err });
+		throw new DatabaseOperationError(`creating scenario for value ${data.valueId}`, err);
 	}
 	logger.info(`Created scenario ${result.id}`);
 	return result;
@@ -80,7 +77,7 @@ export async function createScenario(
 
 export async function updateScenario(
 	id: string,
-	data: Partial<ScenarioFormInput>,
+	data: Partial<ScenarioInsert>,
 	actingUserId: string,
 	logger: Logger,
 ): Promise<ScenarioDBRead> {

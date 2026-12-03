@@ -4,10 +4,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DatabaseOperationError } from '@/repositories/errors';
 import { makeScenarioRow, makeSpyLogger, TEST_ID, TEST_ID_2, TEST_TOPIC_ID, TEST_USER_ID, TEST_VALUE_ID } from './helpers';
 
-const { selectFn, insertFn, updateFn } = vi.hoisted(() => ({
+const { selectFn, insertFn, updateFn, queryFn } = vi.hoisted(() => ({
 	selectFn: vi.fn(),
 	insertFn: vi.fn(),
 	updateFn: vi.fn(),
+	queryFn: vi.fn(),
 }));
 
 vi.mock('@/db', () => ({
@@ -15,6 +16,11 @@ vi.mock('@/db', () => ({
 		select: () => ({ from: () => ({ where: selectFn }) }),
 		insert: () => ({ values: () => ({ returning: insertFn }) }),
 		update: () => ({ set: () => ({ where: () => ({ returning: updateFn }) }) }),
+		query: {
+			values: {
+				findMany: queryFn,
+			},
+		},
 	},
 }));
 
@@ -24,50 +30,51 @@ beforeEach(() => {
 	selectFn.mockReset();
 	insertFn.mockReset();
 	updateFn.mockReset();
+	queryFn.mockReset();
 });
 
 describe('getScenariosByTopicId', () => {
 	it('throws InvalidUUIDError for a non-UUID topicId without touching the DB', async () => {
 		await expect(getScenariosByTopicId('not-a-uuid', createNoopLogger())).rejects.toBeInstanceOf(InvalidUUIDError);
-		expect(selectFn).not.toHaveBeenCalled();
+		expect(queryFn).not.toHaveBeenCalled();
 	});
 
 	it('returns scenarios for a valid topicId', async () => {
 		const scenario = makeScenarioRow();
-		selectFn.mockResolvedValue([scenario]);
+		queryFn.mockResolvedValue([{ scenarios: [scenario] }]);
 		expect(await getScenariosByTopicId(TEST_TOPIC_ID, createNoopLogger())).toEqual([scenario]);
 	});
 
 	it('returns an empty array when the topic has no scenarios', async () => {
-		selectFn.mockResolvedValue([]);
+		queryFn.mockResolvedValue([]);
 		expect(await getScenariosByTopicId(TEST_TOPIC_ID, createNoopLogger())).toEqual([]);
 	});
 
-	it('returns both null-value and value-scoped scenarios', async () => {
-		const hotTake = makeScenarioRow({ valueId: null });
-		const valueScoped = makeScenarioRow({ id: TEST_ID_2, valueId: TEST_VALUE_ID });
-		selectFn.mockResolvedValue([hotTake, valueScoped]);
+	it('flattens scenarios across multiple values', async () => {
+		const s1 = makeScenarioRow({ valueId: TEST_VALUE_ID });
+		const s2 = makeScenarioRow({ id: TEST_ID_2, valueId: TEST_VALUE_ID });
+		queryFn.mockResolvedValue([{ scenarios: [s1] }, { scenarios: [s2] }]);
 		const result = await getScenariosByTopicId(TEST_TOPIC_ID, createNoopLogger());
 		expect(result).toHaveLength(2);
 	});
 
 	it('calls logger.debug', async () => {
 		const logger = makeSpyLogger();
-		selectFn.mockResolvedValue([]);
+		queryFn.mockResolvedValue([]);
 		await getScenariosByTopicId(TEST_TOPIC_ID, logger);
 		expect(logger.debug).toHaveBeenCalled();
 	});
 
 	it('throws DatabaseOperationError and logs error when DB throws', async () => {
 		const logger = makeSpyLogger();
-		selectFn.mockRejectedValue(new Error('DB error'));
+		queryFn.mockRejectedValue(new Error('DB error'));
 		await expect(getScenariosByTopicId(TEST_TOPIC_ID, logger)).rejects.toBeInstanceOf(DatabaseOperationError);
 		expect(logger.error).toHaveBeenCalled();
 	});
 
 	it('honours the convention: all throws are RepositoryError subclasses', async () => {
 		await expect(getScenariosByTopicId('bad-id', createNoopLogger())).rejects.toBeInstanceOf(RepositoryError);
-		selectFn.mockRejectedValue(new Error('DB error'));
+		queryFn.mockRejectedValue(new Error('DB error'));
 		await expect(getScenariosByTopicId(TEST_TOPIC_ID, createNoopLogger())).rejects.toBeInstanceOf(RepositoryError);
 	});
 });
@@ -111,22 +118,16 @@ describe('getScenarioById', () => {
 
 describe('createScenario', () => {
 	const data = {
-		topicId: TEST_TOPIC_ID,
-		text: 'A test scenario',
-		order: 0,
 		valueId: TEST_VALUE_ID,
+		title: 'A test scenario',
+		text: 'A test scenario situation',
+		order: 0,
 	};
 
 	it('returns the inserted scenario', async () => {
 		const scenario = makeScenarioRow();
 		insertFn.mockResolvedValue([scenario]);
 		expect(await createScenario(data, TEST_USER_ID, createNoopLogger())).toEqual(scenario);
-	});
-
-	it('accepts a scenario with no valueId (hot-take style)', async () => {
-		const scenario = makeScenarioRow({ valueId: null });
-		insertFn.mockResolvedValue([scenario]);
-		expect(await createScenario({ ...data, valueId: null }, TEST_USER_ID, createNoopLogger())).toEqual(scenario);
 	});
 
 	it('calls logger.debug and logger.info on success', async () => {

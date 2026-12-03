@@ -5,7 +5,7 @@ import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { topics } from '@/models';
 import { DatabaseOperationError } from '@/repositories/errors';
-import type { TopicDBRead, TopicFormInput } from '@/types';
+import type { TopicDBRead, TopicInsert } from '@/types';
 
 export async function getTopics(logger: Logger, includeDeleted = false): Promise<TopicDBRead[]> {
 	logger.debug('Fetching all topics');
@@ -79,7 +79,7 @@ export async function getTopicBySubdomain(subdomain: string, logger: Logger): Pr
 	return matched[0];
 }
 
-export async function createTopic(data: TopicFormInput, actingUserId: string, logger: Logger): Promise<TopicDBRead> {
+export async function createTopic(data: TopicInsert, actingUserId: string, logger: Logger): Promise<TopicDBRead> {
 	logger.debug(`Creating topic ${data.subdomain}`);
 	let result: TopicDBRead;
 	try {
@@ -99,7 +99,7 @@ export async function createTopic(data: TopicFormInput, actingUserId: string, lo
 
 export async function updateTopic(
 	id: string,
-	data: Partial<TopicFormInput>,
+	data: Partial<TopicInsert>,
 	actingUserId: string,
 	logger: Logger,
 ): Promise<TopicDBRead> {

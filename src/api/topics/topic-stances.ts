@@ -39,7 +39,7 @@ export async function _postHandler({ request, ctx, params }: RequestInfo): Promi
 	try {
 		const body = await request.json();
 		const parsed = stancesSchemas.apiInsert.parse(body);
-		const stance = await d1.createStance({ ...parsed, topicId }, userId, ctx.logger);
+		const stance = await d1.createStance(topicId, parsed, userId, ctx.logger);
 		const { uri, cid } = await pds.syncStanceAtpRecord(stance, ctx.logger);
 		await d1.setStanceAtpRecord(stance.id, uri, cid, ctx.logger);
 		return apiSuccessResponse(stance, 201);

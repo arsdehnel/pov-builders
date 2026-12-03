@@ -92,8 +92,8 @@ export function makeUserRow(overrides?: Partial<UserDBRead>): UserDBRead {
 export function makeScenarioRow(overrides?: Partial<ScenarioDBRead>): ScenarioDBRead {
 	return {
 		id: TEST_ID,
-		topicId: TEST_TOPIC_ID,
-		valueId: null,
+		valueId: TEST_VALUE_ID,
+		title: 'A test scenario',
 		text: 'A test scenario situation',
 		order: 0,
 		createdAt: '2024-01-01T00:00:00Z',

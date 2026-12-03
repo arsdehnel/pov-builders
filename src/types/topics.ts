@@ -3,4 +3,4 @@ import type { topics } from '@/models';
 import type { topicsSchemas } from '@/schemas';
 
 export type TopicDBRead = typeof topics.$inferSelect;
-export type TopicFormInput = z.input<typeof topicsSchemas.form>;
+export type TopicInsert = z.infer<typeof topicsSchemas.apiInsert>;

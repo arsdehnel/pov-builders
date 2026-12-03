@@ -57,8 +57,8 @@ interface Value {
 
 interface Scenario {
 	id: string;
-	topicId: string;
-	valueId: string | null;
+	valueId: string;
+	title: string;
 	text: string;
 	order: number;
 }
@@ -286,25 +286,27 @@ async function syncScenarios(topic: Topic, topicDir: string): Promise<void> {
 		console.log(chalk`\n    👉 Processing scenario {yellow ${filename}}`);
 		const content = await readFile(join(scenariosDir, filename), 'utf-8');
 		const fm = matter(content).data as {
-			valueSlug?: string;
+			valueSlug: string;
 			order: number;
+			title: string;
 			text: string;
 			choices: Array<{ text: string; stanceSlug: string }>;
 		};
 
-		let valueId: string | null = null;
-		if (fm.valueSlug) {
-			const value = valueBySlug.get(fm.valueSlug);
-			if (!value) {
-				throw new Error(`Unknown valueSlug "${fm.valueSlug}" in ${filename}`);
-			}
-			valueId = value.id;
+		if (!fm.valueSlug) {
+			throw new Error(`Missing valueSlug in ${filename}`);
 		}
+		const value = valueBySlug.get(fm.valueSlug);
+		if (!value) {
+			throw new Error(`Unknown valueSlug "${fm.valueSlug}" in ${filename}`);
+		}
+		const valueId = value.id;
 
-		const key = `${valueId ?? 'null'}:${fm.order}`;
+		const key = `${valueId}:${fm.order}`;
 		contentKeys.add(key);
 
 		const payload = {
+			title: fm.title,
 			text: fm.text.trim(),
 			order: fm.order,
 			valueId,
@@ -326,7 +328,7 @@ async function syncScenarios(topic: Topic, topicDir: string): Promise<void> {
 	}
 
 	for (const scenario of existingScenarios) {
-		const key = `${scenario.valueId ?? 'null'}:${scenario.order}`;
+		const key = `${scenario.valueId}:${scenario.order}`;
 		if (!contentKeys.has(key)) {
 			await apiRequest('DELETE', `/topics/${topic.id}/scenarios/${scenario.id}`);
 			console.log(chalk`      ✅ Deleted scenario: ${scenario.id}`);
