@@ -1,10 +1,13 @@
 import { vi } from 'vitest';
-import type { StanceDBRead, TopicDBRead, UserDBRead, ValueDBRead } from '@/types';
+import type { ScenarioChoiceDBRead, ScenarioDBRead, StanceDBRead, TopicDBRead, UserDBRead, ValueDBRead } from '@/types';
 
 export const TEST_ID = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
 export const TEST_ID_2 = 'cccccccc-cccc-cccc-cccc-cccccccccccc';
 export const TEST_TOPIC_ID = 'dddddddd-dddd-dddd-dddd-dddddddddddd';
 export const TEST_USER_ID = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+export const TEST_VALUE_ID = 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee';
+export const TEST_SCENARIO_ID = 'ffffffff-ffff-ffff-ffff-ffffffffffff';
+export const TEST_STANCE_ID = '11111111-1111-1111-1111-111111111111';
 
 export function makeTopicRow(overrides?: Partial<TopicDBRead>): TopicDBRead {
 	return {
@@ -77,6 +80,41 @@ export function makeUserRow(overrides?: Partial<UserDBRead>): UserDBRead {
 		role: 'BASIC',
 		createdAt: '2024-01-01T00:00:00Z',
 		createdBy: null,
+		updatedAt: null,
+		updatedBy: null,
+		deletedAt: null,
+		deletedBy: null,
+		...overrides,
+	};
+}
+
+export function makeScenarioRow(overrides?: Partial<ScenarioDBRead>): ScenarioDBRead {
+	return {
+		id: TEST_ID,
+		topicId: TEST_TOPIC_ID,
+		valueId: null,
+		type: 'SCENARIO',
+		text: 'A test scenario situation',
+		order: 0,
+		createdAt: '2024-01-01T00:00:00Z',
+		createdBy: TEST_USER_ID,
+		updatedAt: null,
+		updatedBy: null,
+		deletedAt: null,
+		deletedBy: null,
+		...overrides,
+	};
+}
+
+export function makeScenarioChoiceRow(overrides?: Partial<ScenarioChoiceDBRead>): ScenarioChoiceDBRead {
+	return {
+		id: TEST_ID,
+		scenarioId: TEST_SCENARIO_ID,
+		stanceId: TEST_STANCE_ID,
+		text: 'A test choice',
+		order: 0,
+		createdAt: '2024-01-01T00:00:00Z',
+		createdBy: TEST_USER_ID,
 		updatedAt: null,
 		updatedBy: null,
 		deletedAt: null,

@@ -16,5 +16,9 @@ export default [
 	route('/topics/:topicId/stances/:stanceId', topicsRoutes.topicStance),
 	route('/topics/:topicId/values', topicsRoutes.topicValues),
 	route('/topics/:topicId/values/:valueId', topicsRoutes.topicValue),
+	route('/topics/:topicId/scenarios', topicsRoutes.topicScenarios),
+	route('/topics/:topicId/scenarios/:scenarioId', topicsRoutes.topicScenario),
+	route('/topics/:topicId/scenarios/:scenarioId/choices', topicsRoutes.topicScenarioChoices),
+	route('/topics/:topicId/scenarios/:scenarioId/choices/:choiceId', topicsRoutes.topicScenarioChoice),
 	route('*', () => Response.json({ success: false, error: 'Not found' }, { status: 404 })),
 ];
