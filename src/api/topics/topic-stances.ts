@@ -1,3 +1,4 @@
+import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
 import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
@@ -14,8 +15,8 @@ export default {
  * @private - exported for testing only, do not use directly
  */
 export async function _getHandler({ ctx, params }: RequestInfo): Promise<Response> {
-	const topicId = validateUuid(params.topicId) ? params.topicId : null;
-	if (!topicId) return Response.json({ success: false, error: 'Invalid topic ID' }, { status: 400 });
+	const topicId = params.topicId;
+	if (!validateUuid(topicId)) throw new InvalidUUIDError(topicId, 'Topic');
 
 	try {
 		const data = await d1.getStancesByTopicId(topicId, ctx.logger);
@@ -32,8 +33,8 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 export async function _postHandler({ request, ctx, params }: RequestInfo): Promise<Response> {
 	// biome-ignore lint/style/noNonNullAssertion: guaranteed by requireAuthentication interrupter
 	const userId = ctx.user!.id;
-	const topicId = validateUuid(params.topicId) ? params.topicId : null;
-	if (!topicId) return Response.json({ success: false, error: 'Invalid topic ID' }, { status: 400 });
+	const topicId = params.topicId;
+	if (!validateUuid(topicId)) throw new InvalidUUIDError(topicId, 'Topic');
 
 	try {
 		const body = await request.json();
