@@ -116,6 +116,10 @@
 				{
 					"pattern": "integration.pov.builders",
 					"custom_domain": true
+				},
+				{
+					"pattern": "*.integration.pov.builders",
+					"custom_domain": true
 				}
 			],
 			"durable_objects": {
@@ -155,6 +159,59 @@
 			},
 			"vars": {
 				"APP_BASE_URL": "https://integration.pov.builders",
+				"ATPROTO_OAUTH_SCOPE": "atproto",
+				"SESSION_ID_COOKIE_KEY": "pov-builders-session-id",
+				"SESSION_TIMEOUT_SECONDS": 1209600
+			}
+		},
+		"staging": {
+			"routes": [
+				{
+					"pattern": "staging.pov.builders",
+					"custom_domain": true
+				},
+				{
+					"pattern": "*.staging.pov.builders",
+					"custom_domain": true
+				}
+			],
+			"durable_objects": {
+				"bindings": [
+					{
+						"name": "DO_BROWSER_SESSION",
+						"class_name": "BrowserSessionDurableObject"
+					},
+					{
+						"name": "DO_ATP_AUTH",
+						"class_name": "AtpOAuthDurableObject"
+					}
+				]
+			},
+			// pnpm exec wrangler d1 create pov-builders-staging
+			"d1_databases": [
+				{
+					"binding": "D1_POV_BUILDERS",
+					"database_name": "pov-builders-staging",
+					"database_id": "b0b8515f-5679-4592-b171-00015b76c040",
+					"migrations_dir": "drizzle",
+					"migrations_pattern": "drizzle/*/migration.sql"
+				}
+			],
+			// pnpm exec wrangler kv namespace create pov-builders-oauth-state-staging
+			"kv_namespaces": [{ "binding": "KV_OAUTH_STATE", "id": "6c960bde2d384a9ea3de29b9dacdc9a0" }],
+			// pnpm wrangler secret put <secret binding> --env staging
+			"secrets": {
+				"required": [
+					"ALLOWED_DIDS",
+					"ATP_SERVICE_APP_PASSWORD",
+					"ATP_SERVICE_DID",
+					"BROWSER_SESSION_SIGNING_KEY",
+					"OAUTH_STATE_KV_ENCRYPTION_KEYS",
+					"OAUTH_TOKEN_KV_ENCRYPTION_KEYS"
+				]
+			},
+			"vars": {
+				"APP_BASE_URL": "https://staging.pov.builders",
 				"ATPROTO_OAUTH_SCOPE": "atproto",
 				"SESSION_ID_COOKIE_KEY": "pov-builders-session-id",
 				"SESSION_TIMEOUT_SECONDS": 1209600
