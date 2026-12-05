@@ -1,4 +1,5 @@
 import type { DefaultAppContext, RequestInfo } from 'rwsdk/worker';
+import { envs } from '@/data/navigation';
 import { d1 } from '@/repositories';
 
 export default async function topicMiddleware({ ctx, request }: RequestInfo<DefaultAppContext>): Promise<void> {
@@ -11,7 +12,7 @@ export default async function topicMiddleware({ ctx, request }: RequestInfo<Defa
 		subdomain = hostname.split('.')[0];
 	}
 
-	if (subdomain) {
+	if (subdomain && !envs.includes(subdomain)) {
 		try {
 			ctx.topic = await d1.getTopicBySubdomain(subdomain, ctx.logger);
 		} catch {
