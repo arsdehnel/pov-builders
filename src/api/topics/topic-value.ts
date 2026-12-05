@@ -1,3 +1,4 @@
+import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
 import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
@@ -15,8 +16,8 @@ export default {
  * @private - exported for testing only, do not use directly
  */
 export async function _getHandler({ ctx, params }: RequestInfo): Promise<Response> {
-	const id = validateUuid(params.valueId) ? params.valueId : null;
-	if (!id) return Response.json({ success: false, error: 'Invalid value ID' }, { status: 400 });
+	const id = params.valueId;
+	if (!validateUuid(id)) throw new InvalidUUIDError(id, 'Value');
 
 	try {
 		const value = await d1.getValueById(id, ctx.logger);
@@ -33,8 +34,8 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 export async function _putHandler({ request, ctx, params }: RequestInfo): Promise<Response> {
 	// biome-ignore lint/style/noNonNullAssertion: guaranteed by requireAuthentication interrupter
 	const userId = ctx.user!.id;
-	const id = validateUuid(params.valueId) ? params.valueId : null;
-	if (!id) return Response.json({ success: false, error: 'Invalid value ID' }, { status: 400 });
+	const id = params.valueId;
+	if (!validateUuid(id)) throw new InvalidUUIDError(id, 'Value');
 
 	try {
 		const body = await request.json();
@@ -55,8 +56,8 @@ export async function _putHandler({ request, ctx, params }: RequestInfo): Promis
 export async function _deleteHandler({ ctx, params }: RequestInfo): Promise<Response> {
 	// biome-ignore lint/style/noNonNullAssertion: guaranteed by requireAuthentication interrupter
 	const userId = ctx.user!.id;
-	const id = validateUuid(params.valueId) ? params.valueId : null;
-	if (!id) return Response.json({ success: false, error: 'Invalid value ID' }, { status: 400 });
+	const id = params.valueId;
+	if (!validateUuid(id)) throw new InvalidUUIDError(id, 'Value');
 
 	try {
 		const value = await d1.deleteValue(id, userId, ctx.logger);

@@ -7,7 +7,7 @@ import { views } from '@/models';
 import type { ViewDBRead } from '@/types';
 
 export async function upsertView(
-	data: { topicId: string; overallStanceId: string; label?: string },
+	data: { topicId: string; overallStanceId?: string | null; label?: string },
 	actingUserId: string,
 	logger: Logger,
 ): Promise<ViewDBRead> {
@@ -20,13 +20,13 @@ export async function upsertView(
 			userId: actingUserId,
 			topicId: data.topicId,
 			label,
-			overallStanceId: data.overallStanceId,
+			overallStanceId: data.overallStanceId ?? null,
 			createdBy: actingUserId,
 		})
 		.onConflictDoUpdate({
 			target: [views.userId, views.topicId, views.label],
 			set: {
-				overallStanceId: data.overallStanceId,
+				overallStanceId: data.overallStanceId ?? null,
 				updatedAt: sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`,
 				updatedBy: actingUserId,
 			},

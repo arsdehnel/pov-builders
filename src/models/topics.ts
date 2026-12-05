@@ -11,10 +11,13 @@ export const topics = snakeCase.table(
 			.$defaultFn(() => crypto.randomUUID()),
 		subdomain: text().notNull(),
 		title: text().notNull(),
+		description: text(),
 		atpUri: text(),
 		atpCid: text(),
 		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
-		createdBy: text().references((): AnySQLiteColumn => users.id),
+		createdBy: text()
+			.notNull()
+			.references((): AnySQLiteColumn => users.id),
 		updatedAt: text(),
 		updatedBy: text().references((): AnySQLiteColumn => users.id),
 		deletedAt: text(),

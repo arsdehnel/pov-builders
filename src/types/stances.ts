@@ -3,4 +3,4 @@ import type { stances } from '@/models';
 import type { stancesSchemas } from '@/schemas';
 
 export type StanceDBRead = typeof stances.$inferSelect;
-export type StanceFormInput = z.input<typeof stancesSchemas.form>;
+export type StanceInsert = z.infer<typeof stancesSchemas.apiInsert>;

@@ -27,7 +27,7 @@ export default async function Pages__views__reflect({ ctx }: RequestInfo): Promi
 	if (userId) {
 		try {
 			const view = await d1.getViewByUserIdAndTopicId(userId, ctx.topic.id, ctx.logger);
-			overallStance = stanceMap.get(view.overallStanceId);
+			overallStance = view.overallStanceId ? stanceMap.get(view.overallStanceId) : undefined;
 			const viewValues = await d1.getViewValuesByViewId(view.id, ctx.logger);
 			for (const pv of viewValues) {
 				const stance = stanceMap.get(pv.stanceId);

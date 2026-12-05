@@ -23,6 +23,7 @@ const permissions = {
 	},
 	views: {
 		read: ['BASIC', 'ADMIN'],
+		create: ['BASIC', 'ADMIN'],
 		update: ['BASIC', 'ADMIN'],
 		delete: ['BASIC', 'ADMIN'],
 	},
@@ -47,6 +48,24 @@ const permissions = {
 		create: ['ADMIN'],
 		update: ['ADMIN'],
 		delete: ['ADMIN'],
+	},
+	scenarios: {
+		read: ['*'],
+		create: ['ADMIN'],
+		update: ['ADMIN'],
+		delete: ['ADMIN'],
+	},
+	'scenario-choices': {
+		read: ['*'],
+		create: ['ADMIN'],
+		update: ['ADMIN'],
+		delete: ['ADMIN'],
+	},
+	'scenario-responses': {
+		read: ['BASIC', 'ADMIN'],
+		create: ['BASIC', 'ADMIN'],
+		update: ['BASIC', 'ADMIN'],
+		delete: ['BASIC', 'ADMIN'],
 	},
 } as const satisfies Record<string, Record<string, RoleEntry[]>>;
 

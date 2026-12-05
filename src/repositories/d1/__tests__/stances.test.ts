@@ -105,7 +105,6 @@ describe('getStanceById', () => {
 
 describe('createStance', () => {
 	const data = {
-		topicId: TEST_TOPIC_ID,
 		slug: 'test-stance',
 		label: 'Test Stance',
 		icon: 'circle',
@@ -121,13 +120,13 @@ describe('createStance', () => {
 	it('returns the inserted stance', async () => {
 		const stance = makeStanceRow();
 		insertFn.mockResolvedValue([stance]);
-		expect(await createStance(data, TEST_USER_ID, createNoopLogger())).toEqual(stance);
+		expect(await createStance(TEST_TOPIC_ID, data, TEST_USER_ID, createNoopLogger())).toEqual(stance);
 	});
 
 	it('calls logger.debug and logger.info on success', async () => {
 		const logger = makeSpyLogger();
 		insertFn.mockResolvedValue([makeStanceRow()]);
-		await createStance(data, TEST_USER_ID, logger);
+		await createStance(TEST_TOPIC_ID, data, TEST_USER_ID, logger);
 		expect(logger.debug).toHaveBeenCalled();
 		expect(logger.info).toHaveBeenCalled();
 	});
@@ -135,7 +134,7 @@ describe('createStance', () => {
 	it('throws DatabaseOperationError when the DB throws (e.g. duplicate slug)', async () => {
 		const logger = makeSpyLogger();
 		insertFn.mockRejectedValue(new Error('UNIQUE constraint failed: stances.topic_id, stances.slug'));
-		await expect(createStance(data, TEST_USER_ID, logger)).rejects.toBeInstanceOf(DatabaseOperationError);
+		await expect(createStance(TEST_TOPIC_ID, data, TEST_USER_ID, logger)).rejects.toBeInstanceOf(DatabaseOperationError);
 		expect(logger.error).toHaveBeenCalled();
 	});
 });

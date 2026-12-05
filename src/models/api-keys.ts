@@ -20,7 +20,9 @@ export const apiKeys = snakeCase.table(
 			.notNull()
 			.$defaultFn(() => `sb_std_${crypto.randomBytes(32).toString('hex')}`),
 		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),
-		createdBy: text().references((): AnySQLiteColumn => users.id),
+		createdBy: text()
+			.notNull()
+			.references((): AnySQLiteColumn => users.id),
 		updatedAt: text(),
 		updatedBy: text().references((): AnySQLiteColumn => users.id),
 		deletedAt: text(),
