@@ -1,3 +1,9 @@
+## [1.5.1](https://github.com/arsdehnel/pov-builders/compare/v1.5.0...v1.5.1) (2026-12-05)
+
+### Bug Fixes
+
+* explicit non-prod topic-level subdomains ([7b87896](https://github.com/arsdehnel/pov-builders/commit/7b87896a8941b8f454adb8205e5439d05e899127))
+
 ## [1.5.0](https://github.com/arsdehnel/pov-builders/compare/v1.4.1...v1.5.0) (2026-12-05)
 
 ### Features
