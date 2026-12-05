@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/arsdehnel/pov-builders/compare/v1.4.0...v1.4.1) (2026-12-05)
+
+### Bug Fixes
+
+* use the full env name in routing ([cff83eb](https://github.com/arsdehnel/pov-builders/commit/cff83eb498ef4feafb167896437b99d9620f2abd))
+
 ## [1.4.0](https://github.com/arsdehnel/pov-builders/compare/v1.3.4...v1.4.0) (2026-12-05)
 
 ### Features
