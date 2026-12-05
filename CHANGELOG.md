@@ -1,3 +1,20 @@
+## [1.4.0](https://github.com/arsdehnel/pov-builders/compare/v1.3.4...v1.4.0) (2026-12-05)
+
+### Features
+
+* add APIs for the scenario stuff ([3a24f23](https://github.com/arsdehnel/pov-builders/commit/3a24f2301a8aa7a519cb8101f01e7399968c022f))
+* add scenario tables to support cyoa builder ([3ede175](https://github.com/arsdehnel/pov-builders/commit/3ede17537509504296c4fac7d56e09e82e536fee))
+* content for scenarios and content script updated to populate it ([d3772d3](https://github.com/arsdehnel/pov-builders/commit/d3772d35a6e37d7c9ad104307a778dc07ec1d2ab))
+* scenario response repository layer ([0a8dd6c](https://github.com/arsdehnel/pov-builders/commit/0a8dd6c1d4884878674f12a20230f99b020810e1))
+
+### Bug Fixes
+
+* createdBy should never be null except on users table ([1c9c2f0](https://github.com/arsdehnel/pov-builders/commit/1c9c2f0c544ce51faa8e7d5f202065cfb86dc197))
+* more validation streamlining ([4f07695](https://github.com/arsdehnel/pov-builders/commit/4f07695ab503327868958547520549fd7a36c79e))
+* overall stance is now optional ([b6b8f60](https://github.com/arsdehnel/pov-builders/commit/b6b8f608910708237ce173a0d43b8aaf0936be09))
+* simplify data model to remove hot take scenarios ([0196dac](https://github.com/arsdehnel/pov-builders/commit/0196dacc2c377ceed3a9acd749755fe48bc68bc6))
+* upgrade rwsdk-atp ([1a23630](https://github.com/arsdehnel/pov-builders/commit/1a23630374fb81ba76134f4291cdec0e2faaa1ec))
+
 ## [1.3.4](https://github.com/arsdehnel/pov-builders/compare/v1.3.3...v1.3.4) (2026-11-28)
 
 ### Bug Fixes
