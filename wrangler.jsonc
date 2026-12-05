@@ -114,7 +114,7 @@
 		"integration": {
 			"routes": [
 				{
-					"pattern": "int.pov.builders",
+					"pattern": "integration.pov.builders",
 					"custom_domain": true
 				}
 			],
@@ -154,7 +154,7 @@
 				]
 			},
 			"vars": {
-				"APP_BASE_URL": "https://int.pov.builders",
+				"APP_BASE_URL": "https://integration.pov.builders",
 				"ATPROTO_OAUTH_SCOPE": "atproto",
 				"SESSION_ID_COOKIE_KEY": "pov-builders-session-id",
 				"SESSION_TIMEOUT_SECONDS": 1209600
