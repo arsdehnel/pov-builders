@@ -1,20 +1,29 @@
 'use server';
 
+import { env } from 'cloudflare:workers';
+import { saveSession } from '@arsdehnel/rwsdk-atp/browser-sessions';
 import { type ActionState, actionErrorResponse, actionSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
-import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { d1, pds } from '@/repositories';
 import type { ViewDBRead } from '@/types';
 
-export const saveView = serverAction([requireAuthentication, requirePermissions('views:update'), _saveView]);
+// No requireAuthentication — guest user creation is handled inline in _saveView.
+// All authenticated roles (GUEST, BASIC, ADMIN) may create/update views.
+export const saveView = serverAction([_saveView]);
 
 /**
  * @private - exported for testing only, do not use directly
  */
 export async function _saveView(data: { topicId: string; overallStanceId: string }): Promise<ActionState<ViewDBRead>> {
-	const { ctx } = requestInfo;
-	// biome-ignore lint/style/noNonNullAssertion: guaranteed by requireAuthentication in serverAction chain
-	const { id: userId, did } = ctx.user!;
+	const { ctx, request, response } = requestInfo;
+
+	if (!ctx.user) {
+		const guest = await d1.createGuestUser(ctx.logger);
+		await saveSession(env, request.url, null, response.headers, { userId: guest.id, did: null });
+		ctx.user = guest;
+	}
+
+	const { id: userId, did } = ctx.user;
 
 	try {
 		const view = await d1.upsertView(data, userId, ctx.logger);

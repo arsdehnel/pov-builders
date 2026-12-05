@@ -43,7 +43,10 @@ describe('actions', () => {
 	});
 
 	it('all serverAction calls include requireAuthentication', () => {
+		// These actions handle authentication inline (guest user creation) rather than via interrupter
+		const guestInlineActions = new Set(['actions/views.ts', 'actions/view-values.ts']);
 		const bad = files.filter(f => {
+			if (guestInlineActions.has(rel(f))) return false;
 			const content = read(f);
 			const matches = [...content.matchAll(/serverAction\(\[([\s\S]*?)\]\)/g)].map(m => String(m[1]));
 			if (matches.length === 0) return false;
@@ -53,7 +56,10 @@ describe('actions', () => {
 	});
 
 	it('all serverAction calls include requirePermissions', () => {
+		// These actions handle authentication and authorization inline (guest user creation)
+		const guestInlineActions = new Set(['actions/views.ts', 'actions/view-values.ts']);
 		const bad = files.filter(f => {
+			if (guestInlineActions.has(rel(f))) return false;
 			const content = read(f);
 			const matches = [...content.matchAll(/serverAction\(\[([\s\S]*?)\]\)/g)].map(m => String(m[1]));
 			if (matches.length === 0) return false;
