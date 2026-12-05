@@ -1,3 +1,13 @@
+## [1.5.0](https://github.com/arsdehnel/pov-builders/compare/v1.4.1...v1.5.0) (2026-12-05)
+
+### Features
+
+* subdomain routing and staging environment ([5a5ab3f](https://github.com/arsdehnel/pov-builders/commit/5a5ab3fa1ea3325dec4301ca9f32469e263156b1))
+
+### Bug Fixes
+
+* ignore env names as subdomains before logging ([dda6693](https://github.com/arsdehnel/pov-builders/commit/dda6693fc20d1c41f265112153dd9b4376ab361e))
+
 ## [1.4.1](https://github.com/arsdehnel/pov-builders/compare/v1.4.0...v1.4.1) (2026-12-05)
 
 ### Bug Fixes
