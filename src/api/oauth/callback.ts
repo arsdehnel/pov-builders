@@ -43,8 +43,8 @@ async function get({ ctx, request, response }: RequestInfo): Promise<Response> {
 		return new Response(null, { status: 302, headers: response.headers });
 	}
 
-	const savedUser = await d1.upsertUser(session.did, handle, null, ctx.logger);
-	ctx.logger.info(`Upserted user for did: ${session.did}`);
+	const savedUser = await d1.upsertAtpUser(session.did, handle, null, ctx.logger);
+	ctx.logger.info(`Upserted ATP user for did: ${session.did}`);
 
 	await saveSession(env, request.url, null, response.headers, { did: session.did, userId: savedUser.id });
 	ctx.logger.info(`Saved session for did: ${session.did}`);
