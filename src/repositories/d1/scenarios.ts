@@ -3,7 +3,7 @@ import type { Logger } from '@arsdehnel/rwsdk-atp/logger';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
-import { scenarios, values } from '@/models';
+import { scenarios } from '@/models';
 import { DatabaseOperationError } from '@/repositories/errors';
 import type { ScenarioDBRead, ScenarioInsert } from '@/types';
 
