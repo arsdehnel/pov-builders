@@ -117,8 +117,17 @@
 					"pattern": "integration.pov.builders",
 					"custom_domain": true
 				},
+				// custom domains don't support wildcards, so we need to add a route for each subdomain we want to support
 				{
-					"pattern": "*.integration.pov.builders",
+					"pattern": "ai.integration.pov.builders",
+					"custom_domain": true
+				},
+				{
+					"pattern": "urban-development.integration.pov.builders",
+					"custom_domain": true
+				},
+				{
+					"pattern": "healthcare.integration.pov.builders",
 					"custom_domain": true
 				}
 			],
@@ -170,8 +179,17 @@
 					"pattern": "staging.pov.builders",
 					"custom_domain": true
 				},
+				// custom domains don't support wildcards, so we need to add a route for each subdomain we want to support
 				{
-					"pattern": "*.staging.pov.builders",
+					"pattern": "ai.staging.pov.builders",
+					"custom_domain": true
+				},
+				{
+					"pattern": "urban-development.staging.pov.builders",
+					"custom_domain": true
+				},
+				{
+					"pattern": "healthcare.staging.pov.builders",
 					"custom_domain": true
 				}
 			],
