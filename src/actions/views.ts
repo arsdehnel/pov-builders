@@ -19,8 +19,10 @@ export async function _saveView(data: { topicId: string; overallStanceId: string
 	try {
 		const view = await d1.upsertView(data, userId, ctx.logger);
 
-		const { uri, cid } = await pds.syncViewAtpRecord(view, [], did, ctx.logger);
-		await d1.setViewAtpRecord(view.id, uri, cid, ctx.logger);
+		if (did) {
+			const { uri, cid } = await pds.syncViewAtpRecord(view, [], did, ctx.logger);
+			await d1.setViewAtpRecord(view.id, uri, cid, ctx.logger);
+		}
 
 		return actionSuccessResponse<ViewDBRead>(view);
 	} catch (error) {

@@ -44,8 +44,10 @@ export async function _saveViewValue(data: {
 		);
 
 		const viewValues = await d1.getViewValuesByViewId(view.id, ctx.logger);
-		const { uri, cid } = await pds.syncViewAtpRecord(view, viewValues, did, ctx.logger);
-		await d1.setViewAtpRecord(view.id, uri, cid, ctx.logger);
+		if (did) {
+			const { uri, cid } = await pds.syncViewAtpRecord(view, viewValues, did, ctx.logger);
+			await d1.setViewAtpRecord(view.id, uri, cid, ctx.logger);
+		}
 
 		return actionSuccessResponse<ViewValueDBRead>(viewValue);
 	} catch (error) {
