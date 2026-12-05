@@ -2,7 +2,7 @@ import { EnterIcon, ExitIcon, HomeIcon } from '@radix-ui/react-icons';
 import type { Permission } from '@/types';
 
 export type ViewMode = { key: string; label: string };
-
+export const envs = ['integration', 'staging'];
 export const VIEW_MODES: ViewMode[] = [
 	{ key: 'survey', label: 'Survey' },
 	{ key: 'statements', label: 'Statements' },
@@ -61,7 +61,7 @@ export function topicUrl(subdomain: string, currentHostname: string): string {
 		return `/dev/topic/${subdomain}`;
 	}
 	const cfDomain = 'pov.builders';
-	const envs = ['integration', 'staging'];
+
 	const [firstPortion, ...rest] = currentHostname.split('.');
 	if (envs.includes(firstPortion) || currentHostname === cfDomain) {
 		return `https://${subdomain}.${currentHostname}`;
