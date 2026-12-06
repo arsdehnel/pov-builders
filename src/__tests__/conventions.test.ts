@@ -183,6 +183,34 @@ describe('pages', () => {
 		expect(bad, 'Page component default export must be a function named with the Pages__ prefix').toStrictEqual([]);
 	});
 
+	it('all page component files export a default function named after their path', () => {
+		// Rule: Pages__<path> where directories become __ and hyphens become _
+		// exclusions:
+		//   utils for error handler methods
+		//   _-prefixed files that are helpers for dev mode, not actual page components
+		// e.g. src/pages/admin/users/not-found.tsx → Pages__admin__users__not_found
+		const pageFiles = files.filter(p => p.endsWith('.tsx') && !p.endsWith('pages/utils.tsx') && !p.includes('/_'));
+		const bad: string[] = [];
+		for (const p of pageFiles) {
+			const relPath = rel(p); // e.g. "pages/admin/users/not-found.tsx"
+			const pathPart = relPath.replace(/^pages\//, '').replace(/\.tsx$/, '');
+			const expectedName = `Pages__${pathPart.replace(/-/g, '_').replace(/\//g, '__')}`;
+			const content = read(p);
+			const match = content.match(/^export default (?:async )?function (\w+)/m);
+			if (!match) {
+				bad.push(`${relPath} — no "export default [async] function <name>" found`);
+				continue;
+			}
+			if (match[1] !== expectedName) {
+				bad.push(`${relPath} — function is named "${match[1]}", expected "${expectedName}"`);
+			}
+		}
+		expect(
+			bad,
+			`Page component function names must follow Pages__<path> convention (directories → __, hyphens → _)`,
+		).toStrictEqual([]);
+	});
+
 	it('all page routes files export a named document-type map, not a bare array', () => {
 		const routeFiles = files.filter(p => p.endsWith('_routes.ts') || p.endsWith('_routes.tsx'));
 		const bad: string[] = [];

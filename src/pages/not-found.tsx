@@ -1,7 +1,7 @@
 import type { RequestInfo } from 'rwsdk/worker';
 import StandardLayout from '@/layouts/standard';
 
-export default function NotFound({ ctx }: RequestInfo): React.JSX.Element {
+export default function Pages__not_found({ ctx }: RequestInfo): React.JSX.Element {
 	return (
 		<StandardLayout siteSection="" ctx={ctx}>
 			<div style={{ padding: '2rem', textAlign: 'center' }}>

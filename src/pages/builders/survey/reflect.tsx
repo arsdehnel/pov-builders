@@ -9,7 +9,7 @@ import reflectStylesUrl from './reflect.less?url';
 
 type StanceSummary = { icon: string; label: string; color: string };
 
-export default async function Pages__views__reflect({ ctx }: RequestInfo): Promise<React.JSX.Element> {
+export default async function Pages__builders__survey__reflect({ ctx }: RequestInfo): Promise<React.JSX.Element> {
 	if (!ctx.topic) {
 		return <p>No topic set, cannot view the reflect page</p>;
 	}

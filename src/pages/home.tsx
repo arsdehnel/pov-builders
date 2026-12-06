@@ -5,7 +5,7 @@ import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
 import homeStylesUrl from './home.less?url';
 
-export default async function Pages__root({ ctx, request }: RequestInfo): Promise<React.JSX.Element> {
+export default async function Pages__home({ ctx, request }: RequestInfo): Promise<React.JSX.Element> {
 	const topics = await d1.getTopics(ctx.logger);
 	const hostname = new URL(request.url).hostname;
 

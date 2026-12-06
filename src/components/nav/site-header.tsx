@@ -37,7 +37,12 @@ export default async function SiteHeader({
 					/>
 				</div>
 				<div className="profile-wrapper">
-					<NavProfile userDid={ctx.session?.did ?? null} userHandle={ctx.user?.handle} profileNavItems={profileNavItems} />
+					<NavProfile
+						userDid={ctx.session?.did ?? null}
+						userHandle={ctx.user?.handle}
+						userRole={ctx.user?.role ?? null}
+						profileNavItems={profileNavItems}
+					/>
 				</div>
 			</header>
 		</>

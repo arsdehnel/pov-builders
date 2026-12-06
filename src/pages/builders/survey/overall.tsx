@@ -4,9 +4,8 @@ import StanceRadioCards from '@/components/survey/stance-radio-cards';
 import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
 import stanceRadioCardsStylesUrl from '../../../components/survey/stance-radio-cards.less?url';
-import surveyStylesUrl from './survey.less?url';
 
-export default async function Pages__views__survey({ ctx, request }: RequestInfo): Promise<React.JSX.Element> {
+export default async function Pages__builders__survey__overall({ ctx, request }: RequestInfo): Promise<React.JSX.Element> {
 	if (!ctx.topic) {
 		return <p>No topic set, cannot view the survey</p>;
 	}
@@ -37,7 +36,6 @@ export default async function Pages__views__survey({ ctx, request }: RequestInfo
 
 	return (
 		<StandardLayout siteSection="builders" ctx={ctx}>
-			<link rel="stylesheet" href={surveyStylesUrl} precedence="component" />
 			<link rel="stylesheet" href={stanceRadioCardsStylesUrl} precedence="component" />
 			<div className="survey-view">
 				<p>Which one of these best describes your overall stance on {ctx.topic.title}?</p>

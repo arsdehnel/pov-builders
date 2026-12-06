@@ -19,7 +19,9 @@ export async function _saveView(data: { topicId: string; overallStanceId: string
 
 	if (!ctx.user) {
 		const guest = await d1.createGuestUser(ctx.logger);
-		await saveSession(env, request.url, null, response.headers, { userId: guest.id, did: null });
+		// this session SHOULD NEVER be null because of the ensureSession interrupter but since that is on page load and
+		// this is a server action they aren't explicitly linked and thus we check
+		await saveSession(env, request.url, ctx.session?.sessionId ?? null, response.headers, { userId: guest.id, did: null });
 		ctx.user = guest;
 	}
 

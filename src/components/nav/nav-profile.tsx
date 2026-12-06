@@ -11,13 +11,58 @@ function getInitials(handle: string): string {
 export default function NavProfile({
 	userDid,
 	userHandle,
+	userRole,
 	profileNavItems,
 }: {
 	userDid: string | null;
 	userHandle?: string | null;
+	userRole?: string | null;
 	profileNavItems: ClientNavItem[];
 }): React.ReactNode {
 	if (!userDid) {
+		if (userRole === 'GUEST') {
+			const loginItem = profileNavItems.find(i => i.key === 'login');
+			const logoutItem = profileNavItems.find(i => i.key === 'logout');
+			return (
+				<DropdownMenu.Root>
+					<DropdownMenu.Trigger asChild>
+						<button type="button" className={styles.trigger} aria-label="Profile menu">
+							<Avatar.Root className={`${styles.avatarRoot} ${styles.avatarRootGuest}`}>
+								<Avatar.Fallback className={styles.avatarFallback} delayMs={0}>
+									G
+								</Avatar.Fallback>
+							</Avatar.Root>
+						</button>
+					</DropdownMenu.Trigger>
+					<DropdownMenu.Portal>
+						<DropdownMenu.Content className={styles.content} align="end" sideOffset={8}>
+							<div className={styles.handle}>Browsing as guest</div>
+							<DropdownMenu.Separator className={styles.separator} />
+							{loginItem && (
+								<DropdownMenu.Item asChild>
+									<a href={loginItem.href} className={styles.item}>
+										Sign in / Create account
+									</a>
+								</DropdownMenu.Item>
+							)}
+							{logoutItem && (
+								<>
+									<DropdownMenu.Separator className={styles.separator} />
+									<DropdownMenu.Item className={styles.item} onSelect={(e: Event): void => e.preventDefault()}>
+										<form method="post" action={logoutItem.href} className={styles.signOutForm}>
+											<button type="submit" className={styles.signOutButton}>
+												{logoutItem.label}
+											</button>
+										</form>
+									</DropdownMenu.Item>
+								</>
+							)}
+						</DropdownMenu.Content>
+					</DropdownMenu.Portal>
+				</DropdownMenu.Root>
+			);
+		}
+
 		const loginItem = profileNavItems.find(i => i.key === 'login');
 		return loginItem ? (
 			<a href={loginItem.href} className={styles.signInLink}>

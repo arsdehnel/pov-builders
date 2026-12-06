@@ -18,7 +18,7 @@ const permissions = {
 		delete: ['BASIC', 'ADMIN'],
 	},
 	auth: {
-		login: ['PUBLIC'],
+		login: ['PUBLIC', 'GUEST'],
 		logout: ['GUEST', 'BASIC', 'ADMIN'],
 	},
 	views: {
