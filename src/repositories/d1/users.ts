@@ -1,11 +1,17 @@
-import { InvalidDIDError, InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
+import {
+	DatabaseOperationError,
+	GuestUpgradeCollisionError,
+	InvalidDIDError,
+	InvalidUUIDError,
+	NoRecordFoundError,
+	RepositoryError,
+} from '@arsdehnel/rwsdk-atp/errors';
 import type { Logger } from '@arsdehnel/rwsdk-atp/logger';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import { isValidDid } from '@atproto/syntax';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { users } from '@/models';
-import { DatabaseOperationError, GuestUpgradeCollisionError } from '@/repositories/errors';
 import type { UserDBRead } from '@/types';
 
 export async function getUserById(userId: string, logger: Logger): Promise<UserDBRead> {

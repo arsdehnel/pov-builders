@@ -1,7 +1,13 @@
-import { InvalidDIDError, InvalidUUIDError, NoRecordFoundError, RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
+import {
+	DatabaseOperationError,
+	GuestUpgradeCollisionError,
+	InvalidDIDError,
+	InvalidUUIDError,
+	NoRecordFoundError,
+	RepositoryError,
+} from '@arsdehnel/rwsdk-atp/errors';
 import { createNoopLogger } from '@arsdehnel/rwsdk-atp/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DatabaseOperationError, GuestUpgradeCollisionError } from '@/repositories/errors';
 import { makeSpyLogger, makeUserRow, TEST_USER_ID } from './helpers';
 
 const { selectFn, insertOcduFn, insertFn, updateFn } = vi.hoisted(() => ({

@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { getOAuthClient, type OAuthSession } from '@arsdehnel/rwsdk-atp/auth';
 import { saveSession } from '@arsdehnel/rwsdk-atp/browser-sessions';
+import { GuestUpgradeCollisionError } from '@arsdehnel/rwsdk-atp/errors';
 import type { RequestInfo } from 'rwsdk/worker';
 import { d1 } from '@/repositories';
 
@@ -43,10 +44,30 @@ async function get({ ctx, request, response }: RequestInfo): Promise<Response> {
 		return new Response(null, { status: 302, headers: response.headers });
 	}
 
-	const savedUser = await d1.upsertAtpUser(session.did, handle, null, ctx.logger);
-	ctx.logger.info(`Upserted ATP user for did: ${session.did}`);
+	let savedUserId: string;
 
-	await saveSession(env, request.url, null, response.headers, { did: session.did, userId: savedUser.id });
+	if (ctx.user?.role === 'GUEST') {
+		// Upgrading an existing guest session to a full ATP account
+		try {
+			const upgradedUser = await d1.upgradeGuestToAtpUser(ctx.user.id, session.did, handle, ctx.user.id, ctx.logger);
+			savedUserId = upgradedUser.id;
+			ctx.logger.info(`Upgraded guest user ${ctx.user.id} to ATP user with DID ${session.did}`);
+		} catch (err) {
+			if (err instanceof GuestUpgradeCollisionError) {
+				ctx.logger.warn(`Guest upgrade collision for DID ${session.did}: account already exists`);
+				response.headers.set('Location', '/auth/login?error=account_exists');
+				return new Response(null, { status: 302, headers: response.headers });
+			}
+			throw err;
+		}
+	} else {
+		// Normal login — create or update the ATP user record
+		const upsertedUser = await d1.upsertAtpUser(session.did, handle, null, ctx.logger);
+		savedUserId = upsertedUser.id;
+		ctx.logger.info(`Upserted ATP user for did: ${session.did}`);
+	}
+
+	await saveSession(env, request.url, null, response.headers, { did: session.did, userId: savedUserId });
 	ctx.logger.info(`Saved session for did: ${session.did}`);
 
 	response.headers.set('Location', '/');

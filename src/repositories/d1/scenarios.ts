@@ -1,10 +1,15 @@
-import { InvalidUUIDError, NoRecordFoundError, RepositoryError, TooManyRecordsFoundError } from '@arsdehnel/rwsdk-atp/errors';
+import {
+	DatabaseOperationError,
+	InvalidUUIDError,
+	NoRecordFoundError,
+	RepositoryError,
+	TooManyRecordsFoundError,
+} from '@arsdehnel/rwsdk-atp/errors';
 import type { Logger } from '@arsdehnel/rwsdk-atp/logger';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { scenarios } from '@/models';
-import { DatabaseOperationError } from '@/repositories/errors';
 import type { ScenarioDBRead, ScenarioInsert } from '@/types';
 
 export async function getScenariosByTopicId(topicId: string, logger: Logger): Promise<ScenarioDBRead[]> {
