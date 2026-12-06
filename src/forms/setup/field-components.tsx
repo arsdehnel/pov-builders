@@ -128,6 +128,30 @@ export function CheckboxGroupInput({
 	);
 }
 
+export function CheckboxGroupedInput({
+	label,
+	required = false,
+	groups,
+}: {
+	label: string;
+	required?: boolean;
+	groups: Array<{ label: string; options: Array<{ value: string; label: string }> }>;
+}): React.ReactNode {
+	const field = useFieldContext<string[]>();
+	return (
+		<FieldComponent label={label} required={required} name={field.name} meta={field.state.meta} controlGroup>
+			<DSFormInput.DSCheckboxGrouped
+				groups={groups}
+				value={field.state.value}
+				onChange={(values: string[]) => {
+					field.handleChange(values);
+					field.handleBlur();
+				}}
+			/>
+		</FieldComponent>
+	);
+}
+
 export function DateInput({ label, required = false }: { label: string; required?: boolean }): React.ReactNode {
 	const field = useFieldContext<string>();
 	return (

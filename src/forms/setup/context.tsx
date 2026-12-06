@@ -1,5 +1,6 @@
 import { createFormHook, createFormHookContexts } from '@tanstack/react-form';
 import {
+	CheckboxGroupedInput,
 	CheckboxGroupInput,
 	DateInput,
 	NumberInput,
@@ -15,6 +16,7 @@ export const { fieldContext, formContext, useFieldContext, useFormContext } = cr
 export const { useAppForm } = createFormHook({
 	fieldComponents: {
 		CheckboxGroupInput,
+		CheckboxGroupedInput,
 		DateInput,
 		NumberInput,
 		SelectInput,

@@ -1,4 +1,5 @@
 export * from './DSCheckboxGroup';
+export * from './DSCheckboxGrouped';
 export * from './DSDate';
 export * from './DSNumber';
 export * from './DSSelect';

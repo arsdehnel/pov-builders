@@ -3,4 +3,7 @@ body {
 	background-color: white;
 	margin: 0;
 	padding: 0;
+	--mauve-7: #666;
+	--mauve-3: #ddd;
+	--mauve-6: #999;
 }
