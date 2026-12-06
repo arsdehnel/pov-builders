@@ -1,13 +1,19 @@
 import { EnterIcon, ExitIcon, HomeIcon } from '@radix-ui/react-icons';
 import type { Permission } from '@/types';
 
-export type ViewMode = { key: string; label: string };
+export type ViewMode = { key: string; label: string; description: string };
 export const envs = ['integration', 'staging'];
 export const VIEW_MODES: ViewMode[] = [
-	{ key: 'survey', label: 'Survey' },
-	{ key: 'statements', label: 'Statements' },
-	{ key: 'choose-your-own-adventure', label: 'Choose Your Own Adventure' },
-	{ key: 'character-builder', label: 'Character Builder' },
+	{
+		key: 'survey',
+		label: 'Survey',
+		description: 'Pick an overall stance on a topic and reflect on how it aligns with your values.',
+	},
+	{
+		key: 'choose-your-own-adventure',
+		label: 'Choose Your Own Adventure',
+		description: 'Work through a topic via branching narrative choices.',
+	},
 ];
 
 export type NavItem = {
@@ -55,6 +61,15 @@ export const navItems: Record<string, NavItem[]> = {
 	],
 	main: [{ key: 'home', label: 'Home', href: '/', icon: HomeIcon, requiredPermission: '__controls:read' }],
 };
+
+export function homeUrl(currentHostname: string): string {
+	if (import.meta.env.DEV) return '/dev/topic/clear';
+	const cfDomain = 'pov.builders';
+	if (currentHostname === cfDomain) return '/';
+	const parts = currentHostname.split('.');
+	// Strip the leading subdomain (env or topic) to reach the base domain
+	return `https://${parts.slice(-2).join('.')}/`;
+}
 
 export function topicUrl(subdomain: string, currentHostname: string): string {
 	if (import.meta.env.DEV) {

@@ -48,9 +48,11 @@
 	color: color-mix(in srgb, var(--overall-stance-color) 70%, #111827);
 	text-decoration: none;
 	font-weight: 500;
+	transition: opacity 0.3s ease;
 
 	&:hover {
 		text-decoration: underline;
+		opacity: 0.75;
 	}
 }
 
@@ -84,6 +86,7 @@
 	color: #6b7280;
 	text-decoration: none;
 	font-size: 0.9375rem;
+	transition: color 0.3s ease;
 
 	&:hover {
 		color: var(--text-color);

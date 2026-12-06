@@ -1,4 +1,5 @@
 'use client';
+import { PersonIcon } from '@radix-ui/react-icons';
 import { Avatar, DropdownMenu } from 'radix-ui';
 import type { ClientNavItem } from '@/data/navigation';
 import styles from './nav-profile.module.css';
@@ -65,8 +66,12 @@ export default function NavProfile({
 
 		const loginItem = profileNavItems.find(i => i.key === 'login');
 		return loginItem ? (
-			<a href={loginItem.href} className={styles.signInLink}>
-				Sign in
+			<a href={loginItem.href} className={styles.trigger} aria-label="Sign in">
+				<Avatar.Root className={`${styles.avatarRoot} ${styles.avatarRootPublic}`}>
+					<Avatar.Fallback className={styles.avatarFallback} delayMs={0}>
+						<PersonIcon width={18} height={18} aria-hidden />
+					</Avatar.Fallback>
+				</Avatar.Root>
 			</a>
 		) : null;
 	}

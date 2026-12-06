@@ -1,0 +1,99 @@
+'use client';
+import { ChevronDownIcon } from '@radix-ui/react-icons';
+import { Popover } from 'radix-ui';
+import { topicUrl, VIEW_MODES } from '@/data/navigation';
+import type { TopicDBRead } from '@/types';
+
+function ContextItem({ label, value, children }: { label: string; value: string; children: React.ReactNode }): React.ReactNode {
+	return (
+		<div className="nav-context-item">
+			<span className="nav-context-label">{label}</span>
+			<span className="nav-context-value">{value}</span>
+			<Popover.Root>
+				<Popover.Trigger asChild>
+					<button type="button" className="nav-context-change">
+						change
+						<ChevronDownIcon className="nav-context-change-icon" aria-hidden />
+					</button>
+				</Popover.Trigger>
+				<Popover.Portal>
+					<Popover.Content className="nav-context-panel" align="start" sideOffset={8}>
+						{children}
+					</Popover.Content>
+				</Popover.Portal>
+			</Popover.Root>
+		</div>
+	);
+}
+
+export default function NavContextBar({
+	topics,
+	currentTopicSubdomain,
+	currentTopicTitle,
+	siteSection,
+	currentBuilderKey,
+	currentHostname,
+}: {
+	topics: TopicDBRead[];
+	currentTopicSubdomain: string | null;
+	currentTopicTitle: string | null;
+	siteSection: string;
+	currentBuilderKey: string | null;
+	currentHostname: string;
+}): React.ReactNode {
+	const currentBuilder = VIEW_MODES.find(m => m.key === currentBuilderKey);
+
+	return (
+		<div className="nav-context-bar">
+			{currentTopicTitle && (
+				<ContextItem label="Current topic:" value={currentTopicTitle}>
+					{topics.map(topic => (
+						<div
+							key={topic.subdomain}
+							className={`nav-context-panel-row${topic.subdomain === currentTopicSubdomain ? ' nav-context-panel-row--current' : ''}`}
+						>
+							<div className="nav-context-panel-row-info">
+								<span className="nav-context-panel-row-title">{topic.title}</span>
+								{topic.description && <span className="nav-context-panel-row-desc">{topic.description}</span>}
+							</div>
+							{topic.subdomain === currentTopicSubdomain ? (
+								<span className="nav-context-panel-badge">current</span>
+							) : (
+								<Popover.Close asChild>
+									<a href={topicUrl(topic.subdomain, currentHostname)} className="nav-context-panel-action">
+										Explore
+									</a>
+								</Popover.Close>
+							)}
+						</div>
+					))}
+				</ContextItem>
+			)}
+
+			{currentTopicSubdomain && (
+				<ContextItem label="Current builder:" value={currentBuilder?.label ?? 'Survey'}>
+					{VIEW_MODES.map(mode => (
+						<div
+							key={mode.key}
+							className={`nav-context-panel-row${mode.key === currentBuilderKey ? ' nav-context-panel-row--current' : ''}`}
+						>
+							<div className="nav-context-panel-row-info">
+								<span className="nav-context-panel-row-title">{mode.label}</span>
+								<span className="nav-context-panel-row-desc">{mode.description}</span>
+							</div>
+							{mode.key === currentBuilderKey ? (
+								<span className="nav-context-panel-badge">current</span>
+							) : (
+								<Popover.Close asChild>
+									<a href={`/builders/${mode.key}`} className="nav-context-panel-action">
+										Use
+									</a>
+								</Popover.Close>
+							)}
+						</div>
+					))}
+				</ContextItem>
+			)}
+		</div>
+	);
+}

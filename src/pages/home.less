@@ -39,16 +39,60 @@
 	margin: 0 1rem 0.25rem;
 }
 
+.home-topic-builders {
+	padding: 0 1rem;
+}
+
+.home-topic-builder-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 0.5rem;
+}
+
+.home-topic-builder-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.5rem 1.1rem;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	color: #374151;
+	text-decoration: none;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	background: white;
+	transition:
+		background 0.3s ease,
+		border-color 0.3s ease,
+		color 0.3s ease;
+
+	&:hover {
+		background: #f3f4f6;
+		border-color: #9ca3af;
+		color: #111827;
+	}
+}
+
 .home-topics-grid {
 	display: flex;
 	flex-wrap: wrap;
+	list-style: none;
+	margin: 0;
+	padding: 0;
 }
 
-.home-topic-link {
-	text-decoration: none;
-	color: inherit;
+.home-topic-item {
 	flex: 1 1 200px;
-	max-width: 320px;
+
+	.ds-card {
+		height: calc(100% - 2rem); /* fill the flex item; 2rem = 1rem card margin top + bottom */
+		transition: border-color 0.3s ease;
+	}
+
+	.ds-card-title {
+		transition: background 0.3s ease;
+	}
 
 	&:hover {
 		.ds-card {
@@ -61,6 +105,28 @@
 	}
 }
 
-.home-topic-card-body {
-	min-height: 3rem;
+.home-topic-explore {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	margin-top: auto;
+	align-self: flex-end;
+	padding: 0.4rem 0.9rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: #374151;
+	text-decoration: none;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	background: white;
+	transition:
+		background 0.3s ease,
+		border-color 0.3s ease,
+		color 0.3s ease;
+
+	&:hover {
+		background: #f3f4f6;
+		border-color: #9ca3af;
+		color: #111827;
+	}
 }

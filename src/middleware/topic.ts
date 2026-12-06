@@ -6,7 +6,8 @@ export default async function topicMiddleware({ ctx, request }: RequestInfo<Defa
 	let subdomain: string | undefined;
 	if (import.meta.env.DEV) {
 		// In dev, topic is controlled via /dev/topic/:subdomain and stored on globalThis.
-		subdomain = (globalThis as { __devTopic?: string }).__devTopic ?? 'ai';
+		const g = globalThis as { __devTopic?: string };
+		subdomain = g.__devTopic === undefined ? 'ai' : g.__devTopic;
 	} else {
 		const hostname = new URL(request.url).hostname;
 		subdomain = hostname.split('.')[0];

@@ -25,10 +25,15 @@
 	background: #3b82f6;
 	user-select: none;
 	flex-shrink: 0;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .avatar-root-guest {
 	background: #9ca3af;
+}
+
+.avatar-root-public {
+	background: #d1d5db;
 }
 
 .avatar-image {

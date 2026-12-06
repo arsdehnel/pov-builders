@@ -1,9 +1,9 @@
 import { requestInfo } from 'rwsdk/worker';
-import { getNavItems } from '@/data/navigation';
+import { getNavItems, homeUrl } from '@/data/navigation';
 import { d1 } from '@/repositories';
 import type { AppContext } from '@/types';
-import NavMenu from './nav-menu';
-import navMenuStylesUrl from './nav-menu.less?url';
+import NavContextBar from './nav-context-bar';
+import navContextBarStylesUrl from './nav-context-bar.less?url';
 import NavProfile from './nav-profile';
 import stylesUrl from './site-header.less?url';
 
@@ -19,23 +19,26 @@ export default async function SiteHeader({
 	const profileNavItems = getNavItems('profile', ctx.permissions).map(({ icon: _, ...item }) => item);
 	const topics = await d1.getTopics(ctx.logger);
 
+	// Extract current builder key from path: /builders/{key}/...
+	const pathSegments = new URL(request.url).pathname.split('/').filter(Boolean);
+	const currentBuilderKey = siteSection === 'builders' && pathSegments.length >= 2 ? pathSegments[1] : null;
+
 	return (
 		<>
 			<link rel="stylesheet" href={stylesUrl} precedence="component" />
-			<link rel="stylesheet" href={navMenuStylesUrl} precedence="component" />
+			<link rel="stylesheet" href={navContextBarStylesUrl} precedence="component" />
 			<header className="site-header">
-				<a href="/" className="logo">
+				<a href={homeUrl(currentHostname)} className="logo">
 					POV Builders
 				</a>
-				{ctx.topic && <span className="topic-name">{ctx.topic.title}</span>}
-				<div className="header-controls">
-					<NavMenu
-						topics={topics}
-						currentTopic={ctx.topic?.subdomain ?? null}
-						siteSection={siteSection}
-						currentHostname={currentHostname}
-					/>
-				</div>
+				<NavContextBar
+					topics={topics}
+					currentTopicSubdomain={ctx.topic?.subdomain ?? null}
+					currentTopicTitle={ctx.topic?.title ?? null}
+					siteSection={siteSection}
+					currentBuilderKey={currentBuilderKey}
+					currentHostname={currentHostname}
+				/>
 				<div className="profile-wrapper">
 					<NavProfile
 						userDid={ctx.session?.did ?? null}

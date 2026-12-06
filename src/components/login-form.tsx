@@ -1,7 +1,6 @@
 'use client';
 
 import { EnterIcon } from '@radix-ui/react-icons';
-import { Label } from 'radix-ui';
 import { useState } from 'react';
 import styles from './login-form.module.css';
 
@@ -39,14 +38,11 @@ export function LoginForm(): React.ReactNode {
 	return (
 		<form onSubmit={handleSubmit} className={styles.form}>
 			<div className={styles.inputRow}>
-				<Label.Root className="LabelRoot" htmlFor="firstName">
-					First name
-				</Label.Root>
 				<input
 					type="text"
 					value={handle}
 					onChange={(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => setHandle(e.target.value)}
-					placeholder="your.handle.test"
+					placeholder="you.bsky.social"
 					disabled={loading}
 					className={styles.input}
 					aria-label="AT Protocol handle"
@@ -57,7 +53,7 @@ export function LoginForm(): React.ReactNode {
 					) : (
 						<>
 							<EnterIcon />
-							Sign in with Atmosphere
+							Log in
 						</>
 					)}
 				</button>

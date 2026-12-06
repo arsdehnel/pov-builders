@@ -1,35 +1,36 @@
 .site-header {
 	display: flex;
-	align-items: center;
-	gap: 1rem;
-	padding: 0 1.5rem;
+	align-items: stretch;
+	padding: 0;
 	height: 56px;
 	background: #eee;
 	border-bottom: 1px solid #ddd;
 
 	.logo {
+		display: flex;
+		align-items: center;
 		font-weight: 700;
 		font-size: 1rem;
 		text-decoration: none;
 		color: inherit;
 		white-space: nowrap;
-	}
+		padding: 0 1.25rem;
+		border-radius: 4px;
 
-	.topic-name {
-		font-size: 0.875rem;
-		font-weight: 500;
-		padding: 0.2rem 0.6rem;
-		border-radius: 999px;
-		background: #f3f4f6;
-		color: #374151;
-		white-space: nowrap;
-	}
+		transition:
+			background 0.3s ease,
+			color 0.3s ease;
 
-	.header-controls {
-		flex: 1;
+		&:hover {
+			background: #e0e0e0;
+			text-decoration: underline;
+		}
 	}
 
 	.profile-wrapper {
+		display: flex;
+		align-items: center;
 		flex-shrink: 0;
+		padding: 0 1.25rem 0 1rem;
 	}
 }

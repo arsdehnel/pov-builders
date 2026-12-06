@@ -7,3 +7,9 @@ body {
 	--mauve-3: #ddd;
 	--mauve-6: #999;
 }
+
+main {
+	width: 90vw;
+	max-width: 1200px;
+	margin: 0 auto;
+}
