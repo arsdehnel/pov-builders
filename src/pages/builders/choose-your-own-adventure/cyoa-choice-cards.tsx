@@ -1,0 +1,68 @@
+'use client';
+import { RadioGroup } from 'radix-ui';
+import { useState } from 'react';
+import { saveScenarioResponse } from '@/actions/scenario-responses';
+import { DSToast } from '@/components/design-system';
+import { STANCE_ICONS } from '@/content/icons-map';
+
+export type CyoaChoice = {
+	id: string;
+	text: string;
+	stanceIcon: string;
+	stanceColor: string;
+};
+
+export default function CyoaChoiceCards({
+	choices,
+	topicId,
+	scenarioId,
+}: {
+	choices: CyoaChoice[];
+	topicId: string;
+	scenarioId: string;
+}): React.ReactNode {
+	const [value, setValue] = useState('');
+	const [toastOpen, setToastOpen] = useState(false);
+
+	async function handleSave(choiceId: string): Promise<void> {
+		const result = await saveScenarioResponse({ topicId, scenarioId, scenarioChoiceId: choiceId });
+		if (result.success) {
+			setToastOpen(true);
+			// TODO: navigate somewhere based on the response
+		}
+	}
+
+	return (
+		<>
+			<RadioGroup.Root
+				className="cyoa-choice-cards"
+				value={value}
+				onValueChange={(newValue: string): void => {
+					setValue(newValue);
+					void handleSave(newValue);
+				}}
+				aria-label="Choose your response"
+			>
+				{choices.map(choice => {
+					const Icon = STANCE_ICONS[choice.stanceIcon];
+					return (
+						<RadioGroup.Item
+							key={choice.id}
+							value={choice.id}
+							className="cyoa-choice-card"
+							style={{ '--stance-color': choice.stanceColor } as React.CSSProperties}
+						>
+							{Icon && (
+								<div className="cyoa-choice-card-icon">
+									<Icon width={28} height={28} />
+								</div>
+							)}
+							<div className="cyoa-choice-card-text">{choice.text}</div>
+						</RadioGroup.Item>
+					);
+				})}
+			</RadioGroup.Root>
+			<DSToast open={toastOpen} onOpenChange={setToastOpen} title="Response saved" />
+		</>
+	);
+}
