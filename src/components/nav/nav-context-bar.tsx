@@ -42,10 +42,11 @@ export default function NavContextBar({
 	currentHostname: string;
 }): React.ReactNode {
 	const currentBuilder = VIEW_MODES.find(m => m.key === currentBuilderKey);
+	const isTopicPage = siteSection === 'builders' || siteSection === 'home';
 
 	return (
 		<div className="nav-context-bar">
-			{currentTopicTitle && (
+			{isTopicPage && currentTopicTitle && (
 				<ContextItem label="Current topic:" value={currentTopicTitle}>
 					{topics.map(topic => (
 						<div
@@ -70,7 +71,7 @@ export default function NavContextBar({
 				</ContextItem>
 			)}
 
-			{currentTopicSubdomain && (
+			{isTopicPage && currentTopicSubdomain && (
 				<ContextItem label="Current builder:" value={currentBuilder?.label ?? 'Survey'}>
 					{VIEW_MODES.map(mode => (
 						<div
