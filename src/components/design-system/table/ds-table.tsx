@@ -16,7 +16,7 @@ export default function DSTable<T extends Record<string, unknown>>({
 	userPermissions: Permission[];
 }): React.ReactNode {
 	return (
-		<table className={styleClasses.rzTable}>
+		<table className={styleClasses.dsTable}>
 			<thead>
 				<tr>
 					{columns.map(c => {
@@ -31,7 +31,7 @@ export default function DSTable<T extends Record<string, unknown>>({
 							{columns.map(c => {
 								if (c.actions) {
 									return (
-										<td key={c.key} className={styleClasses.rzTableActions}>
+										<td key={c.key} className={styleClasses.dsTableActions}>
 											{c.actions.map((a): React.ReactNode => {
 												if (a.type === 'link') {
 													const { hrefProp, ...other } = a;
