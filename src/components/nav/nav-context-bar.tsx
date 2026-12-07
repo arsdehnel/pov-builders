@@ -1,15 +1,17 @@
 'use client';
 import { ChevronDownIcon } from '@radix-ui/react-icons';
 import { Popover } from 'radix-ui';
+import { useState } from 'react';
 import { topicUrl, VIEW_MODES } from '@/data/navigation';
 import type { TopicDBRead } from '@/types';
 
 function ContextItem({ label, value, children }: { label: string; value: string; children: React.ReactNode }): React.ReactNode {
+	const [open, setOpen] = useState(false);
 	return (
 		<div className="nav-context-item">
 			<span className="nav-context-label">{label}</span>
 			<span className="nav-context-value">{value}</span>
-			<Popover.Root>
+			<Popover.Root open={open} onOpenChange={setOpen}>
 				<Popover.Trigger asChild>
 					<button type="button" className="nav-context-change">
 						change
