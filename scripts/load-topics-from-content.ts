@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +19,35 @@ class SyncError extends Error {
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const CONTENT_DIR = join(__dirname, '..', 'content', 'topics');
+
+// Load an environment-specific .env file if --env <name> is passed.
+// Must run before reading process.env constants below.
+const envFlagIndex = process.argv.indexOf('--env');
+if (envFlagIndex !== -1) {
+	const envName = process.argv[envFlagIndex + 1];
+	if (!envName || envName.startsWith('-')) {
+		console.error('Error: --env requires an environment name (e.g., --env docker)');
+		process.exit(1);
+	}
+	const envFile = join(__dirname, '..', `.env.${envName}.local`);
+	if (!existsSync(envFile)) {
+		console.error(`Error: env file not found: ${envFile}`);
+		process.exit(1);
+	}
+	for (const line of readFileSync(envFile, 'utf-8').split('\n')) {
+		const trimmed = line.trim();
+		if (!trimmed || trimmed.startsWith('#')) continue;
+		const eq = trimmed.indexOf('=');
+		if (eq === -1) continue;
+		const key = trimmed.slice(0, eq).trim();
+		let val = trimmed.slice(eq + 1).trim();
+		if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+			val = val.slice(1, -1);
+		}
+		process.env[key] = val;
+	}
+	console.log(chalk`📂 Loaded {yellow ${envFile}}`);
+}
 
 const POV_BUILDERS_API_HOST = process.env.POV_BUILDERS_API_HOST ?? 'http://localhost:5173';
 const POV_BUILDERS_API_KEY = process.env.POV_BUILDERS_API_KEY;
