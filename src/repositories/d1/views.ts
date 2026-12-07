@@ -1,7 +1,7 @@
 import { InvalidUUIDError, NoRecordFoundError, TooManyRecordsFoundError } from '@arsdehnel/rwsdk-atp/errors';
 import type { Logger } from '@arsdehnel/rwsdk-atp/logger';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { and, desc, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { views } from '@/models';
 import type { ViewDBRead } from '@/types';
@@ -54,6 +54,20 @@ export async function setViewAtpRecord(id: string, atpUri: string, atpCid: strin
 
 	logger.info(`Set ATP record for view ${id}: ${atpUri}`);
 	return updated[0];
+}
+
+export async function getViewsByUserId(
+	userId: string,
+	logger: Logger,
+): Promise<(ViewDBRead & { topic: { title: string; subdomain: string }; overallStance: { label: string } | null })[]> {
+	logger.debug(`Fetching views for user ${userId}`);
+	const results = await db.query.views.findMany({
+		where: { userId, deletedAt: { isNull: true } },
+		with: { topic: true, overallStance: true },
+		orderBy: [desc(views.createdAt)],
+	});
+	logger.debug(`Fetched ${results.length} views for user ${userId}`);
+	return results as (ViewDBRead & { topic: { title: string; subdomain: string }; overallStance: { label: string } | null })[];
 }
 
 export async function getViewByUserIdAndTopicId(userId: string, topicId: string, logger: Logger): Promise<ViewDBRead> {

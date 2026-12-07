@@ -44,14 +44,14 @@ export default async function Pages__auth__login({ ctx, request }: RequestInfo):
 		<StandardLayout siteSection="home" ctx={ctx}>
 			<link rel="stylesheet" href={loginStylesUrl} precedence="page" />
 			{did ? (
-				<div className="login-page">
+				<div className="page-body">
 					<div className="login-hero">
 						<h1>Already signed in</h1>
 						<p>You&apos;re logged in as {userHandle}.</p>
 					</div>
 				</div>
 			) : (
-				<div className="login-page">
+				<div className="page-body">
 					<div className="login-hero">
 						<h1>Log In</h1>
 						<p>
@@ -63,7 +63,7 @@ export default async function Pages__auth__login({ ctx, request }: RequestInfo):
 					{errorMessage && <DSAlert variant="error">{errorMessage}</DSAlert>}
 
 					<div className="login-section">
-						<h2 className="login-section-heading">Just browsing?</h2>
+						<h2 className="page-section-heading">Just browsing?</h2>
 						<div className="login-section-body login-section-body--single">
 							<div>
 								<p>
@@ -79,7 +79,7 @@ export default async function Pages__auth__login({ ctx, request }: RequestInfo):
 					</div>
 
 					<div className="login-section">
-						<h2 className="login-section-heading">Login to the Atmosphere</h2>
+						<h2 className="page-section-heading">Login to the Atmosphere</h2>
 						<div className="login-section-body">
 							<div>
 								<p>
@@ -96,7 +96,7 @@ export default async function Pages__auth__login({ ctx, request }: RequestInfo):
 					</div>
 
 					<div className="login-section">
-						<h2 className="login-section-heading">More ways to sign in</h2>
+						<h2 className="page-section-heading">More ways to sign in</h2>
 						<div className="login-section-body login-section-body--single">
 							<p className="login-coming-soon">Additional login options are on the way.</p>
 						</div>

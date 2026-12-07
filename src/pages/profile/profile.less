@@ -1,0 +1,42 @@
+.profile-views-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.profile-view-row {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	text-decoration: none;
+	color: inherit;
+	transition:
+		background 0.2s ease,
+		border-color 0.2s ease;
+
+	&:hover {
+		background: #f9fafb;
+		border-color: #d1d5db;
+	}
+}
+
+.profile-view-topic {
+	font-weight: 600;
+	color: #111827;
+	font-size: 0.9375rem;
+}
+
+.profile-view-stance {
+	font-size: 0.875rem;
+	color: #6b7280;
+}
+
+.profile-view-date {
+	margin-left: auto;
+	font-size: 0.8125rem;
+	color: #9ca3af;
+	white-space: nowrap;
+}

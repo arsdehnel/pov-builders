@@ -23,10 +23,10 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 					<div className="home-topic-builders">
 						<h2 className="home-section-heading">Build your POV</h2>
 						<div className="home-topic-builder-actions">
-							<a href="/builders/survey" className="home-topic-builder-link">
+							<a href="/builders/survey" className="btn-outline home-topic-builder-link">
 								Survey <ArrowRightIcon aria-hidden />
 							</a>
-							<a href="/builders/choose-your-own-adventure" className="home-topic-builder-link">
+							<a href="/builders/choose-your-own-adventure" className="btn-outline home-topic-builder-link">
 								Choose Your Own Adventure <ArrowRightIcon aria-hidden />
 							</a>
 						</div>
@@ -57,7 +57,7 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 						<li key={topic.id} className="home-topic-item">
 							<DSCard title={topic.title} alignment="vertical" userPermissions={[]}>
 								<p>{topic.description}</p>
-								<a href={topicUrl(topic.subdomain, hostname)} className="home-topic-explore">
+								<a href={topicUrl(topic.subdomain, hostname)} className="btn-outline home-topic-explore">
 									Explore <ArrowRightIcon aria-hidden />
 								</a>
 							</DSCard>
