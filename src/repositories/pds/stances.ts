@@ -1,8 +1,7 @@
-import { MissingAtpRecordError, RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
+import { AtpOperationError, MissingAtpRecordError, RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
 import type { Logger } from '@arsdehnel/rwsdk-atp/logger';
 import { AtUri } from '@atproto/syntax';
 import { getTopicById } from '@/repositories/d1';
-import { AtpOperationError } from '@/repositories/errors';
 import type { StanceDBRead } from '@/types';
 import { getServicePdsClient } from './clients';
 

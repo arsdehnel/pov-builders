@@ -6,7 +6,7 @@ import { d1 } from '@/repositories';
 import stanceRadioCardsStylesUrl from '../../../components/survey/stance-radio-cards.less?url';
 import reflectStylesUrl from './reflect.less?url';
 
-export default async function Pages__views__reflect_value({ ctx, params }: RequestInfo): Promise<React.JSX.Element> {
+export default async function Pages__builders__survey__reflect_value({ ctx, params }: RequestInfo): Promise<React.JSX.Element> {
 	if (!ctx.topic) {
 		return <p>No topic set, cannot view this page</p>;
 	}

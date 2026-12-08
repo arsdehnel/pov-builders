@@ -1,13 +1,16 @@
 'use server';
 
+import { env } from 'cloudflare:workers';
+import { saveSession } from '@arsdehnel/rwsdk-atp/browser-sessions';
 import { NoRecordFoundError } from '@arsdehnel/rwsdk-atp/errors';
 import { type ActionState, actionErrorResponse, actionSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
-import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { d1, pds } from '@/repositories';
 import type { ViewDBRead, ViewValueDBRead } from '@/types';
 
-export const saveViewValue = serverAction([requireAuthentication, requirePermissions('views:update'), _saveViewValue]);
+// No requireAuthentication — guest user creation is handled inline in _saveViewValue.
+// All authenticated roles (GUEST, BASIC, ADMIN) may create/update view values.
+export const saveViewValue = serverAction([_saveViewValue]);
 
 /**
  * @private - exported for testing only, do not use directly
@@ -17,9 +20,15 @@ export async function _saveViewValue(data: {
 	valueId: string;
 	stanceId: string;
 }): Promise<ActionState<ViewValueDBRead>> {
-	const { ctx } = requestInfo;
-	// biome-ignore lint/style/noNonNullAssertion: guaranteed by requireAuthentication in serverAction chain
-	const { id: userId, did } = ctx.user!;
+	const { ctx, request, response } = requestInfo;
+
+	if (!ctx.user) {
+		const guest = await d1.createGuestUser(ctx.logger);
+		await saveSession(env, request.url, null, response.headers, { userId: guest.id, did: null });
+		ctx.user = guest;
+	}
+
+	const { id: userId, did } = ctx.user;
 
 	let view: ViewDBRead;
 	try {
@@ -44,8 +53,10 @@ export async function _saveViewValue(data: {
 		);
 
 		const viewValues = await d1.getViewValuesByViewId(view.id, ctx.logger);
-		const { uri, cid } = await pds.syncViewAtpRecord(view, viewValues, did, ctx.logger);
-		await d1.setViewAtpRecord(view.id, uri, cid, ctx.logger);
+		if (did) {
+			const { uri, cid } = await pds.syncViewAtpRecord(view, viewValues, did, ctx.logger);
+			await d1.setViewAtpRecord(view.id, uri, cid, ctx.logger);
+		}
 
 		return actionSuccessResponse<ViewValueDBRead>(viewValue);
 	} catch (error) {

@@ -1,0 +1,565 @@
+.cyoa-page {
+	padding: 3rem 1.5rem 6rem;
+}
+
+/* Reflect page */
+
+.cyoa-reflect-intro {
+	font-size: 0.9375rem;
+	color: #6b7280;
+	line-height: 1.6;
+	margin: 0 0 1.25rem;
+}
+
+.cyoa-reflect-section-intro {
+	font-size: 0.875rem;
+	color: #9ca3af;
+	line-height: 1.55;
+	margin: 0 0 1.5rem;
+	text-align: center;
+}
+
+.cyoa-reflect-bar-wrap {
+	margin-bottom: 2rem;
+}
+
+.cyoa-reflect-bar {
+	display: flex;
+	height: 10px;
+	border-radius: 999px;
+	overflow: hidden;
+	gap: 2px;
+	margin-bottom: 0.6rem;
+}
+
+.cyoa-reflect-bar-segment {
+	background: var(--stance-color);
+	border-radius: 999px;
+	min-width: 4px;
+	transition: flex-basis 0.3s ease;
+}
+
+.cyoa-reflect-bar-labels {
+	display: flex;
+	gap: 2px;
+	margin-top: 0.35rem;
+}
+
+.cyoa-reflect-bar-label {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 0;
+	overflow: hidden;
+	text-align: center;
+	gap: 0.1rem;
+}
+
+.cyoa-reflect-bar-label-name {
+	font-size: 0.6875rem;
+	font-weight: 500;
+	color: var(--stance-color);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 100%;
+}
+
+.cyoa-reflect-bar-label-pct {
+	font-size: 0.6875rem;
+	font-weight: 700;
+	color: #374151;
+}
+
+.cyoa-reflect-overall {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	padding: 1.25rem 1.5rem;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--stance-color, #e5e7eb) 8%, white);
+	border: 2px solid color-mix(in srgb, var(--stance-color, #e5e7eb) 30%, transparent);
+	margin-bottom: 2rem;
+
+	&--pending {
+		border-style: dashed;
+		opacity: 0.6;
+	}
+}
+
+.cyoa-reflect-overall-icon {
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--stance-color) 15%, white);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--stance-color);
+	flex-shrink: 0;
+}
+
+.cyoa-reflect-overall-label {
+	font-size: 0.6875rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: color-mix(in srgb, var(--stance-color, #9ca3af) 60%, #9ca3af);
+	margin-bottom: 0.2rem;
+}
+
+.cyoa-reflect-overall-name {
+	font-size: 1.375rem;
+	font-weight: 700;
+	color: color-mix(in srgb, var(--stance-color, #374151) 80%, #111827);
+	line-height: 1.2;
+}
+
+.cyoa-reflect-body {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2rem;
+	align-items: start;
+
+	@media (max-width: 680px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.cyoa-reflect-col-heading {
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.07em;
+	color: #9ca3af;
+	margin: 0 0 0.75rem;
+}
+
+.cyoa-reflect-value-list {
+	display: flex;
+	flex-direction: column;
+}
+
+.cyoa-reflect-value-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.5rem 0;
+	border-bottom: 1px solid #f3f4f6;
+
+	&:last-child {
+		border-bottom: none;
+	}
+}
+
+.cyoa-reflect-value-name {
+	font-size: 0.9375rem;
+	color: #374151;
+}
+
+.cyoa-reflect-value-right {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	flex-shrink: 0;
+}
+
+.cyoa-reflect-value-stance {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: var(--stance-color);
+	background: color-mix(in srgb, var(--stance-color) 10%, white);
+	border: 1px solid color-mix(in srgb, var(--stance-color) 25%, transparent);
+	border-radius: 999px;
+	padding: 0.15rem 0.5rem 0.15rem 0.35rem;
+	white-space: nowrap;
+}
+
+.cyoa-reflect-stance-groups {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.cyoa-reflect-stance-group {
+	// nothing — groups styled via children
+}
+
+.cyoa-reflect-stance-group-header {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--stance-color);
+	margin-bottom: 0.4rem;
+}
+
+.cyoa-reflect-stance-group-scenarios {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.cyoa-reflect-stance-group-scenario {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	padding: 0.45rem 0.65rem;
+	background: color-mix(in srgb, var(--stance-color) 5%, #f9fafb);
+	border-left: 2px solid color-mix(in srgb, var(--stance-color) 40%, transparent);
+	border-radius: 0 4px 4px 0;
+}
+
+.cyoa-reflect-scenario-title {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: #374151;
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+}
+
+.cyoa-reflect-scenario-choice {
+	font-size: 0.8125rem;
+	color: #6b7280;
+	line-height: 1.4;
+}
+
+.cyoa-reflect-explore {
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: #9ca3af;
+	text-decoration: none;
+	border: 1px solid #e5e7eb;
+	border-radius: 4px;
+	padding: 0.15rem 0.5rem;
+	flex-shrink: 0;
+	transition:
+		color 0.15s ease,
+		border-color 0.15s ease;
+
+	&:hover {
+		color: #374151;
+		border-color: #9ca3af;
+	}
+}
+
+.cyoa-wander-btn {
+	display: block;
+	margin: 0 auto 2rem;
+	padding: 0.625rem 1.75rem;
+	border: 2px solid #d1d5db;
+	border-radius: 999px;
+	background: white;
+	font-family: inherit;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: #374151;
+	cursor: pointer;
+	transition:
+		border-color 0.2s ease,
+		color 0.2s ease,
+		box-shadow 0.2s ease;
+
+	&:hover {
+		border-color: #9ca3af;
+		color: #111827;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+	}
+}
+
+/* Scenario choices page */
+
+.cyoa-scenario-back {
+	display: inline-block;
+	margin-bottom: 1.5rem;
+	font-size: 0.9375rem;
+	color: #6b7280;
+	text-decoration: none;
+	transition: color 0.2s ease;
+
+	&:hover {
+		color: #111827;
+	}
+}
+
+.cyoa-scenario-prompt {
+	padding: 1.25rem 1.5rem;
+	background: #f9fafb;
+	border-left: 3px solid #d1d5db;
+	border-radius: 0 6px 6px 0;
+	margin-bottom: 2rem;
+
+	p {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.65;
+		color: #374151;
+	}
+}
+
+.cyoa-scenario-question {
+	font-size: 1.125rem;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 1rem;
+}
+
+.cyoa-choice-cards {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.75rem;
+
+	@media (min-width: 600px) {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.cyoa-choice-card {
+	// button reset
+	appearance: none;
+	background: none;
+	font: inherit;
+	padding: 0;
+
+	display: flex;
+	flex-direction: row;
+	width: 100%;
+	text-align: left;
+	cursor: pointer;
+
+	border-radius: 0.5rem;
+	border: 2px solid var(--stance-color);
+	background-color: color-mix(in srgb, var(--stance-color) 2%, transparent);
+	overflow: hidden;
+	transition:
+		background-color 0.15s ease,
+		border-width 0.1s ease;
+
+	&:hover {
+		background-color: color-mix(in srgb, var(--stance-color) 10%, transparent);
+	}
+
+	&[data-state="checked"] {
+		border-width: 3px;
+		background-color: color-mix(in srgb, var(--stance-color) 22%, transparent);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--stance-color);
+		outline-offset: 2px;
+	}
+
+	.cyoa-choice-card-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		padding: 0 1rem;
+		color: var(--stance-color);
+		border-right: 1px solid color-mix(in srgb, var(--stance-color) 25%, transparent);
+	}
+
+	.cyoa-choice-card-text {
+		flex: 1;
+		padding: 0.75rem 1rem;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+	}
+}
+
+.cyoa-skip {
+	display: block;
+	margin-top: 1.25rem;
+	background: none;
+	border: none;
+	font-family: inherit;
+	font-size: 0.875rem;
+	color: #9ca3af;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	transition: color 0.2s ease;
+
+	&:hover {
+		color: #6b7280;
+	}
+}
+
+.cyoa-hero {
+	margin-bottom: 4rem;
+
+	h1 {
+		font-size: 2rem;
+		font-weight: 700;
+		margin: 0 0 0.75rem;
+		line-height: 1.2;
+	}
+
+	p {
+		font-size: 1rem;
+		color: #6b7280;
+		line-height: 1.6;
+		margin: 0 0 0.5rem;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.cyoa-start-line {
+		font-size: 1rem;
+		font-weight: 600;
+		color: #374151;
+		margin-top: 1.25rem;
+	}
+}
+
+/* Stage area */
+.cyoa-stage {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.cyoa-you {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.4rem;
+	z-index: 1;
+}
+
+.cyoa-you-avatar {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #374151;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.cyoa-you-label {
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: #6b7280;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+/* Audience arc */
+.cyoa-audience {
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 1rem;
+	padding-top: 4rem;
+	padding-bottom: 1rem;
+}
+
+.cyoa-scenario-card {
+	flex: 0 0 170px;
+	padding: 1rem;
+	background: white;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	text-decoration: none;
+	color: inherit;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+	transition:
+		transform 0.25s ease,
+		box-shadow 0.25s ease,
+		border-color 0.25s ease;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+
+	&:hover {
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.13);
+		border-color: #9ca3af;
+	}
+}
+
+.cyoa-scenario-card-label {
+	font-size: 0.65rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #9ca3af;
+}
+
+.cyoa-scenario-card-title {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: #111827;
+	line-height: 1.35;
+}
+
+.cyoa-refresh {
+	margin-top: 1.5rem;
+	background: none;
+	border: none;
+	font-family: inherit;
+	font-size: 0.875rem;
+	color: #9ca3af;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	transition: color 0.2s ease;
+
+	&:hover {
+		color: #6b7280;
+	}
+}
+
+/* Arc positioning — 5 cards, U shape, center card at bottom */
+.cyoa-scenario-card:nth-child(1) {
+	transform: translateY(-60px) rotate(14deg);
+	transform-origin: bottom center;
+	&:hover {
+		transform: translateY(-75px) rotate(14deg);
+	}
+}
+.cyoa-scenario-card:nth-child(2) {
+	transform: translateY(-22px) rotate(6deg);
+	transform-origin: bottom center;
+	&:hover {
+		transform: translateY(-34px) rotate(6deg);
+	}
+}
+.cyoa-scenario-card:nth-child(3) {
+	transform: translateY(0px) rotate(0deg);
+	transform-origin: bottom center;
+	&:hover {
+		transform: translateY(-12px) rotate(0deg);
+	}
+}
+.cyoa-scenario-card:nth-child(4) {
+	transform: translateY(-22px) rotate(-6deg);
+	transform-origin: bottom center;
+	&:hover {
+		transform: translateY(-34px) rotate(-6deg);
+	}
+}
+.cyoa-scenario-card:nth-child(5) {
+	transform: translateY(-60px) rotate(-14deg);
+	transform-origin: bottom center;
+	&:hover {
+		transform: translateY(-75px) rotate(-14deg);
+	}
+}

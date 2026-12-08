@@ -1,7 +1,12 @@
-import { InvalidUUIDError, NoRecordFoundError, RepositoryError, TooManyRecordsFoundError } from '@arsdehnel/rwsdk-atp/errors';
+import {
+	DatabaseOperationError,
+	InvalidUUIDError,
+	NoRecordFoundError,
+	RepositoryError,
+	TooManyRecordsFoundError,
+} from '@arsdehnel/rwsdk-atp/errors';
 import { createNoopLogger } from '@arsdehnel/rwsdk-atp/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DatabaseOperationError } from '@/repositories/errors';
 import {
 	makeScenarioChoiceRow,
 	makeSpyLogger,

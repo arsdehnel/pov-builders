@@ -1,7 +1,6 @@
-import { RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
+import { AtpOperationError, RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
 import type { Logger } from '@arsdehnel/rwsdk-atp/logger';
 import { AtUri } from '@atproto/syntax';
-import { AtpOperationError } from '@/repositories/errors';
 import type { TopicDBRead } from '@/types';
 import { getServicePdsClient } from './clients';
 

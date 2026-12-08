@@ -3,4 +3,64 @@ body {
 	background-color: white;
 	margin: 0;
 	padding: 0;
+	--mauve-7: #666;
+	--mauve-3: #ddd;
+	--mauve-6: #999;
+}
+
+main {
+	width: 90vw;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+/* Page layout */
+
+.page-body {
+	padding: 2.5rem 1.5rem 4rem;
+}
+
+.page-section {
+	margin-bottom: 2.5rem;
+}
+
+.page-section-heading {
+	font-size: 1.125rem;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 1rem;
+}
+
+.empty-state {
+	font-size: 0.9375rem;
+	color: #9ca3af;
+	font-style: italic;
+}
+
+/* Outlined button */
+
+.btn-outline {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.5rem 1rem;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	color: #374151;
+	text-decoration: none;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	background: white;
+	font-family: inherit;
+	cursor: pointer;
+	transition:
+		background 0.3s ease,
+		border-color 0.3s ease,
+		color 0.3s ease;
+
+	&:hover {
+		background: #f3f4f6;
+		border-color: #9ca3af;
+		color: #111827;
+	}
 }

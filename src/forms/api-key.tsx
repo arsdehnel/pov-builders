@@ -45,15 +45,13 @@ export default function ApiKeyForm({
 		},
 	});
 
-	const permissionsOptions: Array<{ value: string; label: string }> = [];
-	for (const [resource, actions] of Object.entries(permissions)) {
-		for (const [action] of Object.entries(actions)) {
-			permissionsOptions.push({
-				label: `${resource}:${action}`,
-				value: `${resource}:${action}`,
-			});
-		}
-	}
+	const permissionsGroups = Object.entries(permissions).map(([resource, actions]) => ({
+		label: resource,
+		options: Object.keys(actions).map(action => ({
+			value: `${resource}:${action}`,
+			label: action,
+		})),
+	}));
 
 	const buttonText = apiKey ? 'Save API Key' : 'Create API Key';
 
@@ -73,7 +71,7 @@ export default function ApiKeyForm({
 					{(field): React.ReactNode => <field.DateInput label="Revoke At" required />}
 				</form.AppField>
 				<form.AppField name="permissions">
-					{(field): React.ReactNode => <field.CheckboxGroupInput label="Permissions" required options={permissionsOptions} />}
+					{(field): React.ReactNode => <field.CheckboxGroupedInput label="Permissions" required groups={permissionsGroups} />}
 				</form.AppField>
 				{/* biome-ignore-end lint/nursery/useExplicitType: TanStack Form field render prop — parameter type is a deep internal generic impractical to annotate */}
 				{/* biome-ignore-start lint/nursery/useExplicitType: TanStack Form Subscribe callbacks — parameter types are deep internal generics impractical to annotate */}

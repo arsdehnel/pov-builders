@@ -1,7 +1,6 @@
-import { RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
+import { AtpOperationError, RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
 import { createNoopLogger } from '@arsdehnel/rwsdk-atp/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { AtpOperationError } from '@/repositories/errors';
 import { makeSpyLogger, makeTopicRow, TEST_ATP_CID, TEST_ATP_RESPONSE, TEST_ATP_URI } from './helpers';
 
 const { mockGetServicePdsClient } = vi.hoisted(() => ({

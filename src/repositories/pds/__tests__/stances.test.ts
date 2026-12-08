@@ -1,7 +1,6 @@
-import { MissingAtpRecordError, RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
+import { AtpOperationError, MissingAtpRecordError, RepositoryError } from '@arsdehnel/rwsdk-atp/errors';
 import { createNoopLogger } from '@arsdehnel/rwsdk-atp/logger';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { AtpOperationError } from '@/repositories/errors';
 import {
 	makeSpyLogger,
 	makeStanceRow,

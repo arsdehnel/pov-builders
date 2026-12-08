@@ -9,7 +9,7 @@ export const users = snakeCase.table(
 		id: text()
 			.primaryKey()
 			.$defaultFn(() => crypto.randomUUID()),
-		did: text().notNull(),
+		did: text(),
 		handle: text(),
 		role: text({ enum: userDbRecordRoles }).default('BASIC').notNull(),
 		createdAt: text().notNull().default(sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`),

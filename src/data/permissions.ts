@@ -18,13 +18,13 @@ const permissions = {
 		delete: ['BASIC', 'ADMIN'],
 	},
 	auth: {
-		login: ['PUBLIC'],
-		logout: ['BASIC', 'ADMIN'],
+		login: ['PUBLIC', 'GUEST'],
+		logout: ['GUEST', 'BASIC', 'ADMIN'],
 	},
 	views: {
-		read: ['BASIC', 'ADMIN'],
-		create: ['BASIC', 'ADMIN'],
-		update: ['BASIC', 'ADMIN'],
+		read: ['GUEST', 'BASIC', 'ADMIN'],
+		create: ['GUEST', 'BASIC', 'ADMIN'],
+		update: ['GUEST', 'BASIC', 'ADMIN'],
 		delete: ['BASIC', 'ADMIN'],
 	},
 	profile: {
@@ -62,9 +62,9 @@ const permissions = {
 		delete: ['ADMIN'],
 	},
 	'scenario-responses': {
-		read: ['BASIC', 'ADMIN'],
-		create: ['BASIC', 'ADMIN'],
-		update: ['BASIC', 'ADMIN'],
+		read: ['GUEST', 'BASIC', 'ADMIN'],
+		create: ['GUEST', 'BASIC', 'ADMIN'],
+		update: ['GUEST', 'BASIC', 'ADMIN'],
 		delete: ['BASIC', 'ADMIN'],
 	},
 } as const satisfies Record<string, Record<string, RoleEntry[]>>;
