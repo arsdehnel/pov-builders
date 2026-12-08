@@ -2,8 +2,8 @@ import type { RequestInfo } from 'rwsdk/worker';
 import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
 import type { ScenarioDBRead } from '@/types';
+import CyoaScenarios from './_cyoa-scenarios';
 import cyoaStylesUrl from './cyoa.less?url';
-import CyoaScenarios from './cyoa-scenarios';
 
 function pickFiveFromDifferentValues(scenarios: ScenarioDBRead[]): ScenarioDBRead[] {
 	// Group by valueId, keeping first scenario per value
@@ -24,7 +24,9 @@ function pickFiveFromDifferentValues(scenarios: ScenarioDBRead[]): ScenarioDBRea
 	return candidates.slice(0, 5);
 }
 
-export default async function Pages__builders__cyoa({ ctx }: RequestInfo): Promise<React.JSX.Element> {
+export default async function Pages__builders__choose_your_own_adventure__index({
+	ctx,
+}: RequestInfo): Promise<React.JSX.Element> {
 	if (!ctx.topic) {
 		return (
 			<StandardLayout siteSection="builders" ctx={ctx}>

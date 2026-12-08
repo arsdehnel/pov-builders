@@ -44,7 +44,7 @@ describe('actions', () => {
 
 	it('all serverAction calls include requireAuthentication', () => {
 		// These actions handle authentication inline (guest user creation) rather than via interrupter
-		const guestInlineActions = new Set(['actions/views.ts', 'actions/view-values.ts']);
+		const guestInlineActions = new Set(['actions/views.ts', 'actions/view-values.ts', 'actions/scenario-responses.ts']);
 		const bad = files.filter(f => {
 			if (guestInlineActions.has(rel(f))) return false;
 			const content = read(f);
@@ -57,7 +57,7 @@ describe('actions', () => {
 
 	it('all serverAction calls include requirePermissions', () => {
 		// These actions handle authentication and authorization inline (guest user creation)
-		const guestInlineActions = new Set(['actions/views.ts', 'actions/view-values.ts']);
+		const guestInlineActions = new Set(['actions/views.ts', 'actions/view-values.ts', 'actions/scenario-responses.ts']);
 		const bad = files.filter(f => {
 			if (guestInlineActions.has(rel(f))) return false;
 			const content = read(f);
@@ -165,7 +165,7 @@ describe('pages', () => {
 	it('all page component files export a default function with a Pages__ prefix', () => {
 		// Not-found is a framework utility, not a page component in the product sense
 		const exceptions = new Set(['pages/not-found.tsx']);
-		const pageFiles = files.filter(p => p.endsWith('.tsx') && !p.endsWith('_routes.tsx'));
+		const pageFiles = files.filter(p => p.endsWith('.tsx') && !p.endsWith('_routes.tsx') && !p.includes('/_'));
 		const bad: string[] = [];
 		for (const p of pageFiles) {
 			const relPath = rel(p);

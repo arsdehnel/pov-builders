@@ -1,5 +1,4 @@
 import type { RequestInfo } from 'rwsdk/worker';
-import { requestInfo } from 'rwsdk/worker';
 import { DSTable } from '@/components/design-system';
 import { topicUrl } from '@/data/navigation';
 import StandardLayout from '@/layouts/standard';
@@ -23,8 +22,7 @@ function formatDate(iso: string): string {
 	return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
-export default async function Pages__profile__root({ ctx }: RequestInfo): Promise<React.JSX.Element> {
-	const { request } = requestInfo;
+export default async function Pages__profile__root({ ctx, request }: RequestInfo): Promise<React.JSX.Element> {
 	const hostname = new URL(request.url).hostname;
 
 	const views = ctx.user ? await d1.getViewsByUserId(ctx.user.id, ctx.logger) : [];

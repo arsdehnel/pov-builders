@@ -3,8 +3,8 @@ import type { RequestInfo } from 'rwsdk/worker';
 import { STANCE_ICONS } from '@/content/icons-map';
 import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
+import CyoaWanderButton from './_cyoa-wander-button';
 import cyoaStylesUrl from './cyoa.less?url';
-import CyoaWanderButton from './cyoa-wander-button';
 
 type StanceGroup = {
 	stanceLabel: string;
@@ -27,7 +27,9 @@ function pickRandom<T>(arr: T[], n: number): T[] {
 	return result;
 }
 
-export default async function Pages__builders__cyoa__reflect({ ctx }: RequestInfo): Promise<React.JSX.Element> {
+export default async function Pages__builders__choose_your_own_adventure__reflect({
+	ctx,
+}: RequestInfo): Promise<React.JSX.Element> {
 	if (!ctx.topic) {
 		return (
 			<StandardLayout siteSection="builders" ctx={ctx}>

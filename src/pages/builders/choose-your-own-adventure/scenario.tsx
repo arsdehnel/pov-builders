@@ -1,11 +1,14 @@
 import type { RequestInfo } from 'rwsdk/worker';
 import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
+import type { CyoaChoice } from './_cyoa-choice-cards';
+import CyoaChoiceCards from './_cyoa-choice-cards';
 import cyoaStylesUrl from './cyoa.less?url';
-import type { CyoaChoice } from './cyoa-choice-cards';
-import CyoaChoiceCards from './cyoa-choice-cards';
 
-export default async function Pages__builders__cyoa__scenario({ ctx, params }: RequestInfo): Promise<React.JSX.Element> {
+export default async function Pages__builders__choose_your_own_adventure__scenario({
+	ctx,
+	params,
+}: RequestInfo): Promise<React.JSX.Element> {
 	if (!ctx.topic) {
 		return (
 			<StandardLayout siteSection="builders" ctx={ctx}>
