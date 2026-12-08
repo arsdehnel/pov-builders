@@ -1,0 +1,124 @@
+.about-body {
+}
+
+.about-heading {
+	font-size: 2rem;
+	font-weight: 700;
+	color: #111827;
+	margin: 0 0 2.5rem;
+	line-height: 1.2;
+}
+
+.about-section {
+	margin-bottom: 2.5rem;
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.about-section-label {
+	font-size: 0.6875rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.09em;
+	color: #9ca3af;
+	margin: 0 0 0.6rem;
+}
+
+.about-prose {
+	p {
+		font-size: 0.9375rem;
+		color: #374151;
+		line-height: 1.7;
+		margin: 0 0 0.8rem;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	ul {
+		margin: 0 0 0.8rem;
+		padding-left: 1.25rem;
+
+		li {
+			font-size: 0.9375rem;
+			color: #374151;
+			line-height: 1.7;
+			margin-bottom: 0.3rem;
+		}
+	}
+
+	a {
+		color: #374151;
+		text-underline-offset: 2px;
+	}
+
+	em {
+		font-style: italic;
+	}
+
+	strong {
+		font-weight: 600;
+		color: #111827;
+	}
+}
+
+/* ── Hub nav list ─────────────────────────────────────────────────── */
+
+.about-nav-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+.about-nav-item {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding: 1rem 0;
+	border-bottom: 1px solid #f3f4f6;
+	text-decoration: none;
+	color: inherit;
+
+	&:first-child {
+		padding-top: 0;
+	}
+
+	&:last-child {
+		border-bottom: none;
+	}
+
+	&:hover .about-nav-title {
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+}
+
+.about-nav-title {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: #111827;
+}
+
+.about-nav-desc {
+	font-size: 0.875rem;
+	color: #6b7280;
+	line-height: 1.5;
+}
+
+/* ── Back link (sub-pages) ────────────────────────────────────────── */
+
+.about-back {
+	display: inline-block;
+	margin-bottom: 2rem;
+	font-size: 0.875rem;
+	color: #9ca3af;
+	text-decoration: none;
+	transition: color 0.15s ease;
+
+	&:hover {
+		color: #374151;
+	}
+}

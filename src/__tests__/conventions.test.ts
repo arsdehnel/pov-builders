@@ -306,7 +306,7 @@ describe('middleware', () => {
 // ─── Worker ───────────────────────────────────────────────────────────────────
 
 describe('worker', () => {
-	it('top-level route() calls are only for root, about, and NotFound', () => {
+	it('top-level route() calls are only for root and NotFound; sections use prefix()', () => {
 		const content = read(join(SRC, 'worker.tsx'));
 		// Match route() calls inside render() — these are the top-level page routes
 		const renderBlock = content.match(/render\([^,]+,\s*\[([\s\S]*?)\]\s*\)/)?.[1] ?? '';
@@ -314,8 +314,10 @@ describe('worker', () => {
 		expect(routes.sort(), 'Unexpected route() calls in worker.tsx render block — use prefix() for sub-routes').toEqual([
 			'*',
 			'/',
-			'/about',
 		]);
+		// Sections should use prefix(), not top-level route()
+		const prefixes = [...renderBlock.matchAll(/\bprefix\('([^']+)'/g)].map(m => m[1]);
+		expect(prefixes, "Expected prefix('/about', ...) in render block").toContain('/about');
 	});
 
 	it('all page imports come from _routes files, root, about, or not-found', () => {

@@ -37,6 +37,41 @@ main {
 	font-style: italic;
 }
 
+/* Inline term definitions with CSS-only tooltip */
+
+.term {
+	text-decoration: underline;
+	text-decoration-style: dotted;
+	text-underline-offset: 3px;
+	cursor: help;
+	position: relative;
+}
+
+.term::after {
+	content: attr(data-def);
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 50%;
+	transform: translateX(-50%);
+	background: #1f2937;
+	color: white;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	padding: 0.5rem 0.75rem;
+	border-radius: 6px;
+	white-space: normal;
+	width: max-content;
+	max-width: 280px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s ease;
+	z-index: 100;
+}
+
+.term:hover::after {
+	opacity: 1;
+}
+
 /* Outlined button */
 
 .btn-outline {

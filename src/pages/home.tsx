@@ -1,7 +1,8 @@
 import { ArrowRightIcon } from '@radix-ui/react-icons';
 import type { RequestInfo } from 'rwsdk/worker';
-import DSCard from '@/components/design-system/card/ds-card';
-import { topicUrl } from '@/data/navigation';
+import { Term } from '@/components/term';
+import { getTopicIndexComponent } from '@/content/topic-pages';
+import { topicUrl, VIEW_MODES } from '@/data/navigation';
 import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
 import homeStylesUrl from './home.less?url';
@@ -10,6 +11,9 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 	const hostname = new URL(request.url).hostname;
 
 	if (ctx.topic) {
+		const TopicContent = getTopicIndexComponent(ctx.topic.subdomain);
+		const topicLabel = ctx.topic.title === ctx.topic.title.toUpperCase() ? ctx.topic.title : ctx.topic.title.toLowerCase();
+
 		return (
 			<StandardLayout siteSection="home" ctx={ctx}>
 				<link rel="stylesheet" href={homeStylesUrl} precedence="page" />
@@ -20,17 +24,36 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 					</div>
 				</div>
 				<div className="home-content">
-					<div className="home-topic-builders">
-						<h2 className="home-section-heading">Build your POV</h2>
-						<div className="home-topic-builder-actions">
-							<a href="/builders/survey" className="btn-outline home-topic-builder-link">
-								Survey <ArrowRightIcon aria-hidden />
-							</a>
-							<a href="/builders/choose-your-own-adventure" className="btn-outline home-topic-builder-link">
-								Choose Your Own Adventure <ArrowRightIcon aria-hidden />
-							</a>
+					{TopicContent ? (
+						<div className="home-topic-layout">
+							<div className="home-topic-main">
+								<TopicContent components={{ Term }} />
+							</div>
+							<aside className="home-topic-sidebar">
+								<h2 className="home-section-heading">Build your {topicLabel} POV</h2>
+								<div className="home-topic-builder-list">
+									{VIEW_MODES.map(mode => (
+										<a key={mode.key} href={`/builders/${mode.key}`} className="home-topic-builder-card">
+											<span className="home-topic-builder-name">{mode.label}</span>
+											<span className="home-topic-builder-desc">{mode.description.replace('a topic', topicLabel)}</span>
+										</a>
+									))}
+								</div>
+							</aside>
 						</div>
-					</div>
+					) : (
+						<div className="home-topic-builders">
+							<h2 className="home-section-heading">Build your {topicLabel} POV</h2>
+							<div className="home-topic-builder-actions">
+								<a href="/builders/survey" className="btn-outline home-topic-builder-link">
+									Survey <ArrowRightIcon aria-hidden />
+								</a>
+								<a href="/builders/choose-your-own-adventure" className="btn-outline home-topic-builder-link">
+									Choose Your Own Adventure <ArrowRightIcon aria-hidden />
+								</a>
+							</div>
+						</div>
+					)}
 				</div>
 			</StandardLayout>
 		);
@@ -41,29 +64,80 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 	return (
 		<StandardLayout siteSection="home" ctx={ctx}>
 			<link rel="stylesheet" href={homeStylesUrl} precedence="page" />
+
 			<div className="home-hero">
 				<div className="home-hero-inner">
-					<h1>Build your POV</h1>
+					<h1>Build a proper POV.</h1>
 					<p>
-						Build your POV on the topics that matter. Share it verifiably with the world via AT Protocol, with full control over
-						your own data.
+						The topics worth talking about are more complex than quick-hit social posts and buzz-click headlines can represent.
+						This is a space to work through where you actually stand: carefully, honestly, and in a way you can share.
 					</p>
 				</div>
 			</div>
-			<div className="home-content">
-				<h2 className="home-section-heading">Topics</h2>
-				<ul className="home-topics-grid">
-					{topics.map(topic => (
-						<li key={topic.id} className="home-topic-item">
-							<DSCard title={topic.title} alignment="vertical" userPermissions={[]}>
-								<p>{topic.description}</p>
-								<a href={topicUrl(topic.subdomain, hostname)} className="btn-outline home-topic-explore">
-									Explore <ArrowRightIcon aria-hidden />
+
+			<div className="home-body">
+				<div className="home-left">
+					<section className="home-section">
+						<h2 className="home-section-label">Our approach</h2>
+						<div className="home-section-body">
+							<p>
+								Every topic maps the real things at stake (
+								<a href="/about/values">
+									<em>values</em>
 								</a>
-							</DSCard>
-						</li>
+								) and coherent positions people actually hold (
+								<a href="/about/stances">
+									<em>stances</em>
+								</a>
+								). Our builders are different ways to work through them and land somewhere honest:{' '}
+								<a href="/about/builders/survey">Survey</a> and{' '}
+								<a href="/about/builders/choose-your-own-adventure">Choose Your Own Adventure</a>.
+							</p>
+						</div>
+					</section>
+
+					<section className="home-section">
+						<h2 className="home-section-label">Our inspiration</h2>
+						<div className="home-section-body">
+							<p>
+								The goal here is a POV that&rsquo;s quick to build but honest and complete. AI was the first topic we built
+								around, and{' '}
+								<a href="https://drkarenboyd.com/" target="_blank" rel="noopener noreferrer">
+									Dr. Karen Boyd&rsquo;s
+								</a>{' '}
+								careful framework for thinking about it was the original inspiration for this project.{' '}
+								<a href="/about/inspiration">Read more.</a>
+							</p>
+						</div>
+					</section>
+
+					<section className="home-section">
+						<h2 className="home-section-label">Sharing your POV</h2>
+						<div className="home-section-body">
+							<p>
+								Building a POV is valuable on its own, but sharing is a core part of where this is headed.{' '}
+								<a href="/about/sharing" title="Learn more about sharing your POV from our platform and the options available">
+									Read more.
+								</a>
+							</p>
+						</div>
+					</section>
+				</div>
+
+				<div className="home-right">
+					<h2 className="home-section-label">Topics</h2>
+					{topics.map(topic => (
+						<a key={topic.id} href={topicUrl(topic.subdomain, hostname)} className="home-topic">
+							<div className="home-topic-content">
+								<h3 className="home-topic-title">{topic.title}</h3>
+								{topic.description && <p className="home-topic-desc">{topic.description}</p>}
+							</div>
+							<div className="home-topic-arrow">
+								Explore <ArrowRightIcon aria-hidden />
+							</div>
+						</a>
 					))}
-				</ul>
+				</div>
 			</div>
 		</StandardLayout>
 	);
