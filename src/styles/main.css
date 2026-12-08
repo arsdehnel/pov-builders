@@ -9,15 +9,21 @@ body {
 }
 
 main {
-	width: 90vw;
 	max-width: 1200px;
 	margin: 0 auto;
+
+	@media (min-width: 768px) {
+		width: 90vw;
+	}
 }
 
 /* Page layout */
 
 .page-body {
-	padding: 2.5rem 1.5rem 4rem;
+	padding: 1rem;
+	@media (min-width: 768px) {
+		padding: 2.5rem 1.5rem 4rem;
+	}
 }
 
 .page-section {
