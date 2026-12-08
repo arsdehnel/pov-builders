@@ -66,9 +66,12 @@ export function homeUrl(currentHostname: string): string {
 	if (import.meta.env.DEV) return '/dev/topic/clear';
 	const cfDomain = 'pov.builders';
 	if (currentHostname === cfDomain) return '/';
-	const parts = currentHostname.split('.');
-	// Strip the leading subdomain (env or topic) to reach the base domain
-	return `https://${parts.slice(-2).join('.')}/`;
+	const [firstSegment, ...rest] = currentHostname.split('.');
+	// On an env subdomain (e.g. integration.pov.builders) — already at the root of this env
+	if (envs.includes(firstSegment)) return '/';
+	// On a topic subdomain (e.g. urban-development.pov.builders or urban-development.integration.pov.builders)
+	// — strip the topic prefix to reach the env or production root
+	return `https://${rest.join('.')}/`;
 }
 
 export function topicUrl(subdomain: string, currentHostname: string): string {
