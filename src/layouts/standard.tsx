@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import SiteHeader from '@/components/nav/site-header';
+import SiteHeader from '@/components/site-header';
 import type { AppContext } from '@/types';
 
 export default function StandardLayout({

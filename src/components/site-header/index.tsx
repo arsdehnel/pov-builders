@@ -1,10 +1,10 @@
 import { requestInfo } from 'rwsdk/worker';
+import NavContextBar from '@/components/nav/nav-context-bar';
+import navContextBarStylesUrl from '@/components/nav/nav-context-bar.less?url';
+import NavProfile from '@/components/nav/nav-profile';
 import { getNavItems, homeUrl } from '@/data/navigation';
 import { d1 } from '@/repositories';
 import type { AppContext } from '@/types';
-import NavContextBar from './nav-context-bar';
-import navContextBarStylesUrl from './nav-context-bar.less?url';
-import NavProfile from './nav-profile';
 import stylesUrl from './site-header.less?url';
 
 export default async function SiteHeader({
