@@ -1,3 +1,9 @@
+## [1.6.1](https://github.com/arsdehnel/pov-builders/compare/v1.6.0...v1.6.1) (2026-12-08)
+
+### Bug Fixes
+
+* try defer_foreign_keys again ([b9ab84d](https://github.com/arsdehnel/pov-builders/commit/b9ab84d1d1e9c02d163c6b09369985219e9f8036))
+
 ## [1.6.0](https://github.com/arsdehnel/pov-builders/compare/v1.5.1...v1.6.0) (2026-12-08)
 
 ### Features
