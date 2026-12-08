@@ -1,3 +1,79 @@
+## [1.6.1](https://github.com/arsdehnel/pov-builders/compare/v1.6.0...v1.6.1) (2026-12-08)
+
+### Bug Fixes
+
+* try defer_foreign_keys again ([b9ab84d](https://github.com/arsdehnel/pov-builders/commit/b9ab84d1d1e9c02d163c6b09369985219e9f8036))
+
+## [1.6.0](https://github.com/arsdehnel/pov-builders/compare/v1.5.1...v1.6.0) (2026-12-08)
+
+### Features
+
+* add guest handling in view server actions ([6d8e0b2](https://github.com/arsdehnel/pov-builders/commit/6d8e0b2a60d91ba631db8d7ea1dc5a1bea32cf66))
+* allow non-atp user records and skip the sync to PDS for them ([d3054c3](https://github.com/arsdehnel/pov-builders/commit/d3054c357aa1c5841c3c189e922b6ce2d934281a))
+* better ux for perms selection in api key form ([7dad5d5](https://github.com/arsdehnel/pov-builders/commit/7dad5d5533625383105f8e14db9908ae882dcecc))
+* content sync handling env files ([5e6243c](https://github.com/arsdehnel/pov-builders/commit/5e6243ccb9c17a6821815ab51ad80b825b44888a))
+* couple extra scenarios ([ff02e6f](https://github.com/arsdehnel/pov-builders/commit/ff02e6f980d7c8263776498fe00d0acf207377f2))
+* create anonymous role for guest users ([af62a98](https://github.com/arsdehnel/pov-builders/commit/af62a9810c7985c729129473e62a8f13836b410d))
+* guest access to builders ([ebf27a7](https://github.com/arsdehnel/pov-builders/commit/ebf27a7e3a31a145501bc84ec563f1639f8b8b5b))
+* initial cyoa landing page ([604100b](https://github.com/arsdehnel/pov-builders/commit/604100b461c8f866fab3e5b64e652642dde22fe7))
+* initial cyoa scenario choice selection page ([e6b4204](https://github.com/arsdehnel/pov-builders/commit/e6b420458b4ebe0a4b480fb734f7452314dc2d43))
+* lots more details on the cyoa reflect and response pages ([06be262](https://github.com/arsdehnel/pov-builders/commit/06be262e389baeb9beeecf065b5db8ee131b1fa4))
+* lots of styling changes and nav cleanup ([6d27fe1](https://github.com/arsdehnel/pov-builders/commit/6d27fe17f752053815de8feec07e82413d46da16))
+* moar scenarios ([5d8490f](https://github.com/arsdehnel/pov-builders/commit/5d8490ff0aed93aa6df6976ba290aed182ede018))
+* more scenarios to allow for more user choosing ([3a29ee9](https://github.com/arsdehnel/pov-builders/commit/3a29ee9b7478fc83dde40e1f43924248498702bd))
+* nicer styling on profile page and shared across other pages ([38f6249](https://github.com/arsdehnel/pov-builders/commit/38f6249c83f99af92fd7f491211ee179e91f496a))
+* repository-level handling of guest users ([7579cc4](https://github.com/arsdehnel/pov-builders/commit/7579cc4f00183d82b23a459c38c58abba41070ad))
+
+### Bug Fixes
+
+* better env gitignore rules for my actual environments ([c75824e](https://github.com/arsdehnel/pov-builders/commit/c75824e3696a9ccbafcefcccf9234968ae4b7019))
+* convention test fixes ([84e9e08](https://github.com/arsdehnel/pov-builders/commit/84e9e08c8f723e07403eea75f709e463d11a1eca))
+* going with guest role instead of anonymous ([9a78b5b](https://github.com/arsdehnel/pov-builders/commit/9a78b5b22c7af78d2b0fc4861ca55923b962d5c1))
+* nav drop down disappear after selection ([2a91baf](https://github.com/arsdehnel/pov-builders/commit/2a91bafecca02b936b1aa443fcaf55ffd2d3d258))
+* show nav context items for topic-specific pages only ([0b87b1a](https://github.com/arsdehnel/pov-builders/commit/0b87b1a444704af8c873128026a191e253b2489d))
+* table component styling fixes ([1db51e0](https://github.com/arsdehnel/pov-builders/commit/1db51e053ea0caa6805412977d8c68ef2ac370b8))
+* use errors from rwsdk-atp instead of local ones ([93a4125](https://github.com/arsdehnel/pov-builders/commit/93a41255a12a3c984e746f1b28cfd7f95c90d638))
+* use published rwsdk package ([3295e41](https://github.com/arsdehnel/pov-builders/commit/3295e414cbd20da50e7aa3b56f4722afb0378434))
+
+## [1.5.1](https://github.com/arsdehnel/pov-builders/compare/v1.5.0...v1.5.1) (2026-12-05)
+
+### Bug Fixes
+
+* explicit non-prod topic-level subdomains ([7b87896](https://github.com/arsdehnel/pov-builders/commit/7b87896a8941b8f454adb8205e5439d05e899127))
+
+## [1.5.0](https://github.com/arsdehnel/pov-builders/compare/v1.4.1...v1.5.0) (2026-12-05)
+
+### Features
+
+* subdomain routing and staging environment ([5a5ab3f](https://github.com/arsdehnel/pov-builders/commit/5a5ab3fa1ea3325dec4301ca9f32469e263156b1))
+
+### Bug Fixes
+
+* ignore env names as subdomains before logging ([dda6693](https://github.com/arsdehnel/pov-builders/commit/dda6693fc20d1c41f265112153dd9b4376ab361e))
+
+## [1.4.1](https://github.com/arsdehnel/pov-builders/compare/v1.4.0...v1.4.1) (2026-12-05)
+
+### Bug Fixes
+
+* use the full env name in routing ([cff83eb](https://github.com/arsdehnel/pov-builders/commit/cff83eb498ef4feafb167896437b99d9620f2abd))
+
+## [1.4.0](https://github.com/arsdehnel/pov-builders/compare/v1.3.4...v1.4.0) (2026-12-05)
+
+### Features
+
+* add APIs for the scenario stuff ([3a24f23](https://github.com/arsdehnel/pov-builders/commit/3a24f2301a8aa7a519cb8101f01e7399968c022f))
+* add scenario tables to support cyoa builder ([3ede175](https://github.com/arsdehnel/pov-builders/commit/3ede17537509504296c4fac7d56e09e82e536fee))
+* content for scenarios and content script updated to populate it ([d3772d3](https://github.com/arsdehnel/pov-builders/commit/d3772d35a6e37d7c9ad104307a778dc07ec1d2ab))
+* scenario response repository layer ([0a8dd6c](https://github.com/arsdehnel/pov-builders/commit/0a8dd6c1d4884878674f12a20230f99b020810e1))
+
+### Bug Fixes
+
+* createdBy should never be null except on users table ([1c9c2f0](https://github.com/arsdehnel/pov-builders/commit/1c9c2f0c544ce51faa8e7d5f202065cfb86dc197))
+* more validation streamlining ([4f07695](https://github.com/arsdehnel/pov-builders/commit/4f07695ab503327868958547520549fd7a36c79e))
+* overall stance is now optional ([b6b8f60](https://github.com/arsdehnel/pov-builders/commit/b6b8f608910708237ce173a0d43b8aaf0936be09))
+* simplify data model to remove hot take scenarios ([0196dac](https://github.com/arsdehnel/pov-builders/commit/0196dacc2c377ceed3a9acd749755fe48bc68bc6))
+* upgrade rwsdk-atp ([1a23630](https://github.com/arsdehnel/pov-builders/commit/1a23630374fb81ba76134f4291cdec0e2faaa1ec))
+
 ## [1.3.4](https://github.com/arsdehnel/pov-builders/compare/v1.3.3...v1.3.4) (2026-11-28)
 
 ### Bug Fixes
