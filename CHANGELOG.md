@@ -1,3 +1,14 @@
+## [1.7.0](https://github.com/arsdehnel/pov-builders/compare/v1.6.2...v1.7.0) (2026-12-08)
+
+### Features
+
+* improved homepage content and flow ([d7c45e7](https://github.com/arsdehnel/pov-builders/commit/d7c45e7edf785fba278e142280177b4d5e4239b6))
+* topic-specific content on the topic homepages ([d82cc75](https://github.com/arsdehnel/pov-builders/commit/d82cc75fe72c4cddb355fc4c2e1dc974c17e54a2))
+
+### Bug Fixes
+
+* homepage link keep environment ([ce0ce18](https://github.com/arsdehnel/pov-builders/commit/ce0ce1820a6aa3c9c7b152e2c321492aa0083786))
+
 ## [1.6.2](https://github.com/arsdehnel/pov-builders/compare/v1.6.1...v1.6.2) (2026-12-08)
 
 ### Bug Fixes
