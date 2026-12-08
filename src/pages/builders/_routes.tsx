@@ -1,6 +1,7 @@
 import { route } from 'rwsdk/router';
 import { ensureSession, requirePermissions } from '@/interrupters';
 import Pages__builders__cyoa from './choose-your-own-adventure/index';
+import Pages__builders__cyoa__reflect from './choose-your-own-adventure/reflect';
 import Pages__builders__cyoa__scenario from './choose-your-own-adventure/scenario';
 import Pages__views__survey from './survey/overall';
 import Pages__views__reflect from './survey/reflect';
@@ -12,6 +13,11 @@ export default {
 			ensureSession,
 			requirePermissions('topics:read', 'stances:read', 'values:read'),
 			Pages__builders__cyoa,
+		]),
+		route('/choose-your-own-adventure/reflect', [
+			ensureSession,
+			requirePermissions('topics:read', 'stances:read', 'scenarios:read', 'views:read'),
+			Pages__builders__cyoa__reflect,
 		]),
 		route('/choose-your-own-adventure/scenario/:scenarioId', [
 			ensureSession,

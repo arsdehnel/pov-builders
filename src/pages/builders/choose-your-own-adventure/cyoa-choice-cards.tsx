@@ -2,7 +2,6 @@
 import { RadioGroup } from 'radix-ui';
 import { useState } from 'react';
 import { saveScenarioResponse } from '@/actions/scenario-responses';
-import { DSToast } from '@/components/design-system';
 import { STANCE_ICONS } from '@/content/icons-map';
 
 export type CyoaChoice = {
@@ -16,19 +15,30 @@ export default function CyoaChoiceCards({
 	choices,
 	topicId,
 	scenarioId,
+	initialChoiceId,
+	remainingScenarioIds,
 }: {
 	choices: CyoaChoice[];
 	topicId: string;
 	scenarioId: string;
+	initialChoiceId?: string;
+	remainingScenarioIds: string[];
 }): React.ReactNode {
-	const [value, setValue] = useState('');
-	const [toastOpen, setToastOpen] = useState(false);
+	const [value, setValue] = useState(initialChoiceId ?? '');
 
 	async function handleSave(choiceId: string): Promise<void> {
 		const result = await saveScenarioResponse({ topicId, scenarioId, scenarioChoiceId: choiceId });
 		if (result.success) {
-			setToastOpen(true);
-			// TODO: navigate somewhere based on the response
+			window.location.href = result.data.redirect;
+		}
+	}
+
+	function handleSkip(): void {
+		if (remainingScenarioIds.length > 0) {
+			const nextId = remainingScenarioIds[Math.floor(Math.random() * remainingScenarioIds.length)];
+			window.location.href = `/builders/choose-your-own-adventure/scenario/${nextId}`;
+		} else {
+			window.location.href = '/builders/choose-your-own-adventure';
 		}
 	}
 
@@ -39,7 +49,6 @@ export default function CyoaChoiceCards({
 				value={value}
 				onValueChange={(newValue: string): void => {
 					setValue(newValue);
-					void handleSave(newValue);
 				}}
 				aria-label="Choose your response"
 			>
@@ -51,6 +60,9 @@ export default function CyoaChoiceCards({
 							value={choice.id}
 							className="cyoa-choice-card"
 							style={{ '--stance-color': choice.stanceColor } as React.CSSProperties}
+							onClick={(): void => {
+								void handleSave(choice.id);
+							}}
 						>
 							{Icon && (
 								<div className="cyoa-choice-card-icon">
@@ -62,7 +74,9 @@ export default function CyoaChoiceCards({
 					);
 				})}
 			</RadioGroup.Root>
-			<DSToast open={toastOpen} onOpenChange={setToastOpen} title="Response saved" />
+			<button type="button" className="cyoa-skip" onClick={handleSkip}>
+				I don&apos;t want to answer this one
+			</button>
 		</>
 	);
 }

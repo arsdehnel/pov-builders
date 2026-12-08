@@ -18,9 +18,10 @@ export default async function Pages__builders__cyoa__scenario({ ctx, params }: R
 
 	const scenario = await d1.getScenarioById(params.scenarioId, ctx.logger);
 
-	const [choices, stances] = await Promise.all([
+	const [choices, stances, allScenarios] = await Promise.all([
 		d1.getScenarioChoicesByScenarioId(scenario.id, ctx.logger),
 		d1.getStancesByTopicId(ctx.topic.id, ctx.logger),
+		d1.getScenariosByTopicId(ctx.topic.id, ctx.logger),
 	]);
 
 	const stanceMap = new Map(stances.map(s => [s.id, s]));
@@ -37,6 +38,26 @@ export default async function Pages__builders__cyoa__scenario({ ctx, params }: R
 			};
 		});
 
+	let initialChoiceId: string | undefined;
+	let answeredIds: string[] = [];
+
+	if (ctx.user) {
+		try {
+			const view = await d1.getViewByUserIdAndTopicId(ctx.user.id, ctx.topic.id, ctx.logger);
+			const [existing, viewAnsweredIds] = await Promise.all([
+				d1.getScenarioResponseForViewAndScenario(view.id, scenario.id, ctx.logger),
+				d1.getAnsweredScenarioIdsByViewId(view.id, ctx.logger),
+			]);
+			initialChoiceId = existing?.scenarioChoiceId ?? undefined;
+			answeredIds = viewAnsweredIds;
+		} catch {
+			// No view or response yet — first time through
+		}
+	}
+
+	const answeredSet = new Set(answeredIds);
+	const remainingScenarioIds = allScenarios.filter(s => !answeredSet.has(s.id) && s.id !== scenario.id).map(s => s.id);
+
 	return (
 		<StandardLayout siteSection="builders" ctx={ctx}>
 			<link rel="stylesheet" href={cyoaStylesUrl} precedence="page" />
@@ -50,7 +71,13 @@ export default async function Pages__builders__cyoa__scenario({ ctx, params }: R
 						<p>{scenario.text}</p>
 					</div>
 					<h2 className="cyoa-scenario-question">What do you do?</h2>
-					<CyoaChoiceCards choices={choiceData} topicId={ctx.topic.id} scenarioId={scenario.id} />
+					<CyoaChoiceCards
+						choices={choiceData}
+						topicId={ctx.topic.id}
+						scenarioId={scenario.id}
+						initialChoiceId={initialChoiceId}
+						remainingScenarioIds={remainingScenarioIds}
+					/>
 				</div>
 			</div>
 		</StandardLayout>
