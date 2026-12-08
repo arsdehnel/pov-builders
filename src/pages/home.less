@@ -56,6 +56,84 @@
 	padding: 0.5rem 1.1rem;
 }
 
+.home-topic-layout {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 3rem;
+	align-items: start;
+
+	@media (max-width: 800px) {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+}
+
+.home-topic-main {
+	p {
+		font-size: 0.9375rem;
+		color: #374151;
+		line-height: 1.7;
+		margin: 0 0 0.9rem;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	strong {
+		font-weight: 600;
+		color: #111827;
+	}
+
+	a {
+		color: #374151;
+		text-underline-offset: 2px;
+	}
+}
+
+.home-topic-sidebar {
+	position: sticky;
+	top: 1.5rem;
+}
+
+.home-topic-builder-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin-top: 0.75rem;
+}
+
+.home-topic-builder-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	text-decoration: none;
+	color: inherit;
+	transition:
+		border-color 0.15s ease,
+		background 0.15s ease;
+
+	&:hover {
+		border-color: #d1d5db;
+		background: #f9fafb;
+	}
+}
+
+.home-topic-builder-name {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: #111827;
+}
+
+.home-topic-builder-desc {
+	font-size: 0.8125rem;
+	color: #6b7280;
+	line-height: 1.5;
+}
+
 /* ── Homepage ─────────────────────────────────────────────────────── */
 
 .home-body {

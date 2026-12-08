@@ -1,6 +1,8 @@
 import { ArrowRightIcon } from '@radix-ui/react-icons';
 import type { RequestInfo } from 'rwsdk/worker';
-import { topicUrl } from '@/data/navigation';
+import { Term } from '@/components/term';
+import { getTopicIndexComponent } from '@/content/topic-pages';
+import { topicUrl, VIEW_MODES } from '@/data/navigation';
 import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
 import homeStylesUrl from './home.less?url';
@@ -9,6 +11,9 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 	const hostname = new URL(request.url).hostname;
 
 	if (ctx.topic) {
+		const TopicContent = getTopicIndexComponent(ctx.topic.subdomain);
+		const topicLabel = ctx.topic.title === ctx.topic.title.toUpperCase() ? ctx.topic.title : ctx.topic.title.toLowerCase();
+
 		return (
 			<StandardLayout siteSection="home" ctx={ctx}>
 				<link rel="stylesheet" href={homeStylesUrl} precedence="page" />
@@ -19,17 +24,36 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 					</div>
 				</div>
 				<div className="home-content">
-					<div className="home-topic-builders">
-						<h2 className="home-section-heading">Build your POV</h2>
-						<div className="home-topic-builder-actions">
-							<a href="/builders/survey" className="btn-outline home-topic-builder-link">
-								Survey <ArrowRightIcon aria-hidden />
-							</a>
-							<a href="/builders/choose-your-own-adventure" className="btn-outline home-topic-builder-link">
-								Choose Your Own Adventure <ArrowRightIcon aria-hidden />
-							</a>
+					{TopicContent ? (
+						<div className="home-topic-layout">
+							<div className="home-topic-main">
+								<TopicContent components={{ Term }} />
+							</div>
+							<aside className="home-topic-sidebar">
+								<h2 className="home-section-heading">Build your {topicLabel} POV</h2>
+								<div className="home-topic-builder-list">
+									{VIEW_MODES.map(mode => (
+										<a key={mode.key} href={`/builders/${mode.key}`} className="home-topic-builder-card">
+											<span className="home-topic-builder-name">{mode.label}</span>
+											<span className="home-topic-builder-desc">{mode.description.replace('a topic', topicLabel)}</span>
+										</a>
+									))}
+								</div>
+							</aside>
 						</div>
-					</div>
+					) : (
+						<div className="home-topic-builders">
+							<h2 className="home-section-heading">Build your {topicLabel} POV</h2>
+							<div className="home-topic-builder-actions">
+								<a href="/builders/survey" className="btn-outline home-topic-builder-link">
+									Survey <ArrowRightIcon aria-hidden />
+								</a>
+								<a href="/builders/choose-your-own-adventure" className="btn-outline home-topic-builder-link">
+									Choose Your Own Adventure <ArrowRightIcon aria-hidden />
+								</a>
+							</div>
+						</div>
+					)}
 				</div>
 			</StandardLayout>
 		);
