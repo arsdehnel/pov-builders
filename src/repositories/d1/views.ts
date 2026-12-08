@@ -1,7 +1,7 @@
 import { InvalidUUIDError, NoRecordFoundError, TooManyRecordsFoundError } from '@arsdehnel/rwsdk-atp/errors';
 import type { Logger } from '@arsdehnel/rwsdk-atp/logger';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
-import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+import { and, eq, isNull, type OrderByOperators, sql } from 'drizzle-orm';
 import db from '@/db';
 import { views } from '@/models';
 import type { ViewDBRead } from '@/types';
@@ -64,7 +64,7 @@ export async function getViewsByUserId(
 	const results = await db.query.views.findMany({
 		where: { userId, deletedAt: { isNull: true } },
 		with: { topic: true, overallStance: true },
-		orderBy: [desc(views.createdAt)],
+		orderBy: (v: typeof views, { desc: d }: OrderByOperators) => [d(v.createdAt)],
 	});
 	logger.debug(`Fetched ${results.length} views for user ${userId}`);
 	return results as (ViewDBRead & { topic: { title: string; subdomain: string }; overallStance: { label: string } | null })[];
