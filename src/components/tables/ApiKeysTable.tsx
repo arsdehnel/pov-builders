@@ -1,7 +1,7 @@
 'use client';
 import { CopyIcon, Pencil1Icon, TrashIcon } from '@radix-ui/react-icons';
 import { deleteApiKey } from '@/actions/api-keys';
-import { DSTable } from '@/components/design-system';
+import { DSPill, DSTable } from '@/components/design-system';
 import type { ApiKeyDBRead, DSTableColumn, Permission } from '@/types';
 
 export default function ApiKeysTable({
@@ -25,7 +25,31 @@ export default function ApiKeysTable({
 	const apiColumns: DSTableColumn[] = [
 		{ label: 'API Key', key: 'apiKey', render: (apiKey: string): string => apiKey.substring(0, 12) },
 		{ label: 'Name', key: 'name' },
-		{ label: 'Permissions', key: 'permissions' },
+		{
+			label: 'Permissions',
+			key: 'permissions',
+			render: (_val: string, rec: Record<string, unknown>): React.ReactNode => {
+				const perms = (rec.permissions as Permission[] | undefined) ?? [];
+				if (perms.length === 0) return <span className="empty-state">none</span>;
+				const grouped = perms.reduce<Record<string, string[]>>((acc, p) => {
+					const [resource, action] = p.split(':');
+					if (resource && action) {
+						if (!acc[resource]) acc[resource] = [];
+						acc[resource].push(action);
+					}
+					return acc;
+				}, {});
+				return (
+					<div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
+						{Object.entries(grouped).map(([resource, actions]) => (
+							<DSPill key={resource}>
+								{resource}: {actions.join(', ')}
+							</DSPill>
+						))}
+					</div>
+				);
+			},
+		},
 		{ label: 'Revoke At', key: 'revokeAt' },
 		{ label: 'Created At', key: 'createdAt' },
 		{

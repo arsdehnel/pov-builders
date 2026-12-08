@@ -22,6 +22,7 @@ export default async function Pages__profile__api_keys({ ctx }: RequestInfo): Pr
 					requiredPermission="api-keys:create"
 					label="New API Key"
 					href="/profile/api-keys/new"
+					className="btn-outline"
 				/>
 			</StandardLayout>
 		);

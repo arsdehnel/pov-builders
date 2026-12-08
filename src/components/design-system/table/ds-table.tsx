@@ -36,7 +36,15 @@ export default function DSTable<T extends Record<string, unknown>>({
 												if (a.type === 'link') {
 													const { hrefProp, ...other } = a;
 													const href = String(d[hrefProp ?? 'link']);
-													return <DSLink userPermissions={userPermissions} key={href} href={href} {...other} />;
+													return (
+														<DSLink
+															userPermissions={userPermissions}
+															key={href}
+															href={href}
+															{...other}
+															className={styleClasses.actionBtn}
+														/>
+													);
 												} else if (a.type === 'confirm-button') {
 													if (a.requiredPermission && !userPermissions.includes(a.requiredPermission)) return null;
 													return (
@@ -46,7 +54,9 @@ export default function DSTable<T extends Record<string, unknown>>({
 															description={a.confirmDescription}
 															onConfirm={() => a.handler?.(String(d[c.key]), d)}
 														>
-															<button type="button">{a.label}</button>
+															<button type="button" className={styleClasses.actionBtn}>
+																{a.label}
+															</button>
 														</DSPopConfirm>
 													);
 												} else {
@@ -54,6 +64,7 @@ export default function DSTable<T extends Record<string, unknown>>({
 														<button
 															key={String(a.handler)}
 															type="button"
+															className={styleClasses.actionBtn}
 															onClick={(): void => {
 																void a.handler?.(String(d[c.key]), d);
 															}}
