@@ -1,3 +1,9 @@
+## [1.6.2](https://github.com/arsdehnel/pov-builders/compare/v1.6.1...v1.6.2) (2026-12-08)
+
+### Bug Fixes
+
+* try just changing the user table column definitions ([3a94e46](https://github.com/arsdehnel/pov-builders/commit/3a94e46a3b1442b76ec400c8c34eecea2b2cc53f))
+
 ## [1.6.1](https://github.com/arsdehnel/pov-builders/compare/v1.6.0...v1.6.1) (2026-12-08)
 
 ### Bug Fixes
