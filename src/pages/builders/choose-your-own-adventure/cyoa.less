@@ -1,3 +1,5 @@
+@import "../../../components/stance-card/stance-card.less";
+
 .cyoa-page {
 	padding: 3rem 1.5rem 6rem;
 }
@@ -282,57 +284,11 @@
 	}
 }
 
-.cyoa-choice-card {
-	// button reset
-	appearance: none;
-	background: none;
-	font: inherit;
-	padding: 0;
-
-	display: flex;
-	flex-direction: row;
-	width: 100%;
-	text-align: left;
-	cursor: pointer;
-
-	border-radius: 0.5rem;
-	border: 2px solid var(--stance-color);
-	background-color: color-mix(in srgb, var(--stance-color) 2%, transparent);
-	overflow: hidden;
-	transition:
-		background-color 0.15s ease,
-		border-width 0.1s ease;
-
-	&:hover {
-		background-color: color-mix(in srgb, var(--stance-color) 10%, transparent);
-	}
-
-	&[data-state="checked"] {
-		border-width: 3px;
-		background-color: color-mix(in srgb, var(--stance-color) 22%, transparent);
-	}
-
-	&:focus-visible {
-		outline: 2px solid var(--stance-color);
-		outline-offset: 2px;
-	}
-
-	.cyoa-choice-card-icon {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-		padding: 0 1rem;
-		color: var(--stance-color);
-		border-right: 1px solid color-mix(in srgb, var(--stance-color) 25%, transparent);
-	}
-
-	.cyoa-choice-card-text {
-		flex: 1;
-		padding: 0.75rem 1rem;
-		font-size: 0.9375rem;
-		line-height: 1.5;
-	}
+.cyoa-choice-card-text {
+	flex: 1;
+	padding: 0.75rem 1rem;
+	font-size: 0.9375rem;
+	line-height: 1.5;
 }
 
 .cyoa-skip {

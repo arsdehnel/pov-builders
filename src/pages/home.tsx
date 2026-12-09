@@ -33,7 +33,7 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 								<h2 className="home-section-heading">Build your {topicLabel} POV</h2>
 								<div className="home-topic-builder-list">
 									{VIEW_MODES.map(mode => (
-										<a key={mode.key} href={`/builders/${mode.key}`} className="home-topic-builder-card">
+										<a key={mode.key} href={`/builders/${mode.key}`} className="card-link home-topic-builder-card">
 											<span className="home-topic-builder-name">{mode.label}</span>
 											<span className="home-topic-builder-desc">{mode.description.replace('a topic', topicLabel)}</span>
 										</a>
@@ -78,7 +78,7 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 			<div className="home-body">
 				<div className="home-left">
 					<section className="home-section">
-						<h2 className="home-section-label">Our approach</h2>
+						<h2 className="section-label">Our approach</h2>
 						<div className="home-section-body">
 							<p>
 								Every topic maps the real things at stake (
@@ -97,7 +97,7 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 					</section>
 
 					<section className="home-section">
-						<h2 className="home-section-label">Our inspiration</h2>
+						<h2 className="section-label">Our inspiration</h2>
 						<div className="home-section-body">
 							<p>
 								The goal here is a POV that&rsquo;s quick to build but honest and complete. AI was the first topic we built
@@ -112,7 +112,7 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 					</section>
 
 					<section className="home-section">
-						<h2 className="home-section-label">Sharing your POV</h2>
+						<h2 className="section-label">Sharing your POV</h2>
 						<div className="home-section-body">
 							<p>
 								Building a POV is valuable on its own, but sharing is a core part of where this is headed.{' '}
@@ -125,9 +125,9 @@ export default async function Pages__home({ ctx, request }: RequestInfo): Promis
 				</div>
 
 				<div className="home-right">
-					<h2 className="home-section-label">Topics</h2>
+					<h2 className="section-label">Topics</h2>
 					{topics.map(topic => (
-						<a key={topic.id} href={topicUrl(topic.subdomain, hostname)} className="home-topic">
+						<a key={topic.id} href={topicUrl(topic.subdomain, hostname)} className="card-link home-topic">
 							<div className="home-topic-content">
 								<h3 className="home-topic-title">{topic.title}</h3>
 								{topic.description && <p className="home-topic-desc">{topic.description}</p>}

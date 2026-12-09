@@ -2,6 +2,7 @@
 import { RadioGroup } from 'radix-ui';
 import { useState } from 'react';
 import { saveScenarioResponse } from '@/actions/scenario-responses';
+import StanceCard from '@/components/stance-card';
 import { STANCE_ICONS } from '@/content/icons-map';
 
 export type CyoaChoice = {
@@ -55,22 +56,17 @@ export default function CyoaChoiceCards({
 				{choices.map(choice => {
 					const Icon = STANCE_ICONS[choice.stanceIcon];
 					return (
-						<RadioGroup.Item
+						<StanceCard
 							key={choice.id}
 							value={choice.id}
-							className="cyoa-choice-card"
-							style={{ '--stance-color': choice.stanceColor } as React.CSSProperties}
+							color={choice.stanceColor}
+							icon={Icon ? <Icon width={28} height={28} /> : undefined}
 							onClick={(): void => {
 								void handleSave(choice.id);
 							}}
 						>
-							{Icon && (
-								<div className="cyoa-choice-card-icon">
-									<Icon width={28} height={28} />
-								</div>
-							)}
 							<div className="cyoa-choice-card-text">{choice.text}</div>
-						</RadioGroup.Item>
+						</StanceCard>
 					);
 				})}
 			</RadioGroup.Root>

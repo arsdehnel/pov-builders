@@ -2,6 +2,7 @@
 import { ChevronDownIcon } from '@radix-ui/react-icons';
 import { Popover } from 'radix-ui';
 import { useState } from 'react';
+import { DSPill } from '@/components/design-system';
 import { topicUrl, VIEW_MODES } from '@/data/navigation';
 import type { TopicDBRead } from '@/types';
 
@@ -62,7 +63,7 @@ export default function NavContextBar({
 								{topic.description && <span className="nav-context-panel-row-desc">{topic.description}</span>}
 							</div>
 							{topic.subdomain === currentTopicSubdomain ? (
-								<span className="nav-context-panel-badge">current</span>
+								<DSPill>current</DSPill>
 							) : (
 								<Popover.Close asChild>
 									<a href={topicUrl(topic.subdomain, currentHostname)} className="nav-context-panel-action">
@@ -87,7 +88,7 @@ export default function NavContextBar({
 								<span className="nav-context-panel-row-desc">{mode.description}</span>
 							</div>
 							{mode.key === currentBuilderKey ? (
-								<span className="nav-context-panel-badge">current</span>
+								<DSPill>current</DSPill>
 							) : (
 								<Popover.Close asChild>
 									<a href={`/builders/${mode.key}`} className="nav-context-panel-action">

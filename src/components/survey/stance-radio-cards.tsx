@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { saveViewValue } from '@/actions/view-values';
 import { saveView } from '@/actions/views';
 import { DSToast } from '@/components/design-system';
+import StanceCard from '@/components/stance-card';
 import { STANCE_ICONS } from '@/content/icons-map';
 
 export type StanceOption = {
@@ -64,22 +65,16 @@ export default function StanceRadioCards({
 				{stances.map(stance => {
 					const Icon = STANCE_ICONS[stance.icon];
 					return (
-						<RadioGroup.Item
+						<StanceCard
 							key={stance.id}
 							value={stance.id}
-							className="stance-radio-card"
-							style={{ '--stance-color': stance.color } as React.CSSProperties}
+							color={stance.color}
+							icon={Icon ? <Icon width={32} height={32} /> : undefined}
+							iconPadding="0 1.5rem"
 						>
-							{Icon && (
-								<div className="stance-radio-card-icon">
-									<Icon width={32} height={32} />
-								</div>
-							)}
-							<div className="stance-radio-card-content">
-								<div className="stance-radio-card-title">{stance.label}</div>
-								<div className="stance-radio-card-body">{stance.description}</div>
-							</div>
-						</RadioGroup.Item>
+							<div className="stance-radio-card-title">{stance.label}</div>
+							<div className="stance-radio-card-body">{stance.description}</div>
+						</StanceCard>
 					);
 				})}
 			</RadioGroup.Root>
