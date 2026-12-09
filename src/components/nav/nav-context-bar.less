@@ -1,5 +1,6 @@
 .nav-context-bar {
 	flex: 1;
+	min-width: 0;
 	display: flex;
 	align-items: stretch;
 }
@@ -7,47 +8,89 @@
 .nav-context-item {
 	display: flex;
 	align-items: center;
-	gap: 0.4rem;
-	padding: 0 0.25rem 0.35rem 1.25rem;
+	min-width: 0;
+	gap: 0.5rem;
+	padding: 0 0.5rem 0 0.75rem;
 	border-left: 1px solid #ddd;
 
 	&:last-child {
 		border-right: 1px solid #ddd;
 	}
+
+	@media (min-width: 900px) {
+		gap: 0.4rem;
+		padding: 0 0.25rem 0.35rem 1.25rem;
+	}
+}
+
+.nav-context-text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.1rem;
+	min-width: 0;
+
+	@media (min-width: 900px) {
+		flex-direction: row;
+		align-items: center;
+		gap: 0.4rem;
+	}
 }
 
 .nav-context-label {
-	font-size: 1rem;
+	font-size: 0.6875rem;
+	line-height: 1.2;
 	color: #6b7280;
 	white-space: nowrap;
+
+	@media (min-width: 900px) {
+		font-size: 1rem;
+		line-height: normal;
+	}
 }
 
 .nav-context-value {
-	font-size: 1.1em;
+	font-size: 0.9375rem;
 	font-weight: 600;
+	line-height: 1.2;
 	color: #111827;
 	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 100%;
+
+	@media (min-width: 900px) {
+		font-size: 1.1em;
+		line-height: normal;
+		overflow: visible;
+		text-overflow: clip;
+	}
 }
 
 .nav-context-change {
 	display: flex;
 	align-items: center;
 	gap: 0.2rem;
-	padding: 0.15rem 0.5rem;
-	margin-left: 1rem;
-	background: none;
+	padding: 0.25rem;
+	margin-left: 0;
+	align-self: center;
+	background: #e4e4e4;
 	border: none;
+	border-radius: 4px;
 	cursor: pointer;
 	font-size: 0.7rem;
 	font-family: inherit;
 	color: #9ca3af;
-	border-radius: 4px;
 	white-space: nowrap;
-	align-self: flex-end;
-	background: #e4e4e4;
 	transition:
 		background 0.3s ease,
 		color 0.3s ease;
+
+	@media (min-width: 900px) {
+		padding: 0.15rem 0.5rem;
+		margin-left: 1rem;
+		align-self: flex-end;
+	}
 
 	&:hover {
 		background: #f3f4f6;
@@ -61,6 +104,14 @@
 		.nav-context-change-icon {
 			transform: rotate(-180deg);
 		}
+	}
+}
+
+.nav-context-change-label {
+	display: none;
+
+	@media (min-width: 900px) {
+		display: inline;
 	}
 }
 

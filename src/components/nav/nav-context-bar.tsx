@@ -9,12 +9,14 @@ function ContextItem({ label, value, children }: { label: string; value: string;
 	const [open, setOpen] = useState(false);
 	return (
 		<div className="nav-context-item">
-			<span className="nav-context-label">{label}</span>
-			<span className="nav-context-value">{value}</span>
+			<div className="nav-context-text">
+				<span className="nav-context-label">{label}</span>
+				<span className="nav-context-value">{value}</span>
+			</div>
 			<Popover.Root open={open} onOpenChange={setOpen}>
 				<Popover.Trigger asChild>
 					<button type="button" className="nav-context-change">
-						change
+						<span className="nav-context-change-label">change</span>
 						<ChevronDownIcon className="nav-context-change-icon" aria-hidden />
 					</button>
 				</Popover.Trigger>

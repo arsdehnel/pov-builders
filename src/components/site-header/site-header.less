@@ -11,15 +11,21 @@
 		align-items: center;
 		font-weight: 700;
 		font-size: 1rem;
+		line-height: 1.15;
 		text-decoration: none;
 		color: inherit;
-		white-space: nowrap;
-		padding: 0 1.25rem;
+		white-space: normal;
+		padding: 0 0.75rem;
 		border-radius: 4px;
-
 		transition:
 			background 0.3s ease,
 			color 0.3s ease;
+
+		@media (min-width: 900px) {
+			white-space: nowrap;
+			padding: 0 1.25rem;
+			line-height: normal;
+		}
 
 		&:hover {
 			background: #e0e0e0;
