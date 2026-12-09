@@ -1,5 +1,6 @@
 import { NoRecordFoundError } from '@arsdehnel/rwsdk-atp/errors';
 import type { RequestInfo } from 'rwsdk/worker';
+import OverallStance from '@/components/overall-stance';
 import { STANCE_ICONS } from '@/content/icons-map';
 import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
@@ -66,8 +67,6 @@ export default async function Pages__builders__choose_your_own_adventure__reflec
 		if (!(err instanceof NoRecordFoundError)) throw err;
 	}
 
-	const OverallIcon = overallStance ? STANCE_ICONS[overallStance.icon] : null;
-
 	// Group scenario responses by stance, carrying scenarioId for revisit links
 	const stanceGroupMap = new Map<string, StanceGroup>();
 	for (const r of scenarioResponses) {
@@ -116,24 +115,7 @@ export default async function Pages__builders__choose_your_own_adventure__reflec
 						</p>
 					)}
 
-					{overallStance && OverallIcon ? (
-						<div className="cyoa-reflect-overall" style={{ '--stance-color': overallStance.color } as React.CSSProperties}>
-							<div className="cyoa-reflect-overall-icon">
-								<OverallIcon width={28} height={28} />
-							</div>
-							<div className="cyoa-reflect-overall-body">
-								<div className="cyoa-reflect-overall-label">Overall Stance</div>
-								<div className="cyoa-reflect-overall-name">{overallStance.label}</div>
-							</div>
-						</div>
-					) : (
-						<div className="cyoa-reflect-overall cyoa-reflect-overall--pending">
-							<div className="cyoa-reflect-overall-body">
-								<div className="cyoa-reflect-overall-label">Overall Stance</div>
-								<div className="cyoa-reflect-overall-name">Still determining&hellip;</div>
-							</div>
-						</div>
-					)}
+					<OverallStance stance={overallStance} />
 
 					{stanceBreakdown.length > 0 && (
 						<div className="cyoa-reflect-bar-wrap">
