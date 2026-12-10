@@ -1,6 +1,7 @@
 'use client';
 import { RadioGroup } from 'radix-ui';
 import { useState } from 'react';
+import { navigate } from 'rwsdk/client';
 import { saveScenarioResponse } from '@/actions/scenario-responses';
 import StanceCard from '@/components/stance-card';
 import { STANCE_ICONS } from '@/content/icons-map';
@@ -30,16 +31,16 @@ export default function CyoaChoiceCards({
 	async function handleSave(choiceId: string): Promise<void> {
 		const result = await saveScenarioResponse({ topicId, scenarioId, scenarioChoiceId: choiceId });
 		if (result.success) {
-			window.location.href = result.data.redirect;
+			void navigate(result.data.redirect);
 		}
 	}
 
 	function handleSkip(): void {
 		if (remainingScenarioIds.length > 0) {
 			const nextId = remainingScenarioIds[Math.floor(Math.random() * remainingScenarioIds.length)];
-			window.location.href = `/builders/choose-your-own-adventure/scenario/${nextId}`;
+			void navigate(`/builders/choose-your-own-adventure/scenario/${nextId}`);
 		} else {
-			window.location.href = '/builders/choose-your-own-adventure';
+			void navigate('/builders/choose-your-own-adventure');
 		}
 	}
 
