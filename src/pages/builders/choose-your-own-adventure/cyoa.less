@@ -347,7 +347,7 @@
 }
 
 .cyoa-you {
-	display: flex;
+	display: none;
 	flex-direction: column;
 	align-items: center;
 	gap: 0.4rem;
@@ -374,18 +374,16 @@
 	letter-spacing: 0.08em;
 }
 
-/* Audience arc */
+/* Audience — mobile-first grid, arc at 1200px+ */
 .cyoa-audience {
-	display: flex;
-	align-items: flex-end;
-	justify-content: center;
-	gap: 1rem;
-	padding-top: 4rem;
-	padding-bottom: 1rem;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.75rem;
+	width: 100%;
 }
 
 .cyoa-scenario-card {
-	flex: 0 0 170px;
+	flex: none;
 	padding: 1rem;
 	background: white;
 	border: 1px solid #e5e7eb;
@@ -439,39 +437,92 @@
 	}
 }
 
-/* Arc positioning — 5 cards, U shape, center card at bottom */
-.cyoa-scenario-card:nth-child(1) {
-	transform: translateY(-60px) rotate(14deg);
-	transform-origin: bottom center;
-	&:hover {
-		transform: translateY(-75px) rotate(14deg);
+/* 400px+: two columns, last card spans full width */
+@media (min-width: 400px) {
+	.cyoa-audience {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.cyoa-scenario-card:last-child {
+		grid-column: 1 / -1;
 	}
 }
-.cyoa-scenario-card:nth-child(2) {
-	transform: translateY(-22px) rotate(6deg);
-	transform-origin: bottom center;
-	&:hover {
-		transform: translateY(-34px) rotate(6deg);
+
+/* 800px+: three in first row, two centered in second row */
+@media (min-width: 800px) {
+	.cyoa-audience {
+		grid-template-columns: repeat(6, 1fr);
+	}
+
+	.cyoa-scenario-card:nth-child(1),
+	.cyoa-scenario-card:nth-child(2),
+	.cyoa-scenario-card:nth-child(3) {
+		grid-column: span 2;
+	}
+
+	/* nth-child(5) is also :last-child — explicit placement overrides the 400px span rule */
+	.cyoa-scenario-card:nth-child(4) {
+		grid-column: 2 / 4;
+	}
+
+	.cyoa-scenario-card:nth-child(5) {
+		grid-column: 4 / 6;
 	}
 }
-.cyoa-scenario-card:nth-child(3) {
-	transform: translateY(0px) rotate(0deg);
-	transform-origin: bottom center;
-	&:hover {
-		transform: translateY(-12px) rotate(0deg);
+
+/* 1200px+: arc layout */
+@media (min-width: 1200px) {
+	.cyoa-you {
+		display: flex;
 	}
-}
-.cyoa-scenario-card:nth-child(4) {
-	transform: translateY(-22px) rotate(-6deg);
-	transform-origin: bottom center;
-	&:hover {
-		transform: translateY(-34px) rotate(-6deg);
+
+	.cyoa-audience {
+		display: flex;
+		align-items: stretch;
+		justify-content: center;
+		gap: 1rem;
+		padding-top: 4rem;
+		padding-bottom: 1rem;
+		width: auto;
 	}
-}
-.cyoa-scenario-card:nth-child(5) {
-	transform: translateY(-60px) rotate(-14deg);
-	transform-origin: bottom center;
-	&:hover {
-		transform: translateY(-75px) rotate(-14deg);
+
+	.cyoa-scenario-card {
+		flex: 0 0 170px;
+	}
+
+	.cyoa-scenario-card:nth-child(1) {
+		transform: translateY(-60px) rotate(14deg);
+		transform-origin: bottom center;
+		&:hover {
+			transform: translateY(-75px) rotate(14deg);
+		}
+	}
+	.cyoa-scenario-card:nth-child(2) {
+		transform: translateY(-22px) rotate(6deg);
+		transform-origin: bottom center;
+		&:hover {
+			transform: translateY(-34px) rotate(6deg);
+		}
+	}
+	.cyoa-scenario-card:nth-child(3) {
+		transform: translateY(0px) rotate(0deg);
+		transform-origin: bottom center;
+		&:hover {
+			transform: translateY(-12px) rotate(0deg);
+		}
+	}
+	.cyoa-scenario-card:nth-child(4) {
+		transform: translateY(-22px) rotate(-6deg);
+		transform-origin: bottom center;
+		&:hover {
+			transform: translateY(-34px) rotate(-6deg);
+		}
+	}
+	.cyoa-scenario-card:nth-child(5) {
+		transform: translateY(-60px) rotate(-14deg);
+		transform-origin: bottom center;
+		&:hover {
+			transform: translateY(-75px) rotate(-14deg);
+		}
 	}
 }
