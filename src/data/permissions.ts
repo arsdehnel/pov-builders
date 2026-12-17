@@ -67,6 +67,23 @@ const permissions = {
 		update: ['GUEST', 'BASIC', 'ADMIN'],
 		delete: ['BASIC', 'ADMIN'],
 	},
+	'attribute-groups': {
+		read: ['*'],
+		create: ['ADMIN'],
+		update: ['ADMIN'],
+		delete: ['ADMIN'],
+	},
+	'attribute-group-values': {
+		read: ['*'],
+		create: ['ADMIN'],
+		delete: ['ADMIN'],
+	},
+	'attribute-group-snippets': {
+		read: ['*'],
+		create: ['ADMIN'],
+		update: ['ADMIN'],
+		delete: ['ADMIN'],
+	},
 } as const satisfies Record<string, Record<string, RoleEntry[]>>;
 
 export default permissions;

@@ -20,5 +20,11 @@ export default [
 	route('/topics/:topicId/scenarios/:scenarioId', topicsRoutes.topicScenario),
 	route('/topics/:topicId/scenarios/:scenarioId/choices', topicsRoutes.topicScenarioChoices),
 	route('/topics/:topicId/scenarios/:scenarioId/choices/:choiceId', topicsRoutes.topicScenarioChoice),
+	route('/topics/:topicId/attribute-groups', topicsRoutes.topicAttributeGroups),
+	route('/topics/:topicId/attribute-groups/:groupId', topicsRoutes.topicAttributeGroup),
+	route('/topics/:topicId/attribute-groups/:groupId/values', topicsRoutes.topicAttributeGroupValues),
+	route('/topics/:topicId/attribute-groups/:groupId/values/:agvId', topicsRoutes.topicAttributeGroupValue),
+	route('/topics/:topicId/attribute-groups/:groupId/snippets', topicsRoutes.topicAttributeGroupSnippets),
+	route('/topics/:topicId/attribute-groups/:groupId/snippets/:snippetId', topicsRoutes.topicAttributeGroupSnippet),
 	route('*', () => Response.json({ success: false, error: 'Not found' }, { status: 404 })),
 ];

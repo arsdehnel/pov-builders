@@ -1,4 +1,10 @@
 import topicRoutes from './topic';
+import topicAttributeGroupRoutes from './topic-attribute-group';
+import topicAttributeGroupSnippetRoutes from './topic-attribute-group-snippet';
+import topicAttributeGroupSnippetsRoutes from './topic-attribute-group-snippets';
+import topicAttributeGroupValueRoutes from './topic-attribute-group-value';
+import topicAttributeGroupValuesRoutes from './topic-attribute-group-values';
+import topicAttributeGroupsRoutes from './topic-attribute-groups';
 import topicScenarioRoutes from './topic-scenario';
 import topicScenarioChoiceRoutes from './topic-scenario-choice';
 import topicScenarioChoicesRoutes from './topic-scenario-choices';
@@ -20,4 +26,10 @@ export default {
 	topicScenario: topicScenarioRoutes,
 	topicScenarioChoices: topicScenarioChoicesRoutes,
 	topicScenarioChoice: topicScenarioChoiceRoutes,
+	topicAttributeGroups: topicAttributeGroupsRoutes,
+	topicAttributeGroup: topicAttributeGroupRoutes,
+	topicAttributeGroupValues: topicAttributeGroupValuesRoutes,
+	topicAttributeGroupValue: topicAttributeGroupValueRoutes,
+	topicAttributeGroupSnippets: topicAttributeGroupSnippetsRoutes,
+	topicAttributeGroupSnippet: topicAttributeGroupSnippetRoutes,
 };
