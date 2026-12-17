@@ -1,5 +1,5 @@
 import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
-import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure, apiSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
@@ -20,10 +20,10 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 
 	try {
 		const data = await d1.getValuesByTopicId(topicId, ctx.logger);
-		return apiSuccessResponse(data);
+		return apiSuccess(data);
 	} catch (err) {
 		ctx.logger.error('Error fetching values', { error: err });
-		return apiErrorResponse(err, 'Error fetching values', import.meta.env.DEV);
+		return apiFailure(err, 'Error fetching values', import.meta.env.DEV);
 	}
 }
 
@@ -42,9 +42,9 @@ export async function _postHandler({ request, ctx, params }: RequestInfo): Promi
 		const value = await d1.createValue(topicId, parsed, userId, ctx.logger);
 		const { uri, cid } = await pds.syncValueAtpRecord(value, ctx.logger);
 		await d1.setValueAtpRecord(value.id, uri, cid, ctx.logger);
-		return apiSuccessResponse(value, 201);
+		return apiSuccess(value, 201);
 	} catch (err) {
 		ctx.logger.error('Error creating value', { error: err });
-		return apiErrorResponse(err, 'Error creating value', import.meta.env.DEV);
+		return apiFailure(err, 'Error creating value', import.meta.env.DEV);
 	}
 }

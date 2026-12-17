@@ -1,5 +1,5 @@
 import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
-import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure, apiSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
@@ -20,10 +20,10 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 
 	try {
 		const data = await d1.getScenariosByTopicId(topicId, ctx.logger);
-		return apiSuccessResponse(data);
+		return apiSuccess(data);
 	} catch (err) {
 		ctx.logger.error('Error fetching scenarios', { error: err });
-		return apiErrorResponse(err, 'Error fetching scenarios', import.meta.env.DEV);
+		return apiFailure(err, 'Error fetching scenarios', import.meta.env.DEV);
 	}
 }
 
@@ -40,9 +40,9 @@ export async function _postHandler({ request, ctx, params }: RequestInfo): Promi
 		const body = await request.json();
 		const parsed = scenariosSchemas.apiInsert.parse(body);
 		const scenario = await d1.createScenario(parsed, userId, ctx.logger);
-		return apiSuccessResponse(scenario, 201);
+		return apiSuccess(scenario, 201);
 	} catch (err) {
 		ctx.logger.error('Error creating scenario', { error: err });
-		return apiErrorResponse(err, 'Error creating scenario', import.meta.env.DEV);
+		return apiFailure(err, 'Error creating scenario', import.meta.env.DEV);
 	}
 }

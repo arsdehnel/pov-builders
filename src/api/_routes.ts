@@ -1,11 +1,11 @@
-import { apiErrorResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure } from '@arsdehnel/rwsdk-atp/response';
 import { except, route } from 'rwsdk/router';
 
 import oauthRoutes from './oauth';
 import oauthClientMetadata from './oauth/client-metadata';
 import topicsRoutes from './topics';
 export default [
-	except(error => apiErrorResponse(error, 'An error occurred', import.meta.env.DEV)),
+	except(error => apiFailure(error, 'An error occurred', import.meta.env.DEV)),
 	route('/oauth/callback', oauthRoutes.callback),
 	route('/oauth/login', oauthRoutes.login),
 	route('/oauth/logout', oauthRoutes.logout),

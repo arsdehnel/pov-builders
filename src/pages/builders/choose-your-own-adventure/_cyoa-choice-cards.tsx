@@ -30,7 +30,7 @@ export default function CyoaChoiceCards({
 
 	async function handleSave(choiceId: string): Promise<void> {
 		const result = await saveScenarioResponse({ topicId, scenarioId, scenarioChoiceId: choiceId });
-		if (result.success) {
+		if ('data' in result) {
 			void navigate(result.data.redirect);
 		}
 	}

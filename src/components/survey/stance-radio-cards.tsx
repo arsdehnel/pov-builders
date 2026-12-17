@@ -5,7 +5,6 @@ import { navigate } from 'rwsdk/client';
 import { saveViewValue } from '@/actions/view-values';
 import { saveView } from '@/actions/views';
 import { DSToast } from '@/components/design-system';
-import { usePageNotice } from '@/components/page-notice';
 import StanceCard from '@/components/stance-card';
 import { STANCE_ICONS } from '@/content/icons-map';
 
@@ -32,7 +31,6 @@ export default function StanceRadioCards({
 	redirectTo?: string;
 	initialStanceId?: string;
 }): React.ReactNode {
-	const { addNotice } = usePageNotice();
 	const [value, setValue] = useState(initialStanceId ?? '');
 	const [toastOpen, setToastOpen] = useState(false);
 	const [errorToastOpen, setErrorToastOpen] = useState(false);
@@ -41,18 +39,14 @@ export default function StanceRadioCards({
 		const result = valueId
 			? await saveViewValue({ topicId, valueId, stanceId })
 			: await saveView({ topicId, overallStanceId: stanceId });
-		if (result.success) {
-			const { notice } = result.data;
-			if (notice) {
-				addNotice(notice);
-			}
+		if ('data' in result) {
 			if (redirectTo) {
 				void navigate(redirectTo);
-			} else if (!notice) {
+			} else {
 				setToastOpen(true);
 			}
 		} else {
-			console.error('[stance-radio-cards] action failed', result.errors);
+			console.error('[stance-radio-cards] action failed', result.outcomes);
 			setErrorToastOpen(true);
 		}
 	}
