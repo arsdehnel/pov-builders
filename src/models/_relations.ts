@@ -1,5 +1,8 @@
 import { defineRelations } from 'drizzle-orm';
 import { apiKeys } from './api-keys';
+import { attributeGroupSnippets } from './attribute-group-snippets';
+import { attributeGroupValues } from './attribute-group-values';
+import { attributeGroups } from './attribute-groups';
 import { scenarioChoices } from './scenario-choices';
 import { scenarioResponses } from './scenario-responses';
 import { scenarios } from './scenarios';
@@ -11,7 +14,21 @@ import { viewValues } from './view-values';
 import { views } from './views';
 
 export default defineRelations(
-	{ topics, values, stances, users, apiKeys, views, viewValues, scenarios, scenarioChoices, scenarioResponses },
+	{
+		topics,
+		values,
+		stances,
+		users,
+		apiKeys,
+		views,
+		viewValues,
+		scenarios,
+		scenarioChoices,
+		scenarioResponses,
+		attributeGroups,
+		attributeGroupValues,
+		attributeGroupSnippets,
+	},
 	r => ({
 		topics: {
 			values: r.many.values({
@@ -24,6 +41,13 @@ export default defineRelations(
 			stances: r.many.stances({
 				from: r.topics.id,
 				to: r.stances.topicId,
+				where: {
+					deletedAt: { isNull: true },
+				},
+			}),
+			attributeGroups: r.many.attributeGroups({
+				from: r.topics.id,
+				to: r.attributeGroups.topicId,
 				where: {
 					deletedAt: { isNull: true },
 				},
@@ -42,11 +66,68 @@ export default defineRelations(
 					deletedAt: { isNull: true },
 				},
 			}),
+			attributeGroupValue: r.one.attributeGroupValues({
+				from: r.values.id,
+				to: r.attributeGroupValues.valueId,
+				optional: true,
+			}),
 		},
 		stances: {
 			topic: r.one.topics({
 				from: r.stances.topicId,
 				to: r.topics.id,
+				optional: false,
+			}),
+			attributeGroupSnippets: r.many.attributeGroupSnippets({
+				from: r.stances.id,
+				to: r.attributeGroupSnippets.stanceId,
+				where: {
+					deletedAt: { isNull: true },
+				},
+			}),
+		},
+		attributeGroups: {
+			topic: r.one.topics({
+				from: r.attributeGroups.topicId,
+				to: r.topics.id,
+				optional: false,
+			}),
+			attributeGroupValues: r.many.attributeGroupValues({
+				from: r.attributeGroups.id,
+				to: r.attributeGroupValues.attributeGroupId,
+				where: {
+					deletedAt: { isNull: true },
+				},
+			}),
+			attributeGroupSnippets: r.many.attributeGroupSnippets({
+				from: r.attributeGroups.id,
+				to: r.attributeGroupSnippets.attributeGroupId,
+				where: {
+					deletedAt: { isNull: true },
+				},
+			}),
+		},
+		attributeGroupValues: {
+			attributeGroup: r.one.attributeGroups({
+				from: r.attributeGroupValues.attributeGroupId,
+				to: r.attributeGroups.id,
+				optional: false,
+			}),
+			value: r.one.values({
+				from: r.attributeGroupValues.valueId,
+				to: r.values.id,
+				optional: false,
+			}),
+		},
+		attributeGroupSnippets: {
+			attributeGroup: r.one.attributeGroups({
+				from: r.attributeGroupSnippets.attributeGroupId,
+				to: r.attributeGroups.id,
+				optional: false,
+			}),
+			stance: r.one.stances({
+				from: r.attributeGroupSnippets.stanceId,
+				to: r.stances.id,
 				optional: false,
 			}),
 		},

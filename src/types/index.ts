@@ -1,5 +1,6 @@
 export * from './api-keys';
 export * from './app-context';
+export * from './attribute-groups';
 export * from './design-system';
 export * from './permissions';
 export * from './scenario-choices';
