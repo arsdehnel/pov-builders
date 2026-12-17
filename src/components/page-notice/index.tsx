@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useState } from 'react';
 import { DSPageNotice } from '@/components/design-system';
 import type { NoticeItem } from '@/components/design-system/page-notice/ds-page-notice';
 import type { NoticePayload } from '@/types';
@@ -11,12 +11,6 @@ type PageNoticeContextValue = {
 };
 
 const PageNoticeContext = createContext<PageNoticeContextValue | null>(null);
-
-export function usePageNotice(): PageNoticeContextValue {
-	const ctx = useContext(PageNoticeContext);
-	if (!ctx) throw new Error('usePageNotice must be used within PageNoticeProvider');
-	return ctx;
-}
 
 export function PageNoticeProvider({ children }: { children: React.ReactNode }): React.ReactNode {
 	const [notices, setNotices] = useState<NoticeItem[]>([]);
