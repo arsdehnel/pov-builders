@@ -1,4 +1,5 @@
 export * from './api-keys';
+export * from './attribute-groups';
 export * from './scenario-choices';
 export * from './scenario-responses';
 export * from './scenarios';
