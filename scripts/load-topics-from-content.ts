@@ -101,6 +101,27 @@ interface ScenarioChoice {
 	order: number;
 }
 
+interface AttributeGroup {
+	id: string;
+	topicId: string;
+	slug: string;
+	name: string;
+	order: number;
+}
+
+interface AttributeGroupValue {
+	id: string;
+	attributeGroupId: string;
+	valueId: string;
+}
+
+interface AttributeGroupSnippet {
+	id: string;
+	attributeGroupId: string;
+	stanceId: string;
+	text: string;
+}
+
 function toTitleCase(str: string): string {
 	return str
 		.split('-')
@@ -366,6 +387,140 @@ async function syncScenarios(topic: Topic, topicDir: string): Promise<void> {
 	}
 }
 
+async function syncAttributeGroupValues(
+	topicId: string,
+	groupId: string,
+	valueSlugList: string[],
+	valueBySlug: Map<string, Value>,
+	filename: string,
+): Promise<void> {
+	const existing = await apiRequest<AttributeGroupValue[]>('GET', `/topics/${topicId}/attribute-groups/${groupId}/values`);
+	const existingByValueId = new Map(existing.map(agv => [agv.valueId, agv]));
+	const contentValueIds = new Set<string>();
+
+	for (const valueSlug of valueSlugList) {
+		const value = valueBySlug.get(valueSlug);
+		if (!value) throw new Error(`Unknown valueSlug "${valueSlug}" in ${filename}`);
+		contentValueIds.add(value.id);
+		if (!existingByValueId.has(value.id)) {
+			await apiRequest('POST', `/topics/${topicId}/attribute-groups/${groupId}/values`, { valueId: value.id });
+			console.log(chalk`          ✅ Added value: ${valueSlug}`);
+		}
+	}
+
+	for (const agv of existing) {
+		if (!contentValueIds.has(agv.valueId)) {
+			await apiRequest('DELETE', `/topics/${topicId}/attribute-groups/${groupId}/values/${agv.id}`);
+			console.log(chalk`          ✅ Removed value: ${agv.valueId}`);
+		}
+	}
+}
+
+async function syncAttributeGroupSnippets(
+	topicId: string,
+	groupId: string,
+	mdxSnippets: Record<string, string>,
+	stanceBySlug: Map<string, Stance>,
+	filename: string,
+): Promise<void> {
+	const existing = await apiRequest<AttributeGroupSnippet[]>('GET', `/topics/${topicId}/attribute-groups/${groupId}/snippets`);
+	const existingByStanceId = new Map(existing.map(s => [s.stanceId, s]));
+	const contentStanceIds = new Set<string>();
+
+	for (const [stanceSlug, text] of Object.entries(mdxSnippets)) {
+		const stance = stanceBySlug.get(stanceSlug);
+		if (!stance) throw new Error(`Unknown stanceSlug "${stanceSlug}" in ${filename}`);
+		contentStanceIds.add(stance.id);
+
+		const current = existingByStanceId.get(stance.id);
+		if (current) {
+			await apiRequest('PUT', `/topics/${topicId}/attribute-groups/${groupId}/snippets/${current.id}`, { text });
+			console.log(chalk`          ✅ Updated snippet: ${stanceSlug}`);
+		} else {
+			await apiRequest('POST', `/topics/${topicId}/attribute-groups/${groupId}/snippets`, {
+				stanceId: stance.id,
+				text,
+			});
+			console.log(chalk`          ✅ Created snippet: ${stanceSlug}`);
+		}
+	}
+
+	for (const snippet of existing) {
+		if (!contentStanceIds.has(snippet.stanceId)) {
+			await apiRequest('DELETE', `/topics/${topicId}/attribute-groups/${groupId}/snippets/${snippet.id}`);
+			console.log(chalk`          ✅ Deleted snippet: ${snippet.id}`);
+		}
+	}
+}
+
+async function syncAttributeGroups(topic: Topic, topicDir: string): Promise<void> {
+	console.log(chalk`\n  👉 Starting attribute groups sync from {yellow ${topicDir}}`);
+	const attributeGroupsDir = join(topicDir, 'attribute-groups');
+	let filenames: string[];
+	try {
+		filenames = (await readdir(attributeGroupsDir)).filter(f => f.endsWith('.mdx')).sort();
+	} catch {
+		filenames = [];
+	}
+
+	if (filenames.length === 0) {
+		console.log(chalk`      ℹ️  No attribute group files found`);
+		return;
+	}
+
+	const [existingGroups, values, stances] = await Promise.all([
+		apiRequest<AttributeGroup[]>('GET', `/topics/${topic.id}/attribute-groups`),
+		apiRequest<Value[]>('GET', `/topics/${topic.id}/values`),
+		apiRequest<Stance[]>('GET', `/topics/${topic.id}/stances`),
+	]);
+
+	const existingBySlug = new Map(existingGroups.map(g => [g.slug, g]));
+	const valueBySlug = new Map(values.map(v => [v.slug, v]));
+	const stanceBySlug = new Map(stances.map(s => [s.slug, s]));
+	const contentSlugs = new Set<string>();
+
+	for (const filename of filenames) {
+		const slug = basename(filename, '.mdx');
+		console.log(chalk`\n    👉 Processing attribute group {yellow ${slug}}`);
+		contentSlugs.add(slug);
+
+		const content = await readFile(join(attributeGroupsDir, filename), 'utf-8');
+		const fm = matter(content).data as {
+			name: string;
+			order: number;
+			values?: string[];
+			snippets?: Record<string, string>;
+		};
+
+		const payload = { slug, name: fm.name, order: fm.order };
+
+		let group: AttributeGroup;
+		const current = existingBySlug.get(slug);
+		if (current) {
+			group = await apiRequest<AttributeGroup>('PUT', `/topics/${topic.id}/attribute-groups/${current.id}`, payload);
+			console.log(chalk`      ✅ Updated attribute group: ${slug}`);
+		} else {
+			group = await apiRequest<AttributeGroup>('POST', `/topics/${topic.id}/attribute-groups`, payload);
+			console.log(chalk`      ✅ Created attribute group: ${slug}`);
+		}
+
+		if (fm.values?.length) {
+			await syncAttributeGroupValues(topic.id, group.id, fm.values, valueBySlug, filename);
+		}
+
+		if (fm.snippets && Object.keys(fm.snippets).length > 0) {
+			await syncAttributeGroupSnippets(topic.id, group.id, fm.snippets, stanceBySlug, filename);
+		}
+	}
+
+	for (const group of existingGroups) {
+		if (!contentSlugs.has(group.slug)) {
+			await apiRequest('DELETE', `/topics/${topic.id}/attribute-groups/${group.id}`);
+			console.log(chalk`      ✅ Deleted attribute group: ${group.slug}`);
+		}
+	}
+}
+
 async function main(): Promise<void> {
 	console.log(chalk`\n📖 Readings local topics from {yellow ${CONTENT_DIR}}`);
 	const entries = await readdir(CONTENT_DIR, { withFileTypes: true });
@@ -404,6 +559,7 @@ async function main(): Promise<void> {
 		await syncValues(topic, join(CONTENT_DIR, subdomain));
 		await syncStances(topic, join(CONTENT_DIR, subdomain));
 		await syncScenarios(topic, join(CONTENT_DIR, subdomain));
+		await syncAttributeGroups(topic, join(CONTENT_DIR, subdomain));
 	}
 
 	for (const [subdomain, topic] of topicsBySubdomain) {
