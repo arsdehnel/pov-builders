@@ -11,10 +11,9 @@ export default async function Pages__builders__character__build({ ctx }: Request
 		throw new Response(null, { status: 302, headers: { Location: '/builders/character' } });
 	}
 
-	let overallStanceId: string | null = null;
+	let view: Awaited<ReturnType<typeof d1.getViewByUserIdAndTopicId>>;
 	try {
-		const view = await d1.getViewByUserIdAndTopicId(ctx.user.id, ctx.topic.id, ctx.logger);
-		overallStanceId = view.overallStanceId ?? null;
+		view = await d1.getViewByUserIdAndTopicId(ctx.user.id, ctx.topic.id, ctx.logger);
 	} catch (err) {
 		if (err instanceof NoRecordFoundError) {
 			throw new Response(null, { status: 302, headers: { Location: '/builders/character' } });
@@ -22,16 +21,24 @@ export default async function Pages__builders__character__build({ ctx }: Request
 		throw err;
 	}
 
-	if (!overallStanceId) {
+	if (!view.overallStanceId) {
 		throw new Response(null, { status: 302, headers: { Location: '/builders/character' } });
 	}
 
-	const [stances, attributeGroups] = await Promise.all([
+	const [stances, attributeGroups, viewValues] = await Promise.all([
 		d1.getStancesByTopicId(ctx.topic.id, ctx.logger),
 		d1.getAttributeGroupsWithDetailsByTopicId(ctx.topic.id, ctx.logger),
+		d1.getViewValuesByViewId(view.id, ctx.logger),
 	]);
 
-	const overallStance = stances.find(s => s.id === overallStanceId);
+	const viewValueMap = new Map(viewValues.map(vv => [vv.valueId, vv.stanceId]));
+	const initialChoices: Record<string, string | null> = {};
+	for (const group of attributeGroups) {
+		const stanceIds = [...new Set(group.values.map(v => viewValueMap.get(v.id)).filter(id => id !== undefined))];
+		initialChoices[group.id] = stanceIds.length === 1 ? (stanceIds[0] ?? null) : null;
+	}
+
+	const overallStance = stances.find(s => s.id === view.overallStanceId);
 
 	return (
 		<StandardLayout siteSection="builders" ctx={ctx}>
@@ -43,7 +50,22 @@ export default async function Pages__builders__character__build({ ctx }: Request
 					}
 					changeHref="/builders/character"
 				/>
-				<CharacterAttributeBuilder stances={stances} attributeGroups={attributeGroups} />
+				<details className="character-how-it-works">
+					<summary className="character-how-it-works-toggle">How to build your character</summary>
+					<ul className="character-how-it-works-body">
+						<li>Each circle represents a dimension of your character — your approach to a specific area of this topic.</li>
+						<li>
+							The colored chips around each circle are stance options. Hover a chip to preview what it means for that dimension.
+						</li>
+						<li>Click a chip to record your stance. Your selection saves automatically.</li>
+					</ul>
+				</details>
+				<CharacterAttributeBuilder
+					topicId={ctx.topic.id}
+					stances={stances}
+					attributeGroups={attributeGroups}
+					initialChoices={initialChoices}
+				/>
 			</div>
 		</StandardLayout>
 	);

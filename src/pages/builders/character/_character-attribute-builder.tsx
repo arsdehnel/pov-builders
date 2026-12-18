@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { saveAttributeGroupStance } from '@/actions/attribute-group-stances';
 import type { AttributeGroupWithDetails } from '@/repositories/d1/attribute-groups';
 import type { StanceDBRead } from '@/types';
 
@@ -14,13 +15,7 @@ function hexToRgba(hex: string, alpha: number): string {
 function SilhouetteSVG(): React.ReactNode {
 	const fill = 'rgba(28, 28, 48, 0.10)';
 	return (
-		<svg
-			width={130}
-			height={480}
-			viewBox="0 0 130 480"
-			style={{ position: 'absolute', left: 335, top: 210, pointerEvents: 'none' }}
-			aria-hidden="true"
-		>
+		<svg className="character-silhouette" viewBox="0 0 130 480" aria-hidden="true">
 			<circle cx={65} cy={50} r={38} fill={fill} />
 			<rect x={53} y={86} width={24} height={24} rx={5} fill={fill} />
 			<path
@@ -56,7 +51,7 @@ function ValueGroupNode({
 	cx,
 	cy,
 	labelSide,
-	onToggle,
+	onSelect,
 }: {
 	group: AttributeGroupWithDetails;
 	stances: StanceDBRead[];
@@ -64,7 +59,7 @@ function ValueGroupNode({
 	cx: number;
 	cy: number;
 	labelSide: 'left' | 'right';
-	onToggle: (stanceId: string) => void;
+	onSelect: (stanceId: string) => void;
 }): React.ReactNode {
 	const [hoveredStanceId, setHoveredStanceId] = useState<string | null>(null);
 
@@ -113,7 +108,7 @@ function ValueGroupNode({
 						className="character-node-chip"
 						onMouseEnter={(): void => setHoveredStanceId(stance.id)}
 						onMouseLeave={(): void => setHoveredStanceId(null)}
-						onClick={(): void => onToggle(stance.id)}
+						onClick={(): void => onSelect(stance.id)}
 						aria-pressed={isSelected}
 						aria-label={stance.label}
 						style={{
@@ -156,42 +151,84 @@ function ValueGroupNode({
 }
 
 export default function CharacterAttributeBuilder({
+	topicId,
 	stances,
 	attributeGroups,
+	initialChoices,
 }: {
+	topicId: string;
 	stances: StanceDBRead[];
 	attributeGroups: AttributeGroupWithDetails[];
+	initialChoices: Record<string, string | null>;
 }): React.ReactNode {
-	const [attributeChoices, setAttributeChoices] = useState<Record<string, string | null>>({});
+	const [attributeChoices, setAttributeChoices] = useState<Record<string, string | null>>(initialChoices);
+	const displayedGroups = attributeGroups.slice(0, NODE_POSITIONS.length);
+	const [mobileGroupId, setMobileGroupId] = useState<string>(displayedGroups[0]?.id ?? '');
 
-	function handleToggle(groupId: string, stanceId: string): void {
-		setAttributeChoices(prev => ({
-			...prev,
-			[groupId]: prev[groupId] === stanceId ? null : stanceId,
-		}));
+	const activeMobileGroup = displayedGroups.find(g => g.id === mobileGroupId) ?? displayedGroups[0] ?? null;
+
+	function handleSelect(groupId: string, stanceId: string): void {
+		setAttributeChoices(prev => ({ ...prev, [groupId]: stanceId }));
+		void saveAttributeGroupStance({ topicId, attributeGroupId: groupId, stanceId }).then(result => {
+			if (!('data' in result)) {
+				console.error('[character-attribute-builder] save failed', result.outcomes);
+			}
+		});
 	}
 
-	const displayedGroups = attributeGroups.slice(0, NODE_POSITIONS.length);
-
 	return (
-		<div className="character-builder-canvas">
-			<SilhouetteSVG />
-			{displayedGroups.map((group, i) => {
-				const pos = NODE_POSITIONS[i];
-				if (!pos) return null;
-				return (
-					<ValueGroupNode
-						key={group.id}
-						group={group}
-						stances={stances}
-						selectedStanceId={attributeChoices[group.id] ?? null}
-						cx={pos.cx}
-						cy={pos.cy}
-						labelSide={pos.labelSide}
-						onToggle={(stanceId: string): void => handleToggle(group.id, stanceId)}
-					/>
-				);
-			})}
-		</div>
+		<>
+			{/* Mobile layout: silhouette left, dropdown + single node right */}
+			<div className="character-builder-mobile">
+				<SilhouetteSVG />
+				<div className="character-builder-mobile-right">
+					<select
+						className="character-builder-group-select"
+						value={mobileGroupId}
+						onChange={(e: React.ChangeEvent<HTMLSelectElement>): void => setMobileGroupId(e.target.value)}
+					>
+						{displayedGroups.map(g => (
+							<option key={g.id} value={g.id}>
+								{g.name}
+							</option>
+						))}
+					</select>
+					{activeMobileGroup && (
+						<div className="character-builder-mobile-node-wrap">
+							<ValueGroupNode
+								group={activeMobileGroup}
+								stances={stances}
+								selectedStanceId={attributeChoices[activeMobileGroup.id] ?? null}
+								cx={NODE_R}
+								cy={NODE_R}
+								labelSide="right"
+								onSelect={(stanceId: string): void => handleSelect(activeMobileGroup.id, stanceId)}
+							/>
+						</div>
+					)}
+				</div>
+			</div>
+
+			{/* Desktop layout: full 6-circle canvas */}
+			<div className="character-builder-canvas">
+				<SilhouetteSVG />
+				{displayedGroups.map((group, i) => {
+					const pos = NODE_POSITIONS[i];
+					if (!pos) return null;
+					return (
+						<ValueGroupNode
+							key={group.id}
+							group={group}
+							stances={stances}
+							selectedStanceId={attributeChoices[group.id] ?? null}
+							cx={pos.cx}
+							cy={pos.cy}
+							labelSide={pos.labelSide}
+							onSelect={(stanceId: string): void => handleSelect(group.id, stanceId)}
+						/>
+					);
+				})}
+			</div>
+		</>
 	);
 }

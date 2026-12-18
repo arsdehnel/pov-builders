@@ -12,14 +12,14 @@
 	}
 
 	p {
-		color: var(--gray-11);
+		color: #4b5563;
 		margin-bottom: 0.5rem;
 	}
 }
 
 .character-start-line {
 	font-weight: 600;
-	color: var(--gray-12);
+	color: #111827;
 	margin-top: 1rem;
 	margin-bottom: 0;
 }
@@ -63,7 +63,7 @@
 .character-persona-name {
 	font-weight: 700;
 	font-size: 0.95rem;
-	color: var(--gray-12);
+	color: #111827;
 	line-height: 1.2;
 }
 
@@ -78,7 +78,7 @@
 .character-persona-bio {
 	flex: 1;
 	font-size: 0.8rem;
-	color: var(--gray-10);
+	color: #374151;
 	line-height: 1.55;
 	padding: 0.65rem 0.875rem;
 }
@@ -94,19 +94,150 @@
 	flex-shrink: 0;
 }
 
-// Attribute builder canvas
-// The canvas is wider than typical mobile screens. We let it overflow the page
-// rather than wrapping in overflow-x: auto, which would force overflow-y: auto
-// and clip the top nodes (cy=80 with nodeR=100 puts them 20px above canvas top).
+// How it works collapsible
 
-.character-builder-canvas {
-	position: relative;
-	width: 800px;
-	height: 940px;
-	margin: 1.5rem auto 0;
+.character-how-it-works {
+	width: 50%;
+	margin: 1.25rem auto 0;
+	border: 1px solid #9ca3af;
+	border-radius: 100px; // pill when closed
+	overflow: hidden;
+	transition: border-radius 0.1s ease;
+
+	&[open] {
+		border-radius: 12px; // card when open
+	}
 }
 
-// Node: outer ring + radial chips + inner circle + label
+.character-how-it-works-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.6rem 1.25rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: #374151;
+	cursor: pointer;
+	user-select: none;
+	list-style: none; // Firefox
+	background: #f3f4f6;
+	transition: background 0.15s ease;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&:hover {
+		background: #e5e7eb;
+	}
+
+	&::after {
+		content: "▸";
+		font-size: 0.65rem;
+		color: #6b7280;
+		transition: transform 0.15s ease;
+	}
+
+	details[open] & {
+		border-bottom: 1px solid #d1d5db;
+
+		&::after {
+			transform: rotate(90deg);
+		}
+	}
+}
+
+.character-how-it-works-body {
+	margin: 0;
+	padding: 0.75rem 1.5rem 0.85rem 2.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	font-size: 0.8rem;
+	color: #374151;
+	line-height: 1.5;
+}
+
+// ─── Mobile builder layout (default) ────────────────────────────────────────
+
+.character-builder-mobile {
+	display: flex;
+	gap: 1rem;
+	margin-top: 1.5rem;
+	align-items: flex-start;
+}
+
+.character-builder-mobile .character-silhouette {
+	flex-shrink: 0;
+	height: auto;
+	width: 20vw;
+	max-height: 600px;
+}
+
+.character-builder-mobile-right {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.character-builder-group-select {
+	width: 100%;
+	padding: 0.5rem 0.75rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: #374151;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	background: white;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.character-builder-mobile-node-wrap {
+	position: relative;
+	width: 300px;
+	height: 300px;
+	margin: 0 auto;
+
+	.character-node-label {
+		display: none; // dropdown already shows the group name
+	}
+}
+
+// Desktop canvas: hidden on mobile
+.character-builder-canvas {
+	display: none;
+}
+
+// ─── Desktop layout (1200px+) ────────────────────────────────────────────────
+
+@media (min-width: 1200px) {
+	.character-builder-mobile {
+		display: none;
+	}
+
+	.character-builder-canvas {
+		display: block;
+		position: relative;
+		width: 800px;
+		height: 940px;
+		margin: 1.5rem auto 0;
+	}
+
+	.character-builder-canvas .character-silhouette {
+		position: absolute;
+		left: 335px;
+		top: 210px;
+		width: 130px;
+		height: 480px;
+		pointer-events: none;
+	}
+}
+
+// ─── Node: outer ring + radial chips + inner circle + label ─────────────────
 
 .character-node {
 	position: absolute;
@@ -116,7 +247,7 @@
 	position: absolute;
 	inset: 0;
 	border-radius: 50%;
-	border: 2px solid #ddd;
+	border: 2px solid #d1d5db;
 	background: rgba(255, 255, 255, 0.8);
 }
 
@@ -138,8 +269,8 @@
 	top: 50%;
 	transform: translate(-50%, -50%);
 	border-radius: 50%;
-	border: 1.5px solid #eee;
-	background: var(--gray-1);
+	border: 1.5px solid #e5e7eb;
+	background: #f9fafb;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -166,7 +297,7 @@
 	font-weight: 700;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
-	color: var(--gray-8);
+	color: #6b7280;
 	line-height: 1.4;
 	pointer-events: none;
 
