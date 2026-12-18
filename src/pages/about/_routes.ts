@@ -1,5 +1,6 @@
 import { route } from 'rwsdk/router';
 import Pages__about from '../about';
+import Pages__about__builders__character from './builders/character';
 import Pages__about__builders__choose_your_own_adventure from './builders/choose-your-own-adventure';
 import Pages__about__builders__survey from './builders/survey';
 import Pages__about__inspiration from './inspiration';
@@ -16,5 +17,6 @@ export default {
 		route('/stances', Pages__about__stances),
 		route('/builders/survey', Pages__about__builders__survey),
 		route('/builders/choose-your-own-adventure', Pages__about__builders__choose_your_own_adventure),
+		route('/builders/character', Pages__about__builders__character),
 	],
 };
