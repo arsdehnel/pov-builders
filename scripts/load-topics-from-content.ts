@@ -474,6 +474,17 @@ async function syncAttributeGroups(topic: Topic, topicDir: string): Promise<void
 		apiRequest<Stance[]>('GET', `/topics/${topic.id}/stances`),
 	]);
 
+	// Clear all attribute-group-values for this topic before re-syncing.
+	// The unique constraint on valueId means moving a value to a different group
+	// would otherwise fail if the destination group is processed before the source.
+	console.log(chalk`\n    🧹 Clearing attribute group values for topic`);
+	for (const group of existingGroups) {
+		const agvs = await apiRequest<AttributeGroupValue[]>('GET', `/topics/${topic.id}/attribute-groups/${group.id}/values`);
+		for (const agv of agvs) {
+			await apiRequest('DELETE', `/topics/${topic.id}/attribute-groups/${group.id}/values/${agv.id}`);
+		}
+	}
+
 	const existingBySlug = new Map(existingGroups.map(g => [g.slug, g]));
 	const valueBySlug = new Map(values.map(v => [v.slug, v]));
 	const stanceBySlug = new Map(stances.map(s => [s.slug, s]));

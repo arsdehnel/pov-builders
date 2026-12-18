@@ -93,3 +93,92 @@
 	border-top: 1px solid color-mix(in srgb, var(--stance-color) 20%, transparent);
 	flex-shrink: 0;
 }
+
+// Attribute builder canvas
+// The canvas is wider than typical mobile screens. We let it overflow the page
+// rather than wrapping in overflow-x: auto, which would force overflow-y: auto
+// and clip the top nodes (cy=80 with nodeR=100 puts them 20px above canvas top).
+
+.character-builder-canvas {
+	position: relative;
+	width: 800px;
+	height: 940px;
+	margin: 1.5rem auto 0;
+}
+
+// Node: outer ring + radial chips + inner circle + label
+
+.character-node {
+	position: absolute;
+}
+
+.character-node-ring {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 2px solid var(--gray-4);
+	background: rgba(255, 255, 255, 0.8);
+}
+
+.character-node-chip {
+	position: absolute;
+	border-radius: 50%;
+	border-style: solid;
+	cursor: pointer;
+	padding: 0;
+	z-index: 2;
+	transition:
+		transform 0.1s ease,
+		background-color 0.1s ease;
+}
+
+.character-node-inner {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	border: 1.5px solid var(--gray-4);
+	background: var(--gray-1);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 0;
+	overflow: hidden;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.character-node-snippet {
+	font-size: 0.75rem;
+	line-height: 1.35;
+	font-style: italic;
+	max-width: 120px; // chord at ≈ center of 180px inner circle
+}
+
+.character-node-label {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 80px; // hard cap: top/bottom rows share 176px between two labels
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--gray-8);
+	line-height: 1.4;
+	pointer-events: none;
+
+	&--right {
+		left: 100%;
+		padding-left: 12px;
+		text-align: left;
+	}
+
+	&--left {
+		right: 100%;
+		padding-right: 12px;
+		text-align: right;
+	}
+}

@@ -41,9 +41,21 @@ export async function createAttributeGroupValue(
 	logger.debug(`Adding value ${valueId} to attribute group ${groupId}`);
 	let result: AttributeGroupValueDBRead;
 	try {
+		// Upsert: if a record (even soft-deleted) already exists for this valueId,
+		// revive it under the new groupId rather than failing the unique constraint.
 		const [row] = await db
 			.insert(attributeGroupValues)
 			.values({ attributeGroupId: groupId, valueId, createdBy: actingUserId })
+			.onConflictDoUpdate({
+				target: attributeGroupValues.valueId,
+				set: {
+					attributeGroupId: groupId,
+					deletedAt: null,
+					deletedBy: null,
+					updatedAt: sql`(strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`,
+					updatedBy: actingUserId,
+				},
+			})
 			.returning();
 		result = row;
 	} catch (err) {
