@@ -43,7 +43,7 @@ export default async function Pages__builders__character__build({ ctx }: Request
 					}
 					changeHref="/builders/character"
 				/>
-				<CharacterAttributeBuilder stances={stances} attributeGroups={attributeGroups} initialStanceId={overallStanceId} />
+				<CharacterAttributeBuilder stances={stances} attributeGroups={attributeGroups} />
 			</div>
 		</StandardLayout>
 	);

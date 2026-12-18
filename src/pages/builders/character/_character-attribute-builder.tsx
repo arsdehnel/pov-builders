@@ -158,15 +158,11 @@ function ValueGroupNode({
 export default function CharacterAttributeBuilder({
 	stances,
 	attributeGroups,
-	initialStanceId,
 }: {
 	stances: StanceDBRead[];
 	attributeGroups: AttributeGroupWithDetails[];
-	initialStanceId: string;
 }): React.ReactNode {
-	const [attributeChoices, setAttributeChoices] = useState<Record<string, string | null>>(() =>
-		Object.fromEntries(attributeGroups.map(g => [g.id, initialStanceId])),
-	);
+	const [attributeChoices, setAttributeChoices] = useState<Record<string, string | null>>({});
 
 	function handleToggle(groupId: string, stanceId: string): void {
 		setAttributeChoices(prev => ({
