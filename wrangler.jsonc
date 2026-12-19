@@ -114,20 +114,20 @@
 		"integration": {
 			"routes": [
 				{
-					"pattern": "integration.pov.builders",
+					"pattern": "int.pov.builders",
 					"custom_domain": true
 				},
 				// custom domains don't support wildcards, so we need to add a route for each subdomain we want to support
 				{
-					"pattern": "ai.integration.pov.builders",
+					"pattern": "ai.int.pov.builders",
 					"custom_domain": true
 				},
 				{
-					"pattern": "urban-development.integration.pov.builders",
+					"pattern": "urban-development.int.pov.builders",
 					"custom_domain": true
 				},
 				{
-					"pattern": "healthcare.integration.pov.builders",
+					"pattern": "healthcare.int.pov.builders",
 					"custom_domain": true
 				}
 			],
@@ -176,20 +176,20 @@
 		"staging": {
 			"routes": [
 				{
-					"pattern": "staging.pov.builders",
+					"pattern": "stg.pov.builders",
 					"custom_domain": true
 				},
 				// custom domains don't support wildcards, so we need to add a route for each subdomain we want to support
 				{
-					"pattern": "ai.staging.pov.builders",
+					"pattern": "ai.stg.pov.builders",
 					"custom_domain": true
 				},
 				{
-					"pattern": "urban-development.staging.pov.builders",
+					"pattern": "urban-development.stg.pov.builders",
 					"custom_domain": true
 				},
 				{
-					"pattern": "healthcare.staging.pov.builders",
+					"pattern": "healthcare.stg.pov.builders",
 					"custom_domain": true
 				}
 			],
