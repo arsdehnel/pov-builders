@@ -1,3 +1,9 @@
+## [1.8.1](https://github.com/arsdehnel/pov-builders/compare/v1.8.0...v1.8.1) (2026-12-19)
+
+### Bug Fixes
+
+* back to abbreviated hostnames for envs ([89a1e6a](https://github.com/arsdehnel/pov-builders/commit/89a1e6a231f688ba1c0f4cde71a46e093a708b13))
+
 ## [1.8.0](https://github.com/arsdehnel/pov-builders/compare/v1.7.0...v1.8.0) (2026-12-19)
 
 ### Features
