@@ -1,8 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { saveAttributeGroupStance } from '@/actions/attribute-group-stances';
-import type { AttributeGroupWithDetails } from '@/repositories/d1/attribute-groups';
-import type { StanceDBRead } from '@/types';
+import type { AttributeGroupWithDetails, StanceDBRead } from '@/types';
 
 function hexToRgba(hex: string, alpha: number): string {
 	if (!hex.startsWith('#')) return hex;

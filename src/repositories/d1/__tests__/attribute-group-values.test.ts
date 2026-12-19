@@ -26,7 +26,7 @@ const { selectFn, insertFn, updateFn } = vi.hoisted(() => ({
 vi.mock('@/db', () => ({
 	default: {
 		select: () => ({ from: () => ({ where: selectFn }) }),
-		insert: () => ({ values: () => ({ returning: insertFn }) }),
+		insert: () => ({ values: () => ({ returning: insertFn, onConflictDoUpdate: () => ({ returning: insertFn }) }) }),
 		update: () => ({ set: () => ({ where: () => ({ returning: updateFn }) }) }),
 	},
 }));

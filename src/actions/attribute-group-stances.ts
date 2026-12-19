@@ -3,11 +3,16 @@
 import { NoRecordFoundError } from '@arsdehnel/rwsdk-atp/errors';
 import { type ActionState, actionFailure, actionSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
+import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { d1, pds } from '@/repositories';
 
 export type AttributeGroupStanceSaveResult = { count: number };
 
-export const saveAttributeGroupStance = serverAction([_saveAttributeGroupStance]);
+export const saveAttributeGroupStance = serverAction([
+	requireAuthentication,
+	requirePermissions('views:update'),
+	_saveAttributeGroupStance,
+]);
 
 /**
  * @private - exported for testing only, do not use directly

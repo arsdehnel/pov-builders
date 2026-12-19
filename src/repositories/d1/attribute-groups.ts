@@ -10,12 +10,7 @@ import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import db from '@/db';
 import { attributeGroups } from '@/models';
-import type { AttributeGroupDBRead, AttributeGroupInsert, ValueDBRead } from '@/types';
-
-export type AttributeGroupWithDetails = AttributeGroupDBRead & {
-	values: ValueDBRead[];
-	snippets: Record<string, string>;
-};
+import type { AttributeGroupDBRead, AttributeGroupInsert, AttributeGroupWithDetails } from '@/types';
 
 export async function getAttributeGroupsByTopicId(topicId: string, logger: Logger): Promise<AttributeGroupDBRead[]> {
 	if (!validateUuid(topicId)) {

@@ -4,7 +4,7 @@ import NotFound from '@/pages/not-found';
 import { d1 } from '@/repositories';
 import { resolveShareContext } from './_utils';
 
-export default async function Pages__share({ ctx, params }: RequestInfo): Promise<React.JSX.Element> {
+export default async function Pages__share__index({ ctx, params }: RequestInfo): Promise<React.JSX.Element> {
 	const handle = params?.username as string | undefined;
 	if (!handle) return NotFound({ ctx } as RequestInfo);
 
