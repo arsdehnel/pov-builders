@@ -32,23 +32,23 @@ describe('topicUrl', () => {
 			});
 		});
 
-		describe('integration (integration.pov.builders)', () => {
+		describe('int (int.pov.builders)', () => {
 			it('builds correct URL from the env subdomain', () => {
-				expect(topicUrl('ai', 'integration.pov.builders')).toBe('https://ai.integration.pov.builders');
+				expect(topicUrl('ai', 'int.pov.builders')).toBe('https://ai.int.pov.builders');
 			});
 
 			it('builds correct URL when already on a topic subdomain', () => {
-				expect(topicUrl('politics', 'ai.integration.pov.builders')).toBe('https://politics.integration.pov.builders');
+				expect(topicUrl('politics', 'ai.int.pov.builders')).toBe('https://politics.int.pov.builders');
 			});
 		});
 
-		describe('staging (staging.pov.builders)', () => {
+		describe('stg (stg.pov.builders)', () => {
 			it('builds correct URL from the env subdomain', () => {
-				expect(topicUrl('ai', 'staging.pov.builders')).toBe('https://ai.staging.pov.builders');
+				expect(topicUrl('ai', 'stg.pov.builders')).toBe('https://ai.stg.pov.builders');
 			});
 
 			it('builds correct URL when already on a topic subdomain', () => {
-				expect(topicUrl('politics', 'ai.staging.pov.builders')).toBe('https://politics.staging.pov.builders');
+				expect(topicUrl('politics', 'ai.stg.pov.builders')).toBe('https://politics.stg.pov.builders');
 			});
 		});
 	});
