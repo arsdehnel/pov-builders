@@ -1,5 +1,5 @@
 import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
-import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure, apiSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
@@ -21,10 +21,10 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 
 	try {
 		const scenario = await d1.getScenarioById(id, ctx.logger);
-		return apiSuccessResponse(scenario);
+		return apiSuccess(scenario);
 	} catch (err) {
 		ctx.logger.error('Error fetching scenario', { error: err });
-		return apiErrorResponse(err, 'Error fetching scenario', import.meta.env.DEV);
+		return apiFailure(err, 'Error fetching scenario', import.meta.env.DEV);
 	}
 }
 
@@ -41,10 +41,10 @@ export async function _putHandler({ request, ctx, params }: RequestInfo): Promis
 		const body = await request.json();
 		const parsed = scenariosSchemas.apiUpdate.parse(body);
 		const scenario = await d1.updateScenario(id, parsed, userId, ctx.logger);
-		return apiSuccessResponse(scenario);
+		return apiSuccess(scenario);
 	} catch (err) {
 		ctx.logger.error('Error updating scenario', { error: err });
-		return apiErrorResponse(err, 'Error updating scenario', import.meta.env.DEV);
+		return apiFailure(err, 'Error updating scenario', import.meta.env.DEV);
 	}
 }
 
@@ -59,9 +59,9 @@ export async function _deleteHandler({ ctx, params }: RequestInfo): Promise<Resp
 
 	try {
 		const scenario = await d1.deleteScenario(id, userId, ctx.logger);
-		return apiSuccessResponse(scenario);
+		return apiSuccess(scenario);
 	} catch (err) {
 		ctx.logger.error('Error deleting scenario', { error: err });
-		return apiErrorResponse(err, 'Error deleting scenario', import.meta.env.DEV);
+		return apiFailure(err, 'Error deleting scenario', import.meta.env.DEV);
 	}
 }

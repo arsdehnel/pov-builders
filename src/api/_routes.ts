@@ -1,11 +1,11 @@
-import { apiErrorResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure } from '@arsdehnel/rwsdk-atp/response';
 import { except, route } from 'rwsdk/router';
 
 import oauthRoutes from './oauth';
 import oauthClientMetadata from './oauth/client-metadata';
 import topicsRoutes from './topics';
 export default [
-	except(error => apiErrorResponse(error, 'An error occurred', import.meta.env.DEV)),
+	except(error => apiFailure(error, 'An error occurred', import.meta.env.DEV)),
 	route('/oauth/callback', oauthRoutes.callback),
 	route('/oauth/login', oauthRoutes.login),
 	route('/oauth/logout', oauthRoutes.logout),
@@ -20,5 +20,11 @@ export default [
 	route('/topics/:topicId/scenarios/:scenarioId', topicsRoutes.topicScenario),
 	route('/topics/:topicId/scenarios/:scenarioId/choices', topicsRoutes.topicScenarioChoices),
 	route('/topics/:topicId/scenarios/:scenarioId/choices/:choiceId', topicsRoutes.topicScenarioChoice),
+	route('/topics/:topicId/attribute-groups', topicsRoutes.topicAttributeGroups),
+	route('/topics/:topicId/attribute-groups/:groupId', topicsRoutes.topicAttributeGroup),
+	route('/topics/:topicId/attribute-groups/:groupId/values', topicsRoutes.topicAttributeGroupValues),
+	route('/topics/:topicId/attribute-groups/:groupId/values/:agvId', topicsRoutes.topicAttributeGroupValue),
+	route('/topics/:topicId/attribute-groups/:groupId/snippets', topicsRoutes.topicAttributeGroupSnippets),
+	route('/topics/:topicId/attribute-groups/:groupId/snippets/:snippetId', topicsRoutes.topicAttributeGroupSnippet),
 	route('*', () => Response.json({ success: false, error: 'Not found' }, { status: 404 })),
 ];

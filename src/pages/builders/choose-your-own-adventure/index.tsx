@@ -1,3 +1,4 @@
+import { NoRecordFoundError } from '@arsdehnel/rwsdk-atp/errors';
 import type { RequestInfo } from 'rwsdk/worker';
 import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
@@ -35,6 +36,17 @@ export default async function Pages__builders__choose_your_own_adventure__index(
 				</div>
 			</StandardLayout>
 		);
+	}
+
+	if (ctx.user) {
+		try {
+			const view = await d1.getViewByUserIdAndTopicId(ctx.user.id, ctx.topic.id, ctx.logger);
+			if (view.overallStanceId) {
+				throw new Response(null, { status: 302, headers: { Location: '/builders/choose-your-own-adventure/reflect' } });
+			}
+		} catch (err) {
+			if (!(err instanceof NoRecordFoundError)) throw err;
+		}
 	}
 
 	const allScenarios = await d1.getScenariosByTopicId(ctx.topic.id, ctx.logger);

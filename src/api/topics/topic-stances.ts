@@ -1,5 +1,5 @@
 import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
-import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure, apiSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
@@ -20,10 +20,10 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 
 	try {
 		const data = await d1.getStancesByTopicId(topicId, ctx.logger);
-		return apiSuccessResponse(data);
+		return apiSuccess(data);
 	} catch (err) {
 		ctx.logger.error('Error fetching stances', { error: err });
-		return apiErrorResponse(err, 'Error fetching stances', import.meta.env.DEV);
+		return apiFailure(err, 'Error fetching stances', import.meta.env.DEV);
 	}
 }
 
@@ -42,9 +42,9 @@ export async function _postHandler({ request, ctx, params }: RequestInfo): Promi
 		const stance = await d1.createStance(topicId, parsed, userId, ctx.logger);
 		const { uri, cid } = await pds.syncStanceAtpRecord(stance, ctx.logger);
 		await d1.setStanceAtpRecord(stance.id, uri, cid, ctx.logger);
-		return apiSuccessResponse(stance, 201);
+		return apiSuccess(stance, 201);
 	} catch (err) {
 		ctx.logger.error('Error creating stance', { error: err });
-		return apiErrorResponse(err, 'Error creating stance', import.meta.env.DEV);
+		return apiFailure(err, 'Error creating stance', import.meta.env.DEV);
 	}
 }

@@ -2,10 +2,12 @@
 
 import { env } from 'cloudflare:workers';
 import { saveSession } from '@arsdehnel/rwsdk-atp/browser-sessions';
-import { type ActionState, actionErrorResponse, actionSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { type ActionState, actionFailure, actionSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { d1, pds } from '@/repositories';
 import type { ViewDBRead } from '@/types';
+
+export type ViewSaveResult = { view: ViewDBRead };
 
 // No requireAuthentication — guest user creation is handled inline in _saveView.
 // All authenticated roles (GUEST, BASIC, ADMIN) may create/update views.
@@ -14,7 +16,7 @@ export const saveView = serverAction([_saveView]);
 /**
  * @private - exported for testing only, do not use directly
  */
-export async function _saveView(data: { topicId: string; overallStanceId: string }): Promise<ActionState<ViewDBRead>> {
+export async function _saveView(data: { topicId: string; overallStanceId: string }): Promise<ActionState<ViewSaveResult>> {
 	const { ctx, request, response } = requestInfo;
 
 	if (!ctx.user) {
@@ -29,15 +31,13 @@ export async function _saveView(data: { topicId: string; overallStanceId: string
 
 	try {
 		const view = await d1.upsertView(data, userId, ctx.logger);
-
 		if (did) {
 			const { uri, cid } = await pds.syncViewAtpRecord(view, [], did, ctx.logger);
 			await d1.setViewAtpRecord(view.id, uri, cid, ctx.logger);
 		}
-
-		return actionSuccessResponse<ViewDBRead>(view);
+		return actionSuccess<ViewSaveResult>({ view });
 	} catch (error) {
 		ctx.logger.error('Failed to save view', { error });
-		return actionErrorResponse<ViewDBRead>(error, 'Failed to save view', import.meta.env.DEV);
+		return actionFailure<ViewSaveResult>(error, 'Failed to save view', import.meta.env.DEV);
 	}
 }

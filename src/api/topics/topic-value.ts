@@ -1,5 +1,5 @@
 import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
-import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure, apiSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
@@ -21,10 +21,10 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 
 	try {
 		const value = await d1.getValueById(id, ctx.logger);
-		return apiSuccessResponse(value);
+		return apiSuccess(value);
 	} catch (err) {
 		ctx.logger.error('Error fetching value', { error: err });
-		return apiErrorResponse(err, 'Error fetching value', import.meta.env.DEV);
+		return apiFailure(err, 'Error fetching value', import.meta.env.DEV);
 	}
 }
 
@@ -43,10 +43,10 @@ export async function _putHandler({ request, ctx, params }: RequestInfo): Promis
 		const value = await d1.updateValue(id, parsed, userId, ctx.logger);
 		const { uri, cid } = await pds.syncValueAtpRecord(value, ctx.logger);
 		await d1.setValueAtpRecord(value.id, uri, cid, ctx.logger);
-		return apiSuccessResponse(value);
+		return apiSuccess(value);
 	} catch (err) {
 		ctx.logger.error('Error updating value', { error: err });
-		return apiErrorResponse(err, 'Error updating value', import.meta.env.DEV);
+		return apiFailure(err, 'Error updating value', import.meta.env.DEV);
 	}
 }
 
@@ -61,9 +61,9 @@ export async function _deleteHandler({ ctx, params }: RequestInfo): Promise<Resp
 
 	try {
 		const value = await d1.deleteValue(id, userId, ctx.logger);
-		return apiSuccessResponse(value);
+		return apiSuccess(value);
 	} catch (err) {
 		ctx.logger.error('Error deleting value', { error: err });
-		return apiErrorResponse(err, 'Error deleting value', import.meta.env.DEV);
+		return apiFailure(err, 'Error deleting value', import.meta.env.DEV);
 	}
 }

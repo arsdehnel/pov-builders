@@ -14,6 +14,11 @@ export const VIEW_MODES: ViewMode[] = [
 		label: 'Choose Your Own Adventure',
 		description: 'Work through a topic via branching narrative choices.',
 	},
+	{
+		key: 'character',
+		label: 'Character Builder',
+		description: 'Build a character that represents your position, then shape it attribute by attribute.',
+	},
 ];
 
 export type NavItem = {

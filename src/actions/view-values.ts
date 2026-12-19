@@ -3,10 +3,12 @@
 import { env } from 'cloudflare:workers';
 import { saveSession } from '@arsdehnel/rwsdk-atp/browser-sessions';
 import { NoRecordFoundError } from '@arsdehnel/rwsdk-atp/errors';
-import { type ActionState, actionErrorResponse, actionSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { type ActionState, actionFailure, actionSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { d1, pds } from '@/repositories';
 import type { ViewDBRead, ViewValueDBRead } from '@/types';
+
+export type ViewValueSaveResult = { viewValue: ViewValueDBRead };
 
 // No requireAuthentication — guest user creation is handled inline in _saveViewValue.
 // All authenticated roles (GUEST, BASIC, ADMIN) may create/update view values.
@@ -19,7 +21,7 @@ export async function _saveViewValue(data: {
 	topicId: string;
 	valueId: string;
 	stanceId: string;
-}): Promise<ActionState<ViewValueDBRead>> {
+}): Promise<ActionState<ViewValueSaveResult>> {
 	const { ctx, request, response } = requestInfo;
 
 	if (!ctx.user) {
@@ -35,14 +37,16 @@ export async function _saveViewValue(data: {
 		view = await d1.getViewByUserIdAndTopicId(userId, data.topicId, ctx.logger);
 	} catch (error) {
 		if (error instanceof NoRecordFoundError) {
-			return actionErrorResponse<ViewValueDBRead>(
-				error,
-				'Please set your overall stance before selecting a stance for a specific value',
-				import.meta.env.DEV,
-			);
+			return actionFailure<ViewValueSaveResult>([
+				{
+					severity: 'error',
+					message: 'Please set your overall stance before selecting a stance for a specific value',
+					code: 'NO_OVERALL_STANCE',
+				},
+			]);
 		}
 		ctx.logger.error('Failed to find existing view', { error });
-		return actionErrorResponse<ViewValueDBRead>(error, 'Failed to find existing view', import.meta.env.DEV);
+		return actionFailure<ViewValueSaveResult>(error, 'Failed to find existing view', import.meta.env.DEV);
 	}
 
 	try {
@@ -51,16 +55,14 @@ export async function _saveViewValue(data: {
 			userId,
 			ctx.logger,
 		);
-
-		const viewValues = await d1.getViewValuesByViewId(view.id, ctx.logger);
 		if (did) {
+			const viewValues = await d1.getViewValuesByViewId(view.id, ctx.logger);
 			const { uri, cid } = await pds.syncViewAtpRecord(view, viewValues, did, ctx.logger);
 			await d1.setViewAtpRecord(view.id, uri, cid, ctx.logger);
 		}
-
-		return actionSuccessResponse<ViewValueDBRead>(viewValue);
+		return actionSuccess<ViewValueSaveResult>({ viewValue });
 	} catch (error) {
 		ctx.logger.error('Failed to save view value', { error });
-		return actionErrorResponse<ViewValueDBRead>(error, 'Failed to save view value', import.meta.env.DEV);
+		return actionFailure<ViewValueSaveResult>(error, 'Failed to save view value', import.meta.env.DEV);
 	}
 }

@@ -1,11 +1,6 @@
 'use server';
 
-import {
-	type ActionState,
-	actionErrorResponse,
-	actionSuccessResponse,
-	actionValidationError,
-} from '@arsdehnel/rwsdk-atp/response';
+import { type ActionState, actionFailure, actionSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
 import { d1 } from '@/repositories';
@@ -25,10 +20,10 @@ export async function _deleteApiKey(apiKeyId: string): Promise<ActionState<ApiKe
 	try {
 		const deleted = await d1.deleteApiKey(apiKeyId, userId, ctx.logger);
 		ctx.logger.info('API key deleted', { apiKeyId: deleted.id });
-		return actionSuccessResponse<ApiKeyDBRead>(deleted);
+		return actionSuccess<ApiKeyDBRead>(deleted);
 	} catch (error) {
 		ctx.logger.error('Failed to delete API key', { error });
-		return actionErrorResponse<ApiKeyDBRead>(error, 'Failed to delete item', import.meta.env.DEV);
+		return actionFailure<ApiKeyDBRead>(error, 'Failed to delete item', import.meta.env.DEV);
 	}
 }
 
@@ -51,7 +46,7 @@ export async function _saveApiKey(formData: ApiKeyFormInput): Promise<ActionStat
 	const parsed = apiKeysSchemas.form.safeParse(formData);
 
 	if (parsed.error) {
-		return actionValidationError<ApiKeyDBRead>(parsed.error.flatten().fieldErrors);
+		return actionFailure<ApiKeyDBRead>(parsed.error, 'Validation failed', false);
 	}
 
 	let apiKey: ApiKeyDBRead;
@@ -63,9 +58,9 @@ export async function _saveApiKey(formData: ApiKeyFormInput): Promise<ActionStat
 		}
 		requestInfo.ctx.logger.info('API key saved', { apiKeyId: apiKey.id });
 
-		return actionSuccessResponse<ApiKeyDBRead>(apiKey);
+		return actionSuccess<ApiKeyDBRead>(apiKey);
 	} catch (error) {
 		requestInfo.ctx.logger.error('Failed to save API key', { error });
-		return actionErrorResponse<ApiKeyDBRead>(error, 'Failed to save item', import.meta.env.DEV);
+		return actionFailure<ApiKeyDBRead>(error, 'Failed to save item', import.meta.env.DEV);
 	}
 }

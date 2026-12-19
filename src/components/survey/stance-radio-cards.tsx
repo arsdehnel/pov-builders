@@ -1,9 +1,11 @@
 'use client';
 import { RadioGroup } from 'radix-ui';
 import { useState } from 'react';
+import { navigate } from 'rwsdk/client';
 import { saveViewValue } from '@/actions/view-values';
 import { saveView } from '@/actions/views';
 import { DSToast } from '@/components/design-system';
+import StanceCard from '@/components/stance-card';
 import { STANCE_ICONS } from '@/content/icons-map';
 
 export type StanceOption = {
@@ -31,28 +33,28 @@ export default function StanceRadioCards({
 }): React.ReactNode {
 	const [value, setValue] = useState(initialStanceId ?? '');
 	const [toastOpen, setToastOpen] = useState(false);
-	const [exiting, setExiting] = useState(false);
+	const [errorToastOpen, setErrorToastOpen] = useState(false);
 
 	async function handleSaveView(stanceId: string): Promise<void> {
 		const result = valueId
 			? await saveViewValue({ topicId, valueId, stanceId })
 			: await saveView({ topicId, overallStanceId: stanceId });
-		if (result.success) {
+		if ('data' in result) {
 			if (redirectTo) {
-				setExiting(true);
-				setTimeout(() => {
-					window.location.href = redirectTo;
-				}, 350);
+				void navigate(redirectTo);
 			} else {
 				setToastOpen(true);
 			}
+		} else {
+			console.error('[stance-radio-cards] action failed', result.outcomes);
+			setErrorToastOpen(true);
 		}
 	}
 
 	return (
 		<>
 			<RadioGroup.Root
-				className={`stance-radio-cards${exiting ? ' stance-radio-cards--exiting' : ''}`}
+				className="stance-radio-cards"
 				value={value}
 				onValueChange={(newValue: string): void => {
 					setValue(newValue);
@@ -64,26 +66,21 @@ export default function StanceRadioCards({
 				{stances.map(stance => {
 					const Icon = STANCE_ICONS[stance.icon];
 					return (
-						<RadioGroup.Item
+						<StanceCard
 							key={stance.id}
 							value={stance.id}
-							className="stance-radio-card"
-							style={{ '--stance-color': stance.color } as React.CSSProperties}
+							color={stance.color}
+							icon={Icon ? <Icon width={32} height={32} /> : undefined}
+							iconPadding="0 1.5rem"
 						>
-							{Icon && (
-								<div className="stance-radio-card-icon">
-									<Icon width={32} height={32} />
-								</div>
-							)}
-							<div className="stance-radio-card-content">
-								<div className="stance-radio-card-title">{stance.label}</div>
-								<div className="stance-radio-card-body">{stance.description}</div>
-							</div>
-						</RadioGroup.Item>
+							<div className="stance-radio-card-title">{stance.label}</div>
+							<div className="stance-radio-card-body">{stance.description}</div>
+						</StanceCard>
 					);
 				})}
 			</RadioGroup.Root>
-			{!redirectTo && <DSToast open={toastOpen} onOpenChange={setToastOpen} title="View saved" />}
+			{!redirectTo && <DSToast open={toastOpen} onOpenChange={setToastOpen} title="View saved" type="success" />}
+			<DSToast open={errorToastOpen} onOpenChange={setErrorToastOpen} title="Something went wrong." type="error" />
 		</>
 	);
 }

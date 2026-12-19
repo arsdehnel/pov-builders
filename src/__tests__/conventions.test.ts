@@ -257,7 +257,7 @@ describe('components', () => {
 
 	it('no component file imports from @/repositories', () => {
 		// TODO: site-header fetches topics directly — should receive them as props from pages
-		const exceptions = new Set(['components/nav/site-header.tsx']);
+		const exceptions = new Set(['components/site-header/index.tsx']);
 		const bad = files.filter(p => !exceptions.has(rel(p)) && /from ['"]@\/repositories['"/]/.test(read(p)));
 		expect(bad.map(rel), 'Repository imports not allowed in components; pass data as props').toStrictEqual([]);
 	});

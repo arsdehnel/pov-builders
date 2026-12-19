@@ -1,5 +1,5 @@
 import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
-import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure, apiSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
@@ -21,10 +21,10 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 
 	try {
 		const topic = await d1.getTopicById(topicId, ctx.logger);
-		return apiSuccessResponse(topic);
+		return apiSuccess(topic);
 	} catch (err) {
 		ctx.logger.error('Error fetching topic', { error: err });
-		return apiErrorResponse(err, 'Error fetching topic', import.meta.env.DEV);
+		return apiFailure(err, 'Error fetching topic', import.meta.env.DEV);
 	}
 }
 
@@ -57,10 +57,10 @@ export async function _putHandler({ request, ctx, params }: RequestInfo): Promis
 			await d1.setValueAtpRecord(value.id, valueUri, valueCid, ctx.logger);
 		}
 
-		return apiSuccessResponse(topic);
+		return apiSuccess(topic);
 	} catch (err) {
 		ctx.logger.error(`Error updating topic`, { error: err });
-		return apiErrorResponse(err, 'Error updating topic', import.meta.env.DEV);
+		return apiFailure(err, 'Error updating topic', import.meta.env.DEV);
 	}
 }
 
@@ -75,9 +75,9 @@ export async function _deleteHandler({ ctx, params }: RequestInfo): Promise<Resp
 
 	try {
 		const topic = await d1.deleteTopic(topicId, userId, ctx.logger);
-		return apiSuccessResponse(topic);
+		return apiSuccess(topic);
 	} catch (err) {
 		ctx.logger.error('Error deleting topic', { error: err });
-		return apiErrorResponse(err, 'Error deleting topic', import.meta.env.DEV);
+		return apiFailure(err, 'Error deleting topic', import.meta.env.DEV);
 	}
 }

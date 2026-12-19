@@ -75,7 +75,7 @@ export default async function Pages__profile__root({ ctx, request }: RequestInfo
 								<a
 									key={view.id}
 									href={`${topicUrl(view.topic.subdomain, hostname)}/builders/survey/reflect`}
-									className="profile-view-row"
+									className="card-link profile-view-row"
 								>
 									<span className="profile-view-topic">{view.topic.title}</span>
 									{view.overallStance && <span className="profile-view-stance">{view.overallStance.label}</span>}

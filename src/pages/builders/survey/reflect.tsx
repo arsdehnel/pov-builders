@@ -1,6 +1,7 @@
 import { NoRecordFoundError } from '@arsdehnel/rwsdk-atp/errors';
 import type { RequestInfo } from 'rwsdk/worker';
 import { DSCard } from '@/components/design-system';
+import OverallStance from '@/components/overall-stance';
 import { STANCE_ICONS } from '@/content/icons-map';
 import StandardLayout from '@/layouts/standard';
 import { d1 } from '@/repositories';
@@ -43,7 +44,6 @@ export default async function Pages__builders__survey__reflect({ ctx }: RequestI
 
 	const unexploredValues = values.filter(v => !viewValueMap.has(v.id));
 	const exploredValues = values.filter(v => viewValueMap.has(v.id));
-	const OverallIcon = overallStance ? STANCE_ICONS[overallStance.icon] : null;
 	const isSplit = unexploredValues.length > 0 && exploredValues.length > 0;
 	const isAllExplored = unexploredValues.length === 0 && exploredValues.length > 0;
 
@@ -84,17 +84,7 @@ export default async function Pages__builders__survey__reflect({ ctx }: RequestI
 			<link rel="stylesheet" href={reflectStylesUrl} precedence="component" />
 			<link rel="stylesheet" href={valueCardsStylesUrl} precedence="component" />
 			<div className="reflect-view">
-				{overallStance && (
-					<div className="overall-stance-strip" style={{ '--overall-stance-color': overallStance.color } as React.CSSProperties}>
-						{OverallIcon && <OverallIcon width={16} height={16} />}
-						<span>
-							Overall stance: <strong>{overallStance.label}</strong>
-						</span>
-						<a href="/builders/survey?change=true" className="overall-stance-change">
-							Change
-						</a>
-					</div>
-				)}
+				{overallStance && <OverallStance stance={overallStance} changeHref="/builders/survey?change=true" />}
 
 				<h2>How does this affect what you value?</h2>
 				<p>Select each value to reflect on your stance.</p>

@@ -1,5 +1,5 @@
 import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
-import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure, apiSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
@@ -21,10 +21,10 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 
 	try {
 		const stance = await d1.getStanceById(id, ctx.logger);
-		return apiSuccessResponse(stance);
+		return apiSuccess(stance);
 	} catch (err) {
 		ctx.logger.error('Error fetching stance', { error: err });
-		return apiErrorResponse(err, 'Error fetching stance', import.meta.env.DEV);
+		return apiFailure(err, 'Error fetching stance', import.meta.env.DEV);
 	}
 }
 
@@ -43,10 +43,10 @@ export async function _putHandler({ request, ctx, params }: RequestInfo): Promis
 		const stance = await d1.updateStance(id, parsed, userId, ctx.logger);
 		const { uri, cid } = await pds.syncStanceAtpRecord(stance, ctx.logger);
 		await d1.setStanceAtpRecord(stance.id, uri, cid, ctx.logger);
-		return apiSuccessResponse(stance);
+		return apiSuccess(stance);
 	} catch (err) {
 		ctx.logger.error('Error updating stance', { error: err });
-		return apiErrorResponse(err, 'Error updating stance', import.meta.env.DEV);
+		return apiFailure(err, 'Error updating stance', import.meta.env.DEV);
 	}
 }
 
@@ -61,9 +61,9 @@ export async function _deleteHandler({ ctx, params }: RequestInfo): Promise<Resp
 
 	try {
 		const stance = await d1.deleteStance(id, userId, ctx.logger);
-		return apiSuccessResponse(stance);
+		return apiSuccess(stance);
 	} catch (err) {
 		ctx.logger.error('Error deleting stance', { error: err });
-		return apiErrorResponse(err, 'Error deleting stance', import.meta.env.DEV);
+		return apiFailure(err, 'Error deleting stance', import.meta.env.DEV);
 	}
 }

@@ -19,7 +19,7 @@ export default function Pages__about__sharing({ ctx }: RequestInfo): React.JSX.E
 					</p>
 
 					<section className="about-section">
-						<h2 className="about-section-label">Guest vs. full account</h2>
+						<h2 className="section-label">Guest vs. full account</h2>
 						<p>
 							You don&rsquo;t need an account to build a POV. Guest mode lets you work through any builder and your responses are
 							saved for the session. You can keep building, revisit your results, and decide later whether to do anything with
@@ -36,7 +36,7 @@ export default function Pages__about__sharing({ ctx }: RequestInfo): React.JSX.E
 					</section>
 
 					<section className="about-section">
-						<h2 className="about-section-label">Your profile on POV Builders</h2>
+						<h2 className="section-label">Your profile on POV Builders</h2>
 						<p>
 							With a full account, <strong>pov.builders/@yourhandle</strong> resolves to your POV listing: a public page showing
 							the POVs you&rsquo;ve built and chosen to share. You control what&rsquo;s visible.
@@ -44,7 +44,7 @@ export default function Pages__about__sharing({ ctx }: RequestInfo): React.JSX.E
 					</section>
 
 					<section className="about-section">
-						<h2 className="about-section-label">Publishing to AT Protocol</h2>
+						<h2 className="section-label">Publishing to AT Protocol</h2>
 						<p>
 							When you&rsquo;re ready to share, POV Builders publishes your POV to the{' '}
 							<a href="https://atproto.com" target="_blank" rel="noopener noreferrer">

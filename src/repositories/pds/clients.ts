@@ -1,14 +1,13 @@
 import { env } from 'cloudflare:workers';
-import { getOAuthClient, getPasswordClient } from '@arsdehnel/rwsdk-atp/auth';
-import { Client } from '@atproto/lex';
+import { getOAuthClient, getPasswordClient, PdsClient } from '@arsdehnel/rwsdk-atp/auth';
 
-export async function getServicePdsClient(): Promise<Client> {
+export async function getServicePdsClient(): Promise<PdsClient> {
 	const session = await getPasswordClient(env);
-	return new Client(session);
+	return new PdsClient(session);
 }
 
-export async function getUserPdsClient(did: string): Promise<Client> {
+export async function getUserPdsClient(did: string): Promise<PdsClient> {
 	const oauthClient = await getOAuthClient(env);
 	const session = await oauthClient.restore(did);
-	return new Client(session);
+	return new PdsClient(session);
 }

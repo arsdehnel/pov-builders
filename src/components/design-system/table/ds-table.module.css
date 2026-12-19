@@ -35,16 +35,30 @@
 
 .ds-table-actions {
 	display: flex;
-	gap: 0.5rem;
+	gap: 0.25rem;
+	align-items: center;
+}
 
-	a {
+.action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	border-radius: 4px;
+	color: #9ca3af;
+	cursor: pointer;
+	text-decoration: none;
+	font-size: inherit;
+	transition:
+		background 0.15s ease,
+		color 0.15s ease;
+
+	&:hover {
+		background: #f3f4f6;
 		color: #374151;
-		text-decoration: none;
-		font-size: 0.875rem;
-
-		&:hover {
-			text-decoration: underline;
-			color: #111827;
-		}
 	}
 }

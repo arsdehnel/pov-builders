@@ -1,5 +1,5 @@
 import { InvalidUUIDError } from '@arsdehnel/rwsdk-atp/errors';
-import { apiErrorResponse, apiSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { apiFailure, apiSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { validateUuid } from '@arsdehnel/rwsdk-atp/utils';
 import type { RequestInfo } from 'rwsdk/worker';
 import { requireAuthentication, requirePermissions } from '@/interrupters';
@@ -21,10 +21,10 @@ export async function _getHandler({ ctx, params }: RequestInfo): Promise<Respons
 
 	try {
 		const choice = await d1.getScenarioChoiceById(id, ctx.logger);
-		return apiSuccessResponse(choice);
+		return apiSuccess(choice);
 	} catch (err) {
 		ctx.logger.error('Error fetching scenario choice', { error: err });
-		return apiErrorResponse(err, 'Error fetching scenario choice', import.meta.env.DEV);
+		return apiFailure(err, 'Error fetching scenario choice', import.meta.env.DEV);
 	}
 }
 
@@ -41,10 +41,10 @@ export async function _putHandler({ request, ctx, params }: RequestInfo): Promis
 		const body = await request.json();
 		const parsed = scenarioChoicesSchemas.apiUpdate.parse(body);
 		const choice = await d1.updateScenarioChoice(id, parsed, userId, ctx.logger);
-		return apiSuccessResponse(choice);
+		return apiSuccess(choice);
 	} catch (err) {
 		ctx.logger.error('Error updating scenario choice', { error: err });
-		return apiErrorResponse(err, 'Error updating scenario choice', import.meta.env.DEV);
+		return apiFailure(err, 'Error updating scenario choice', import.meta.env.DEV);
 	}
 }
 
@@ -59,9 +59,9 @@ export async function _deleteHandler({ ctx, params }: RequestInfo): Promise<Resp
 
 	try {
 		const choice = await d1.deleteScenarioChoice(id, userId, ctx.logger);
-		return apiSuccessResponse(choice);
+		return apiSuccess(choice);
 	} catch (err) {
 		ctx.logger.error('Error deleting scenario choice', { error: err });
-		return apiErrorResponse(err, 'Error deleting scenario choice', import.meta.env.DEV);
+		return apiFailure(err, 'Error deleting scenario choice', import.meta.env.DEV);
 	}
 }

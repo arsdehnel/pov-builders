@@ -2,7 +2,7 @@
 
 import { env } from 'cloudflare:workers';
 import { saveSession } from '@arsdehnel/rwsdk-atp/browser-sessions';
-import { type ActionState, actionErrorResponse, actionSuccessResponse } from '@arsdehnel/rwsdk-atp/response';
+import { type ActionState, actionFailure, actionSuccess } from '@arsdehnel/rwsdk-atp/response';
 import { requestInfo, serverAction } from 'rwsdk/worker';
 import { d1 } from '@/repositories';
 
@@ -75,7 +75,7 @@ export async function _saveScenarioResponse(data: {
 			const dominantStanceId = [...counts.entries()].find(([, count]: [string, number]) => count >= 2)?.[0] ?? null;
 			if (dominantStanceId) {
 				await d1.upsertView({ topicId: data.topicId, overallStanceId: dominantStanceId }, userId, ctx.logger);
-				return actionSuccessResponse<SaveScenarioResponseResult>({ redirect: '/builders/choose-your-own-adventure/reflect' });
+				return actionSuccess<SaveScenarioResponseResult>({ redirect: '/builders/choose-your-own-adventure/reflect' });
 			}
 
 			const allScenarios = await d1.getScenariosByTopicId(data.topicId, ctx.logger);
@@ -83,18 +83,18 @@ export async function _saveScenarioResponse(data: {
 			const unanswered = allScenarios.filter(s => !answeredSet.has(s.id));
 			if (unanswered.length > 0) {
 				const next = unanswered[Math.floor(Math.random() * unanswered.length)];
-				return actionSuccessResponse<SaveScenarioResponseResult>({
+				return actionSuccess<SaveScenarioResponseResult>({
 					redirect: `/builders/choose-your-own-adventure/scenario/${next.id}`,
 				});
 			}
 
 			// All scenarios answered but no dominant stance yet — go to reflect
-			return actionSuccessResponse<SaveScenarioResponseResult>({ redirect: '/builders/choose-your-own-adventure/reflect' });
+			return actionSuccess<SaveScenarioResponseResult>({ redirect: '/builders/choose-your-own-adventure/reflect' });
 		}
 
-		return actionSuccessResponse<SaveScenarioResponseResult>({ redirect: '/builders/choose-your-own-adventure' });
+		return actionSuccess<SaveScenarioResponseResult>({ redirect: '/builders/choose-your-own-adventure' });
 	} catch (error) {
 		ctx.logger.error('Failed to save scenario response', { error });
-		return actionErrorResponse<SaveScenarioResponseResult>(error, 'Failed to save scenario response', import.meta.env.DEV);
+		return actionFailure<SaveScenarioResponseResult>(error, 'Failed to save scenario response', import.meta.env.DEV);
 	}
 }

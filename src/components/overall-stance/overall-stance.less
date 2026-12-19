@@ -1,0 +1,61 @@
+.overall-stance {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	padding: 1.25rem 1.5rem;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--stance-color, #e5e7eb) 8%, white);
+	border: 2px solid color-mix(in srgb, var(--stance-color, #e5e7eb) 30%, transparent);
+	margin-bottom: 2rem;
+
+	&--pending {
+		border-style: dashed;
+		opacity: 0.6;
+	}
+}
+
+.overall-stance-icon {
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--stance-color) 15%, white);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--stance-color);
+	flex-shrink: 0;
+}
+
+.overall-stance-body {
+	flex: 1;
+}
+
+.overall-stance-label {
+	font-size: 0.6875rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: color-mix(in srgb, var(--stance-color, #9ca3af) 60%, #9ca3af);
+	margin-bottom: 0.2rem;
+}
+
+.overall-stance-name {
+	font-size: 1.375rem;
+	font-weight: 700;
+	color: color-mix(in srgb, var(--stance-color, #374151) 80%, #111827);
+	line-height: 1.2;
+}
+
+.overall-stance-change {
+	flex-shrink: 0;
+	font-size: 0.875rem;
+	color: color-mix(in srgb, var(--stance-color, #374151) 70%, #111827);
+	text-decoration: none;
+	font-weight: 500;
+	transition: opacity 0.3s ease;
+
+	&:hover {
+		text-decoration: underline;
+		opacity: 0.75;
+	}
+}

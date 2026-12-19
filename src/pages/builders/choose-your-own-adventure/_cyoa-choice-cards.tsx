@@ -1,7 +1,9 @@
 'use client';
 import { RadioGroup } from 'radix-ui';
 import { useState } from 'react';
+import { navigate } from 'rwsdk/client';
 import { saveScenarioResponse } from '@/actions/scenario-responses';
+import StanceCard from '@/components/stance-card';
 import { STANCE_ICONS } from '@/content/icons-map';
 
 export type CyoaChoice = {
@@ -28,17 +30,17 @@ export default function CyoaChoiceCards({
 
 	async function handleSave(choiceId: string): Promise<void> {
 		const result = await saveScenarioResponse({ topicId, scenarioId, scenarioChoiceId: choiceId });
-		if (result.success) {
-			window.location.href = result.data.redirect;
+		if ('data' in result) {
+			void navigate(result.data.redirect);
 		}
 	}
 
 	function handleSkip(): void {
 		if (remainingScenarioIds.length > 0) {
 			const nextId = remainingScenarioIds[Math.floor(Math.random() * remainingScenarioIds.length)];
-			window.location.href = `/builders/choose-your-own-adventure/scenario/${nextId}`;
+			void navigate(`/builders/choose-your-own-adventure/scenario/${nextId}`);
 		} else {
-			window.location.href = '/builders/choose-your-own-adventure';
+			void navigate('/builders/choose-your-own-adventure');
 		}
 	}
 
@@ -55,22 +57,17 @@ export default function CyoaChoiceCards({
 				{choices.map(choice => {
 					const Icon = STANCE_ICONS[choice.stanceIcon];
 					return (
-						<RadioGroup.Item
+						<StanceCard
 							key={choice.id}
 							value={choice.id}
-							className="cyoa-choice-card"
-							style={{ '--stance-color': choice.stanceColor } as React.CSSProperties}
+							color={choice.stanceColor}
+							icon={Icon ? <Icon width={28} height={28} /> : undefined}
 							onClick={(): void => {
 								void handleSave(choice.id);
 							}}
 						>
-							{Icon && (
-								<div className="cyoa-choice-card-icon">
-									<Icon width={28} height={28} />
-								</div>
-							)}
 							<div className="cyoa-choice-card-text">{choice.text}</div>
-						</RadioGroup.Item>
+						</StanceCard>
 					);
 				})}
 			</RadioGroup.Root>

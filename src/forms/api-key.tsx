@@ -36,7 +36,7 @@ export default function ApiKeyForm({
 				value: ApiKeyFormInput;
 			}): Promise<{ form?: string; fields: Record<string, string> } | undefined> => {
 				const result = await saveApiKey(value);
-				if (result.success) {
+				if ('data' in result) {
 					setSaved(true);
 					return;
 				}

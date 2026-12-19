@@ -1,5 +1,15 @@
 import { vi } from 'vitest';
-import type { ScenarioChoiceDBRead, ScenarioDBRead, StanceDBRead, TopicDBRead, UserDBRead, ValueDBRead } from '@/types';
+import type {
+	AttributeGroupDBRead,
+	AttributeGroupSnippetDBRead,
+	AttributeGroupValueDBRead,
+	ScenarioChoiceDBRead,
+	ScenarioDBRead,
+	StanceDBRead,
+	TopicDBRead,
+	UserDBRead,
+	ValueDBRead,
+} from '@/types';
 
 export const TEST_ID = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
 export const TEST_ID_2 = 'cccccccc-cccc-cccc-cccc-cccccccccccc';
@@ -8,6 +18,9 @@ export const TEST_USER_ID = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
 export const TEST_VALUE_ID = 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee';
 export const TEST_SCENARIO_ID = 'ffffffff-ffff-ffff-ffff-ffffffffffff';
 export const TEST_STANCE_ID = '11111111-1111-1111-1111-111111111111';
+export const TEST_ATTRIBUTE_GROUP_ID = '22222222-2222-2222-2222-222222222222';
+export const TEST_ATTRIBUTE_GROUP_VALUE_ID = '33333333-3333-3333-3333-333333333333';
+export const TEST_ATTRIBUTE_GROUP_SNIPPET_ID = '44444444-4444-4444-4444-444444444444';
 
 export function makeTopicRow(overrides?: Partial<TopicDBRead>): TopicDBRead {
 	return {
@@ -113,6 +126,54 @@ export function makeScenarioChoiceRow(overrides?: Partial<ScenarioChoiceDBRead>)
 		stanceId: TEST_STANCE_ID,
 		text: 'A test choice',
 		order: 0,
+		createdAt: '2024-01-01T00:00:00Z',
+		createdBy: TEST_USER_ID,
+		updatedAt: null,
+		updatedBy: null,
+		deletedAt: null,
+		deletedBy: null,
+		...overrides,
+	};
+}
+
+export function makeAttributeGroupRow(overrides?: Partial<AttributeGroupDBRead>): AttributeGroupDBRead {
+	return {
+		id: TEST_ATTRIBUTE_GROUP_ID,
+		topicId: TEST_TOPIC_ID,
+		slug: 'test-group',
+		name: 'Test Group',
+		order: 0,
+		createdAt: '2024-01-01T00:00:00Z',
+		createdBy: TEST_USER_ID,
+		updatedAt: null,
+		updatedBy: null,
+		deletedAt: null,
+		deletedBy: null,
+		...overrides,
+	};
+}
+
+export function makeAttributeGroupValueRow(overrides?: Partial<AttributeGroupValueDBRead>): AttributeGroupValueDBRead {
+	return {
+		id: TEST_ATTRIBUTE_GROUP_VALUE_ID,
+		attributeGroupId: TEST_ATTRIBUTE_GROUP_ID,
+		valueId: TEST_VALUE_ID,
+		createdAt: '2024-01-01T00:00:00Z',
+		createdBy: TEST_USER_ID,
+		updatedAt: null,
+		updatedBy: null,
+		deletedAt: null,
+		deletedBy: null,
+		...overrides,
+	};
+}
+
+export function makeAttributeGroupSnippetRow(overrides?: Partial<AttributeGroupSnippetDBRead>): AttributeGroupSnippetDBRead {
+	return {
+		id: TEST_ATTRIBUTE_GROUP_SNIPPET_ID,
+		attributeGroupId: TEST_ATTRIBUTE_GROUP_ID,
+		stanceId: TEST_STANCE_ID,
+		text: 'A test snippet',
 		createdAt: '2024-01-01T00:00:00Z',
 		createdBy: TEST_USER_ID,
 		updatedAt: null,

@@ -40,10 +40,13 @@ export default function NavProfile({
 							<div className={styles.handle}>Browsing as guest</div>
 							<DropdownMenu.Separator className={styles.separator} />
 							{loginItem && (
-								<DropdownMenu.Item asChild>
-									<a href={loginItem.href} className={styles.item}>
-										Sign in / Create account
-									</a>
+								<DropdownMenu.Item
+									className={styles.item}
+									onSelect={(): void => {
+										window.location.href = loginItem.href;
+									}}
+								>
+									Sign in / Create account
 								</DropdownMenu.Item>
 							)}
 							{logoutItem && (
@@ -100,10 +103,14 @@ export default function NavProfile({
 						</>
 					)}
 					{menuItems.map(item => (
-						<DropdownMenu.Item key={item.key} asChild>
-							<a href={item.href} className={styles.item}>
-								{item.label}
-							</a>
+						<DropdownMenu.Item
+							key={item.key}
+							className={styles.item}
+							onSelect={(): void => {
+								window.location.href = item.href;
+							}}
+						>
+							{item.label}
 						</DropdownMenu.Item>
 					))}
 					{logoutItem && (
