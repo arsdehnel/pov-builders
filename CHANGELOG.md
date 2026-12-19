@@ -1,3 +1,45 @@
+## [1.8.0](https://github.com/arsdehnel/pov-builders/compare/v1.7.0...v1.8.0) (2026-12-19)
+
+### Features
+
+* attribute group API and schemas ([1b80bff](https://github.com/arsdehnel/pov-builders/commit/1b80bff04a5cd427b550762c7a184c233e810f38))
+* better nav bar small screen styling ([7fd8093](https://github.com/arsdehnel/pov-builders/commit/7fd8093b52848b756b6aa6ccb968e70445434c4e))
+* better types of messages and branding for toasts ([df677a0](https://github.com/arsdehnel/pov-builders/commit/df677a0fb3d6b7c4b0a82cdc067cfa248bbb736f))
+* character builder UX version one ([a8bd088](https://github.com/arsdehnel/pov-builders/commit/a8bd08804dcf895f152d5ba31e8743cef1bd908d))
+* content pieces for character builder ([bd92e50](https://github.com/arsdehnel/pov-builders/commit/bd92e505b45a3d9ebb4975b6dd1b47afa7a3d1fb))
+* data model updates for character builder core data ([bebe2e8](https://github.com/arsdehnel/pov-builders/commit/bebe2e816e514b65df2a61784b7623e37959fb92))
+* initial character builder page ([bac2476](https://github.com/arsdehnel/pov-builders/commit/bac2476255a97ed33f01b0c9a6454e9d94b8acf2))
+* migration for initial character builder tables ([3883faf](https://github.com/arsdehnel/pov-builders/commit/3883faf4dc4f93bb83c770a41c6c637267011fdd))
+* more repo methods for API and content script ([4b15561](https://github.com/arsdehnel/pov-builders/commit/4b1556101329cf1912c68f3c6b04de57da6229e2))
+* repo method for attribute groups ([1f28768](https://github.com/arsdehnel/pov-builders/commit/1f28768b3222fc6655f1f97c5d27bb4a80348371))
+* saving character builder selections ([4cf0980](https://github.com/arsdehnel/pov-builders/commit/4cf09803aca4d218d353075f1f9e153ed8b2027e))
+* share mechanics and modal flow ([ae07efc](https://github.com/arsdehnel/pov-builders/commit/ae07efcd288023fc219a6de4a225c1465f6b211e))
+
+### Bug Fixes
+
+* add page notice component and provider ([3b4cc36](https://github.com/arsdehnel/pov-builders/commit/3b4cc369c9cdc82ad83a9310a2cc5591896df3a3))
+* better pds client error handling ([4198cac](https://github.com/arsdehnel/pov-builders/commit/4198cac43715ca18ce4467d1121a5b24f95bb8fe))
+* better styling and content for survey homepage ([b35141f](https://github.com/arsdehnel/pov-builders/commit/b35141fd284ad1809f17a8d75f78449ba9100d27))
+* better styling for api keys page ([9616a79](https://github.com/arsdehnel/pov-builders/commit/9616a7937c3c3450e883635acad1fee526d83cdc))
+* better styling of nav bar ([8cd3a42](https://github.com/arsdehnel/pov-builders/commit/8cd3a42bc304e35503dfe59801eb88cc7b5c5863))
+* handle goofy atp errors ([f06a49c](https://github.com/arsdehnel/pov-builders/commit/f06a49c845dd6f3bee32608e20e5c539954ac3d4))
+* merge overall stance into shared component ([0270421](https://github.com/arsdehnel/pov-builders/commit/02704219e9465adde02ad83e7b27715849287047))
+* missing page notice types ([c68ecd4](https://github.com/arsdehnel/pov-builders/commit/c68ecd42d1bb453798b9640986256f20fddff041))
+* mobile improvements for CYOA ([b29ba6c](https://github.com/arsdehnel/pov-builders/commit/b29ba6caf35543f7e6c69c824635611b3b4f7765))
+* no preselected attribute group selection ([8ad1446](https://github.com/arsdehnel/pov-builders/commit/8ad144670e75494369317b562e456643b7d23c10))
+* profile nav closes on click ([d2e5bc8](https://github.com/arsdehnel/pov-builders/commit/d2e5bc8dc59d2ab338b235053726a5a6b74350fd))
+* profile page mobile styling ([2cc25e6](https://github.com/arsdehnel/pov-builders/commit/2cc25e6abe4d825f04e8cdbf63911eec143265c1))
+* remove unused page notice hook ([bc3ecc8](https://github.com/arsdehnel/pov-builders/commit/bc3ecc83dbf1683f922a8aba0c372ed11b0f9dc7))
+* site header out of nav components folder ([47a6386](https://github.com/arsdehnel/pov-builders/commit/47a63864a64c73188b312ef8f83d7858a7509698))
+* skip the landing page in CYOA if the user already has a stance ([e8eed3b](https://github.com/arsdehnel/pov-builders/commit/e8eed3bf9ecf5aa6129094305395f716ba57ef3e))
+* testing and biome things ([966ed90](https://github.com/arsdehnel/pov-builders/commit/966ed90c0a14dfde97fd0e28bc200d7b81190b6f))
+* use navigate instead of window location manipulation ([7dd8024](https://github.com/arsdehnel/pov-builders/commit/7dd8024357bd56286353264a3fbb87a7098ff326))
+
+### Code Refactoring
+
+* merge common patterns into shared components ([b22428c](https://github.com/arsdehnel/pov-builders/commit/b22428cd0b4535cbd49d5056ba51a7633341c88f))
+* use new Outcome-based response mechanics ([f514ca7](https://github.com/arsdehnel/pov-builders/commit/f514ca7681e54ff05528808c6c810ffc49af5222))
+
 ## [1.7.0](https://github.com/arsdehnel/pov-builders/compare/v1.6.2...v1.7.0) (2026-12-08)
 
 ### Features
