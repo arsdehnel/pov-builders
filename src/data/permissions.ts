@@ -84,6 +84,9 @@ const permissions = {
 		update: ['ADMIN'],
 		delete: ['ADMIN'],
 	},
+	share: {
+		pov: ['BASIC', 'ADMIN'],
+	},
 } as const satisfies Record<string, Record<string, RoleEntry[]>>;
 
 export default permissions;

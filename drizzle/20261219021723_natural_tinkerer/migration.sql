@@ -1,0 +1,1 @@
+ALTER TABLE `views` ADD `preferred_share_view` text;

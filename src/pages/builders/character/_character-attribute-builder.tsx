@@ -52,6 +52,7 @@ function ValueGroupNode({
 	cy,
 	labelSide,
 	onSelect,
+	readOnly = false,
 }: {
 	group: AttributeGroupWithDetails;
 	stances: StanceDBRead[];
@@ -60,6 +61,7 @@ function ValueGroupNode({
 	cy: number;
 	labelSide: 'left' | 'right';
 	onSelect: (stanceId: string) => void;
+	readOnly?: boolean;
 }): React.ReactNode {
 	const [hoveredStanceId, setHoveredStanceId] = useState<string | null>(null);
 
@@ -120,6 +122,7 @@ function ValueGroupNode({
 							borderWidth: isSelected || isHovered ? '2px' : '1px',
 							backgroundColor: isSelected ? color : isHovered ? hexToRgba(color, 0.45) : hexToRgba(color, 0.18),
 							transform: isSelected ? 'scale(1.2)' : 'scale(1)',
+							cursor: readOnly ? 'default' : undefined,
 						}}
 					/>
 				);
@@ -155,11 +158,13 @@ export default function CharacterAttributeBuilder({
 	stances,
 	attributeGroups,
 	initialChoices,
+	readOnly = false,
 }: {
 	topicId: string;
 	stances: StanceDBRead[];
 	attributeGroups: AttributeGroupWithDetails[];
 	initialChoices: Record<string, string | null>;
+	readOnly?: boolean;
 }): React.ReactNode {
 	const [attributeChoices, setAttributeChoices] = useState<Record<string, string | null>>(initialChoices);
 	const displayedGroups = attributeGroups.slice(0, NODE_POSITIONS.length);
@@ -168,6 +173,7 @@ export default function CharacterAttributeBuilder({
 	const activeMobileGroup = displayedGroups.find(g => g.id === mobileGroupId) ?? displayedGroups[0] ?? null;
 
 	function handleSelect(groupId: string, stanceId: string): void {
+		if (readOnly) return;
 		setAttributeChoices(prev => ({ ...prev, [groupId]: stanceId }));
 		void saveAttributeGroupStance({ topicId, attributeGroupId: groupId, stanceId }).then(result => {
 			if (!('data' in result)) {
@@ -203,6 +209,7 @@ export default function CharacterAttributeBuilder({
 								cy={NODE_R}
 								labelSide="right"
 								onSelect={(stanceId: string): void => handleSelect(activeMobileGroup.id, stanceId)}
+								readOnly={readOnly}
 							/>
 						</div>
 					)}
@@ -225,6 +232,7 @@ export default function CharacterAttributeBuilder({
 							cy={pos.cy}
 							labelSide={pos.labelSide}
 							onSelect={(stanceId: string): void => handleSelect(group.id, stanceId)}
+							readOnly={readOnly}
 						/>
 					);
 				})}

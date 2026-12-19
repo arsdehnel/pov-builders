@@ -19,6 +19,7 @@ import devRoutes from '@/pages/dev/_routes';
 import Pages__root from '@/pages/home';
 import NotFound from '@/pages/not-found';
 import profileRoutes from '@/pages/profile/_routes';
+import shareRoutes from '@/pages/share/_routes';
 
 export { BrowserSessionDurableObject } from '@arsdehnel/rwsdk-atp/browser-sessions';
 export { AtpOAuthDurableObject } from '@arsdehnel/rwsdk-atp/oauth';
@@ -43,6 +44,7 @@ const app = defineApp([
 		prefix('/auth', authRoutes.default),
 		prefix('/profile', profileRoutes.default),
 		prefix('/builders', builderRoutes.default),
+		prefix('/@:username', shareRoutes.default),
 		route('*', NotFound),
 	]),
 ]);

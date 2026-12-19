@@ -41,6 +41,27 @@ export async function getUserById(userId: string, logger: Logger): Promise<UserD
 	return user;
 }
 
+export async function getUserByHandle(handle: string, logger: Logger): Promise<UserDBRead> {
+	logger.debug(`Fetching user by handle ${handle}`);
+	let user: UserDBRead | undefined;
+	try {
+		const matched = await db
+			.select()
+			.from(users)
+			.where(and(eq(users.handle, handle), isNull(users.deletedAt)));
+		user = matched[0];
+	} catch (err) {
+		if (err instanceof RepositoryError) throw err;
+		logger.error(`Error fetching user by handle ${handle}`, { error: err });
+		throw new DatabaseOperationError(`fetching user by handle ${handle}`, err);
+	}
+	if (!user) {
+		logger.warn(`User with handle ${handle} not found`);
+		throw new NoRecordFoundError('User');
+	}
+	return user;
+}
+
 export async function upsertAtpUser(
 	did: string,
 	handle: string | null,
