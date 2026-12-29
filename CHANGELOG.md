@@ -1,3 +1,9 @@
+## [1.8.2](https://github.com/arsdehnel/pov-builders/compare/v1.8.1...v1.8.2) (2026-12-19)
+
+### Bug Fixes
+
+* use the short names for envs again ([de888cc](https://github.com/arsdehnel/pov-builders/commit/de888cc53a329f80d8f509812366688626cd1a9d))
+
 ## [1.8.1](https://github.com/arsdehnel/pov-builders/compare/v1.8.0...v1.8.1) (2026-12-19)
 
 ### Bug Fixes
