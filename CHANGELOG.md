@@ -1,3 +1,9 @@
+## [1.8.3](https://github.com/arsdehnel/pov-builders/compare/v1.8.2...v1.8.3) (2026-12-29)
+
+### Bug Fixes
+
+* upgrade to latest rwsdk-atp ([9b8fd6f](https://github.com/arsdehnel/pov-builders/commit/9b8fd6fa9c0309e76dc35883b329db72f97d3040))
+
 ## [1.8.2](https://github.com/arsdehnel/pov-builders/compare/v1.8.1...v1.8.2) (2026-12-19)
 
 ### Bug Fixes
